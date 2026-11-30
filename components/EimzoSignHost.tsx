@@ -10,6 +10,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import KeyPasswordInput from '@/components/KeyPasswordInput';
 import { Label } from '@/components/ui/label';
 import {
   AgentUnavailableError,
@@ -47,7 +48,7 @@ function SignDialog({ challenge }: { challenge: DocumentSignChallenge }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(() => (takeClosedByUsb() ? USB_REMOVED : ''));
   const [now, setNow] = useState(() => Date.now());
-  // Oyna ochilganda: 1 soat ichida parol kiritilgan va fleshka ulangan bo'lsa — kalit xotirada ochiq
+  // Oyna ochilganda: 3 soat ichida parol kiritilgan va fleshka ulangan bo'lsa — kalit xotirada ochiq
   const [session, setSession] = useState(() => getSignSession());
   // Fleshkadagi kalitlar: undefined — qidirilmoqda, null — Mezon agenti yo'q
   const [usbKeys, setUsbKeys] = useState<UsbKey[] | null | undefined>(undefined);
@@ -73,7 +74,7 @@ function SignDialog({ challenge }: { challenge: DocumentSignChallenge }) {
   useEffect(() => {
     const t = setInterval(() => {
       setNow(Date.now());
-      const s = getSignSession(); // 1 soat tugasa yoki fleshka olinsa — parol formasi qaytadi
+      const s = getSignSession(); // 3 soat tugasa yoki fleshka olinsa — parol formasi qaytadi
       if (!s && takeClosedByUsb()) {
         setError(USB_REMOVED);
         scanUsb();
@@ -116,7 +117,7 @@ function SignDialog({ challenge }: { challenge: DocumentSignChallenge }) {
     const s = getSignSession();
     if (!s) {
       setSession(null);
-      setError('Kalit paroli muddati tugadi (1 soat). Parolni qayta kiriting.');
+      setError('Kalit paroli muddati tugadi (3 soat). Parolni qayta kiriting.');
       return;
     }
     setBusy(true);
@@ -170,7 +171,7 @@ function SignDialog({ challenge }: { challenge: DocumentSignChallenge }) {
       const pem = certPem ?? (await readCertificateFile(certFile as File));
       const key = await unlockKeyFile(keySource, password);
       setPassword('');
-      // Parol kiritilgan paytdan 1 soat davomida (fleshka ulangan ekan) keyingi imzolar parolsiz
+      // Parol kiritilgan paytdan 3 soat davomida (fleshka ulangan ekan) keyingi imzolar parolsiz
       startSignSession(key, pem, label, keySha256);
       await sign(key, pem, keySha256);
     } catch (err) {
@@ -267,16 +268,14 @@ function SignDialog({ challenge }: { challenge: DocumentSignChallenge }) {
               {canSubmit && (
                 <div className="space-y-1.5">
                   <Label htmlFor="sign-pass">Kalit paroli</Label>
-                  <Input
+                  <KeyPasswordInput
                     id="sign-pass"
-                    type="password"
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    autoComplete="off"
+                    onChange={setPassword}
                     placeholder="E-IMZO kalitining paroli"
                   />
                   <p className="text-xs text-slate-500">
-                    Parol kiritilgach 1 soat davomida keyingi imzolarda so‘ralmaydi
+                    Parol kiritilgach 3 soat davomida keyingi imzolarda so‘ralmaydi
                     {legacyFiles ? '.' : ' (fleshka ulangan ekan).'}
                   </p>
                 </div>

@@ -1,11 +1,11 @@
 import { isKeyOnUsb } from './agentClient';
 
 /**
- * Hujjat imzolashda kalit parolini 1 soat eslab qolish.
+ * Hujjat imzolashda kalit parolini 3 soat eslab qolish.
  *
  * Birinchi imzoda kalit paroli so'raladi; ochilgan kalit (chiqarib bo'lmaydigan CryptoKey) va
  * sertifikat faqat shu sahifa xotirasida (JS o'zgaruvchisida) turadi. Parol kiritilganidan
- * 1 soat o'tgach yoki sahifa yangilanganda / tab yopilganda / tizimdan chiqilganda o'chadi
+ * 3 soat o'tgach yoki sahifa yangilanganda / tab yopilganda / tizimdan chiqilganda o'chadi
  * va parol yana so'raladi. localStorage, sessionStorage, IndexedDB yoki cookie ishlatilmaydi.
  *
  * Kalit fleshkadan ochilgan bo'lsa, Mezon agenti orqali har 5 soniyada fleshka tekshiriladi:
@@ -13,7 +13,7 @@ import { isKeyOnUsb } from './agentClient';
  * agentdan fleshka tasdig'ini talab qiladi — bu tekshiruv faqat qulaylik va qo'shimcha himoya.)
  */
 
-export const SIGN_SESSION_MS = 60 * 60 * 1000;
+export const SIGN_SESSION_MS = 3 * 60 * 60 * 1000;
 const USB_CHECK_MS = 5000;
 
 type SignSession = {
@@ -40,7 +40,7 @@ export function clearSignSession(): void {
   usbTimer = null;
 }
 
-/** Parol kiritilgan payt (hozir) dan 1 soat amal qiladi */
+/** Parol kiritilgan payt (hozir) dan 3 soat amal qiladi */
 export function startSignSession(key: CryptoKey, certPem: string, label: string, keySha256: string): void {
   clearSignSession();
   closedByUsb = false;

@@ -2,6 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import KeyPasswordInput from '@/components/KeyPasswordInput';
 import { Label } from '@/components/ui/label';
 import { FileKey2, KeyRound, Loader2, RefreshCw, ShieldCheck, Usb } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -261,12 +262,10 @@ export default function EimzoKeyStep({
 
       <div className="space-y-1.5">
         <Label htmlFor="eimzo-pass">Kalit paroli</Label>
-        <Input
+        <KeyPasswordInput
           id="eimzo-pass"
-          type="password"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          autoComplete="off"
+          onChange={setPassword}
           placeholder="E-IMZO kalitining paroli"
           className="h-11"
         />
