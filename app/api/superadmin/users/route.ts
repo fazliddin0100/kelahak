@@ -12,9 +12,14 @@ export async function GET(request: NextRequest) {
     const users = await prisma.user.findMany({
       include: {
         personal: true,
-        job: { include: { role: true } },
+        job: { include: { role: true, shahobcha: { select: { id: true, name: true, province: true } } } },
       },
       orderBy: { createdAt: 'desc' },
+    });
+    // Userlari bo'lmagan shahobchalar ham tugma bo'lib ko'rinishi uchun
+    const shahobchalar = await prisma.shahobcha.findMany({
+      select: { id: true, name: true, province: true },
+      orderBy: [{ province: 'asc' }, { name: 'asc' }],
     });
 
     const result = users.map((u) => {
@@ -33,13 +38,15 @@ export async function GET(request: NextRequest) {
             militaryRank: jobRaw.militaryRank ?? '',
             isUserTrue: Boolean(jobRaw.isUserTrue),
             roleName: jobRaw.role?.role ?? 'user',
+            shahobchaId: jobRaw.shahobchaId ?? null,
+            shahobchaName: jobRaw.shahobcha?.name ?? '',
           }
         : null,
         createdAt: u.createdAt,
       };
     });
 
-    return NextResponse.json({ users: result });
+    return NextResponse.json({ users: result, shahobchalar });
   } catch {
     return NextResponse.json({ message: 'Server xatosi' }, { status: 500 });
   }

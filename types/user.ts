@@ -22,6 +22,9 @@ export interface IJob {
   /** Admin ro'yxatida: userning huquqlari va shahobchasi */
   permissions?: string[];
   shahobcha?: string;
+  /** SuperAdmin ro'yxatida: shahobcha identifikatori va nomi */
+  shahobchaId?: string | null;
+  shahobchaName?: string;
   createdAt: string;
   updatedAt: string;
   __v: number;

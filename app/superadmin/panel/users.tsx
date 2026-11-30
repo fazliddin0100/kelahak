@@ -6,6 +6,7 @@ import { useSuperAdminUsers } from '@/hooks/useSuperAdminUsers';
 import { cn } from '@/lib/utils';
 import { toast } from '@/components/ui/sonner';
 import {
+  Building2,
   CircleUserRound,
   Loader2,
   Search,
@@ -13,22 +14,54 @@ import {
   UserRoundX,
   Users,
 } from 'lucide-react';
-import { useState } from 'react';
+import { ROLE_LABELS, type DbRole } from '@/lib/roles';
+import { useMemo, useState } from 'react';
 import { SaSectionShell } from './shared';
 
 export default function SuperAdminUsers() {
-  const { users, loading, refetch } = useSuperAdminUsers();
+  const { users, shahobchalar, loading, refetch } = useSuperAdminUsers();
   const [search, setSearch] = useState('');
   const [busy, setBusy] = useState<string | null>(null);
+  // Tanlangan shahobcha: id, 'none' (shahobchasiz), 'all' (hammasi); null — avtomatik
+  const [selected, setSelected] = useState<string | null>(null);
+
+  // Shahobcha bo'yicha soni va ruxsat kutayotganlar
+  const stats = useMemo(() => {
+    const m = new Map<string, { total: number; pending: number }>();
+    for (const u of users) {
+      const k = u.job?.shahobchaId || 'none';
+      const st = m.get(k) ?? { total: 0, pending: 0 };
+      st.total++;
+      if (!u.job?.isUserTrue) st.pending++;
+      m.set(k, st);
+    }
+    return m;
+  }, [users]);
+
+  // Viloyat -> shahobchalar (tugmalar)
+  const groups = useMemo(() => {
+    const g = new Map<string, typeof shahobchalar>();
+    for (const sh of shahobchalar) g.set(sh.province, [...(g.get(sh.province) ?? []), sh]);
+    return [...g.entries()];
+  }, [shahobchalar]);
+
+  const firstWithUsers = shahobchalar.find((sh) => (stats.get(sh.id)?.total ?? 0) > 0)?.id;
+  const current = selected ?? firstWithUsers ?? 'all';
+  const currentName =
+    current === 'all' ? 'Barcha shahobchalar'
+    : current === 'none' ? 'Shahobchaga biriktirilmagan'
+    : (shahobchalar.find((sh) => sh.id === current)?.name ?? '');
 
   const filtered = users.filter((u) => {
-    const q = search.toLowerCase();
-    const name = `${u.personal?.name} ${u.personal?.fName}`.toLowerCase();
+    if (current !== 'all' && (u.job?.shahobchaId || 'none') !== current) return false;
+    const q = search.toLowerCase().trim();
+    if (!q) return true;
+    const name = `${u.personal?.fName} ${u.personal?.name} ${u.personal?.sName}`.toLowerCase();
     return (
       name.includes(q) ||
+      (u.job?.position ?? '').toLowerCase().includes(q) ||
       (u.job?.department ?? '').toLowerCase().includes(q) ||
-      (u.job?.roleName ?? '').toLowerCase().includes(q) ||
-      (u.personal?.province ?? '').toLowerCase().includes(q)
+      (u.job?.roleName ?? '').toLowerCase().includes(q)
     );
   });
 
@@ -81,18 +114,60 @@ export default function SuperAdminUsers() {
       icon={Users}
       iconClassName="bg-slate-100 text-primary">
       <div className="p-5">
+        {/* Shahobchalar — viloyat bo'yicha tugmalar */}
+        {!loading && (
+          <div className="mb-5 space-y-3">
+            <div className="flex flex-wrap gap-2">
+              <ShahobchaButton
+                active={current === 'all'}
+                onClick={() => setSelected('all')}
+                label="Hammasi"
+                total={users.length}
+                pending={users.filter((u) => !u.job?.isUserTrue).length}
+              />
+              {(stats.get('none')?.total ?? 0) > 0 && (
+                <ShahobchaButton
+                  active={current === 'none'}
+                  onClick={() => setSelected('none')}
+                  label="Shahobchasiz"
+                  total={stats.get('none')?.total ?? 0}
+                  pending={stats.get('none')?.pending ?? 0}
+                />
+              )}
+            </div>
+            {groups.map(([province, list]) => (
+              <div key={province}>
+                <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">{province}</p>
+                <div className="flex flex-wrap gap-2">
+                  {list.map((sh) => (
+                    <ShahobchaButton
+                      key={sh.id}
+                      active={current === sh.id}
+                      onClick={() => setSelected(sh.id)}
+                      label={sh.name}
+                      total={stats.get(sh.id)?.total ?? 0}
+                      pending={stats.get(sh.id)?.pending ?? 0}
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative max-w-md flex-1">
             <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Qidirish..."
+              placeholder="F.I.Sh, lavozim, bo‘lim yoki rol..."
+              aria-label="Foydalanuvchini qidirish"
               className="w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-4 text-sm outline-none focus:border-gold focus:ring-2 focus:ring-gold/20"
             />
           </div>
           <p className="text-sm text-slate-500">
-            Jami {filtered.length}
+            <span className="font-medium text-slate-700">{currentName}</span> · {filtered.length} ta
             {pending > 0 && (
               <>
                 {' '}
@@ -112,7 +187,8 @@ export default function SuperAdminUsers() {
                   <tr>
                     <th className="px-3 py-3">№</th>
                     <th className="px-3 py-3">F.I.Sh</th>
-                    <th className="px-3 py-3">Viloyat</th>
+                    {current === 'all' && <th className="px-3 py-3">Shahobcha</th>}
+                    <th className="px-3 py-3">Lavozim</th>
                     <th className="px-3 py-3">Bo‘lim</th>
                     <th className="px-3 py-3">Rol</th>
                     <th className="px-3 py-3">Holat</th>
@@ -120,6 +196,13 @@ export default function SuperAdminUsers() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
+                  {filtered.length === 0 && (
+                    <tr>
+                      <td colSpan={8} className="px-3 py-8 text-center text-sm text-slate-500">
+                        {search ? 'Qidiruv bo‘yicha hech kim topilmadi.' : 'Bu shahobchada hali foydalanuvchi yo‘q.'}
+                      </td>
+                    </tr>
+                  )}
                   {filtered.map((u, i) => {
                     const ok = Boolean(u.job?.isUserTrue);
                     const isBusy = busy === u.userId;
@@ -129,14 +212,19 @@ export default function SuperAdminUsers() {
                         <td className="px-3 py-3 font-medium">
                           <span className="flex items-center gap-2">
                             <CircleUserRound className="size-4 text-slate-400" />
-                            {u.personal?.fName} {u.personal?.name}
+                            {u.personal?.fName} {u.personal?.name} {u.personal?.sName}
                           </span>
                         </td>
-                        <td className="px-3 py-3">{u.personal?.province}</td>
-                        <td className="px-3 py-3">{u.job?.department}</td>
+                        {current === 'all' && (
+                          <td className="px-3 py-3 text-slate-600">
+                            {u.job?.shahobchaName || <span className="text-slate-400">—</span>}
+                          </td>
+                        )}
+                        <td className="px-3 py-3 text-slate-600">{u.job?.position || '—'}</td>
+                        <td className="px-3 py-3 text-slate-600">{u.job?.department || '—'}</td>
                         <td className="px-3 py-3">
-                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs">
-                            {u.job?.roleName ?? '—'}
+                          <span className="whitespace-nowrap rounded-full bg-slate-100 px-2 py-0.5 text-xs">
+                            {ROLE_LABELS[u.job?.roleName as DbRole] ?? u.job?.roleName ?? '—'}
                           </span>
                         </td>
                         <td className="px-3 py-3">
@@ -190,5 +278,49 @@ export default function SuperAdminUsers() {
         }
       </div>
     </SaSectionShell>
+  );
+}
+
+function ShahobchaButton({
+  active,
+  onClick,
+  label,
+  total,
+  pending,
+}: {
+  active: boolean;
+  onClick: () => void;
+  label: string;
+  total: number;
+  pending: number;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={cn(
+        'inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition',
+        active ?
+          'border-primary bg-primary text-white shadow-sm'
+        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+      )}>
+      <Building2 className={cn('size-4', active ? 'text-white/80' : 'text-slate-400')} />
+      <span className="max-w-[220px] truncate">{label}</span>
+      <span
+        className={cn(
+          'rounded-full px-1.5 text-xs tabular-nums',
+          active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+        )}>
+        {total}
+      </span>
+      {pending > 0 && (
+        <span
+          title={`${pending} ta ruxsat kutmoqda`}
+          className="rounded-full bg-amber-100 px-1.5 text-xs font-semibold tabular-nums text-amber-700">
+          {pending}
+        </span>
+      )}
+    </button>
   );
 }

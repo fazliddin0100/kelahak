@@ -3,8 +3,11 @@
 import { IUserPopulated } from '@/types/user';
 import { useCallback, useEffect, useState } from 'react';
 
+export type SuperAdminShahobcha = { id: string; name: string; province: string };
+
 export function useSuperAdminUsers() {
   const [users, setUsers] = useState<IUserPopulated[]>([]);
+  const [shahobchalar, setShahobchalar] = useState<SuperAdminShahobcha[]>([]);
   const [loading, setLoading] = useState(true);
 
   const fetchUsers = useCallback(async () => {
@@ -15,8 +18,10 @@ export function useSuperAdminUsers() {
       });
       const json = await res.json();
       setUsers(res.ok ? json.users ?? [] : []);
+      setShahobchalar(res.ok ? json.shahobchalar ?? [] : []);
     } catch {
       setUsers([]);
+      setShahobchalar([]);
     } finally {
       setLoading(false);
     }
@@ -26,5 +31,5 @@ export function useSuperAdminUsers() {
     fetchUsers();
   }, [fetchUsers]);
 
-  return { users, loading, refetch: fetchUsers };
+  return { users, shahobchalar, loading, refetch: fetchUsers };
 }
