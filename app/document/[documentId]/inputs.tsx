@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import {
   BookMarked,
+  FileSignature,
   MapPin,
   Paperclip,
   Send,
@@ -16,6 +17,7 @@ import RegionSelectModal from './RegionSelectModal';
 import BuyruqniTasdiqlashModal from './BuyruqniTasdiqlashModal';
 import IlovaModal from './ilova';
 import XatYuboruvchiModal from './XatYuboruvchiModal';
+import BildirgiModal from './BildirgiModal';
 import { Approver, DocumentFormValues } from '@/types/user';
 import { updateForm } from '@/utils/updateForm';
 import { resolveTemplateKeyFromTitle, TEMPLATE_LABELS } from '@/lib/resolveDocumentTemplateKey';
@@ -37,6 +39,7 @@ const Inputs = ({ formValues, setFormValues, typeEditable = false }: InputsProps
   const [isImzoModalOpen, setImzoModalOpen] = React.useState(false);
   const [isBuyruqModalOpen, setBuyruqModalOpen] = React.useState(false);
   const [isXatModalOpen, setXatModalOpen] = React.useState(false);
+  const [isBildirgiOpen, setBildirgiOpen] = React.useState(false);
   const templateKey = resolveTemplateKeyFromTitle(formValues.nomi);
 
   return (
@@ -83,6 +86,24 @@ const Inputs = ({ formValues, setFormValues, typeEditable = false }: InputsProps
         }
       />
 
+      <BildirgiModal
+        open={isBildirgiOpen}
+        onClose={() => setBildirgiOpen(false)}
+        initialSenderId={formValues.xatSender?.userId}
+        initialReceiverIds={(formValues.xatReceivers ?? []).map((r) => r.userId).filter(Boolean)}
+        onSave={({ sender, receivers }) =>
+          setFormValues((prev) =>
+            updateForm(prev, {
+              // Bildirgi: kimdan / kimga — saqlashda sender va receiver bo'lib yoziladi
+              xatSender: sender,
+              xatReceivers: receivers,
+              buyruqSender: null,
+              buyruqReceivers: [],
+            })
+          )
+        }
+      />
+
       <div className="flex flex-wrap items-center gap-2">
         <Button
           variant="outline"
@@ -98,6 +119,14 @@ const Inputs = ({ formValues, setFormValues, typeEditable = false }: InputsProps
           onClick={() => setBuyruqModalOpen(true)}>
           <BookMarked className="size-4" />
           <span className="hidden sm:inline">Buyruqni tasdiqlash</span>
+        </Button>
+
+        <Button
+          variant="outline"
+          className={toolBtn}
+          onClick={() => setBildirgiOpen(true)}>
+          <FileSignature className="size-4" />
+          <span className="hidden sm:inline">Bildirgi</span>
         </Button>
 
         <Button
