@@ -37,6 +37,14 @@ export function isDeviceRequiredGlobally(): boolean {
   return process.env.EIMZO_DEVICE_REQUIRED === 'true';
 }
 
+/**
+ * Tizimga kirishda kompyuter tasdig'i hamma uchun majburiy. Faqat favqulodda holat uchun
+ * EIMZO_LOGIN_DEVICE_REQUIRED=false bilan o'chiriladi (masalan, agent ishdan chiqqanda).
+ */
+export function isLoginDeviceRequired(): boolean {
+  return process.env.EIMZO_LOGIN_DEVICE_REQUIRED !== 'false';
+}
+
 /** Kompyuter talab qilinadimi: hamma uchun yoqilgan yoki userning kompyuteri allaqachon yozilgan */
 export async function isDeviceRequired(userId: string): Promise<boolean> {
   if (isDeviceRequiredGlobally()) return true;
@@ -172,15 +180,24 @@ async function reject(request: NextRequest, userId: string, message: string, cod
  */
 export async function verifyDeviceAttestation(
   request: NextRequest,
-  p: { userId: string; origin: string; nonce: string; certificateId: string; certificateSubject: string; raw: unknown }
+  p: {
+    userId: string;
+    origin: string;
+    nonce: string;
+    certificateId: string;
+    certificateSubject: string;
+    raw: unknown;
+    /** true — kompyuter tasdig'i har doim majburiy (tizimga kirish) */
+    forceRequired?: boolean;
+  }
 ): Promise<VerifiedDevice | null> {
   await connectToDatabase();
-  const required = await isDeviceRequired(p.userId);
+  const required = p.forceRequired || (await isDeviceRequired(p.userId));
 
   if (p.raw === undefined || p.raw === null) {
     if (!required) return null;
     throw new DeviceError(
-      'Imzolash uchun kompyuterda «Mezon agenti» ishlab turishi kerak. Administratorga murojaat qiling.',
+      'Kompyuterda «Mezon agenti» ishlab turishi va E-IMZO kaliti yozilgan fleshka ulangan bo‘lishi kerak. Administratorga murojaat qiling.',
       400,
       'DEVICE_REQUIRED'
     );

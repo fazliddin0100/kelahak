@@ -18,6 +18,30 @@ Copy-Item (Join-Path $root 'install.ps1') $dist
 Copy-Item (Join-Path $root 'uninstall.ps1') $dist
 Get-ChildItem $dist -Filter '*.pdb' | Remove-Item -Force
 
+# Ruxsat etilgan saytlar: .env.production.local dagi MEZON_DOMAIN va MEZON_SERVER_IPS dan
+$envFile = Join-Path (Split-Path -Parent $root) '.env.production.local'
+if (Test-Path $envFile) {
+  $vals = @{}
+  foreach ($line in Get-Content $envFile) {
+    if ($line -match '^\s*(MEZON_DOMAIN|MEZON_SERVER_IPS)\s*=(.*)$') {
+      $vals[$Matches[1]] = ($Matches[2] -replace '\s+#.*$', '' -replace '^#.*$', '').Trim().Trim('"', "'")
+    }
+  }
+  $origins = @()
+  $domain = ("" + $vals['MEZON_DOMAIN']).ToLowerInvariant() -replace '^https?://', '' -replace '/+$', ''
+  if ($domain) { $origins += "https://$domain" }
+  foreach ($ip in ("" + $vals['MEZON_SERVER_IPS']).Split(',')) {
+    if ($ip.Trim()) { $origins += "https://$($ip.Trim())" }
+  }
+  if ($origins.Count -gt 0) {
+    $cfgFile = Join-Path $dist 'appsettings.json'
+    $cfg = Get-Content $cfgFile -Raw | ConvertFrom-Json
+    $cfg.Agent.AllowedOrigins = @($origins)
+    $cfg | ConvertTo-Json -Depth 10 | Set-Content $cfgFile -Encoding UTF8
+    Write-Host ("Ruxsat etilgan saytlar: " + ($origins -join ', '))
+  }
+}
+
 Write-Host ''
 Write-Host "Tayyor: $dist"
 Get-ChildItem $dist | Select-Object Name, Length | Format-Table -AutoSize

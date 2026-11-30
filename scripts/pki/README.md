@@ -85,3 +85,31 @@ Bu panelsiz, bazaga to'g'ridan-to'g'ri yozadi va xavfsizlik jurnaliga qayd etadi
 ## Talab
 
 Brauzer E-IMZO bosqichini faqat himoyalangan ulanishda bajaradi (HTTPS yoki `localhost`).
+
+## Tizim domeni (MEZON_DOMAIN)
+
+Domen bitta joyda — `.env.production.local`:
+
+```
+MEZON_DOMAIN=mezon.buxoro.uz       # bo'sh bo'lsa sayt faqat IP orqali ishlaydi
+MEZON_SERVER_IPS=192.168.100.12    # vergul bilan bir nechta
+```
+
+Shundan keyin:
+
+1. **Deploy** (`scripts/deploy.ps1`) server HTTPS sertifikatini tekshiradi: domen/IP yo'q yoki
+   muddati 30 kundan kam qolgan bo'lsa — eskisi `secrets/pki-servers/server.bak-<vaqt>` ga
+   zaxiralanadi va yangisini **oraliq CA** imzolaydi (bosh CA kaliti kerak emas).
+   Qo'lda: `npx tsx scripts/pki/ensure-server-cert.mts` (`--check` — faqat holat).
+   Bosh CA `pathlen:0` bo'lsa (sinov CA) yangi sertifikat chiqarilmaydi — haqiqiy oflayn bosh CA
+   `pathlen:1` bilan yaratilishi kerak (`create-ca.sh`, `issue-intermediate.sh`).
+2. **E-IMZO imzosi** faqat `https://<domen>`, `https://<IP>` va server kompyuterning o'zidan
+   (`127.0.0.1`, `localhost`) qabul qilinadi (`APP_ORIGIN` ga qo'shimcha).
+3. **User E-IMZO sertifikati** domenga bog'lanadi (SAN `URI:https://<domen>`). Domen yozilgach
+   domensiz yoki boshqa domen uchun berilgan sertifikat bilan kirish va imzo rad etiladi —
+   superadmin yangi E-IMZO beradi (superadminning o'zi bu tekshiruvdan ozod).
+4. **Mezon agenti**: `agent\build.ps1` domen va IP larni `dist\appsettings.json` ga yozadi;
+   `install.ps1` yangilashda eski va yangi saytlarni birlashtiradi.
+5. **Tizimga kirish**da kompyuter (MAC, disk, qurilma kaliti) va kalit fleshkasi majburiy
+   tekshiriladi; kompyuter birinchi kirishda yoziladi. Favqulodda o'chirish:
+   `EIMZO_LOGIN_DEVICE_REQUIRED=false`.

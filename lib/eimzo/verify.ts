@@ -1,4 +1,5 @@
 import { verify as verifySignatureRaw, X509Certificate } from 'node:crypto';
+import { domainUri, getAppDomain } from '@/lib/appDomain';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
@@ -23,6 +24,7 @@ export class EimzoError extends Error {
       | 'BAD_KEY'
       | 'BAD_USAGE'
       | 'BAD_SIGNATURE'
+      | 'WRONG_DOMAIN'
   ) {
     super(message);
   }
@@ -130,6 +132,23 @@ function subjectField(subject: string, name: string): string | null {
  * PEM sertifikatni o'qiydi va CA tomonidan berilganini, muddatini, kalit turini va
  * ishlatilishini tekshiradi. Bazadagi holat (bekor qilinganmi) alohida tekshiriladi.
  */
+/**
+ * MEZON_DOMAIN yozilgan bo'lsa: user E-IMZO sertifikati shu domen uchun berilgan bo'lishi shart
+ * (sertifikatda SAN URI https://<domen>). Domen yozilishidan oldin berilgan yoki boshqa tizim
+ * domeniga berilgan sertifikat qabul qilinmaydi — superadmin yangisini beradi.
+ */
+export function assertCertificateDomain(cert: X509Certificate): void {
+  const domain = getAppDomain();
+  if (!domain) return;
+  const names = (cert.subjectAltName ?? '').split(',').map((v) => v.trim().toLowerCase());
+  if (!names.includes(`uri:${domainUri(domain)}`)) {
+    throw new EimzoError(
+      `Bu E-IMZO sertifikati «${domain}» tizimi uchun berilmagan. Superadmindan yangi E-IMZO oling.`,
+      'WRONG_DOMAIN'
+    );
+  }
+}
+
 export function parseAndValidateCertificate(pemInput: unknown, now = new Date()): ParsedCertificate {
   if (typeof pemInput !== 'string' || pemInput.length > MAX_PEM_LENGTH || !pemInput.includes('BEGIN CERTIFICATE')) {
     throw new EimzoError('Sertifikat fayli noto‘g‘ri (PEM .crt kerak).', 'BAD_CERT');

@@ -86,6 +86,14 @@ if (-not $NoBuild) {
   if ($LASTEXITCODE -ne 0) { throw "Yig'ish xato berdi - ishlab turgan versiya o'zgarmadi." }
 }
 
+# 2b) Server HTTPS sertifikati: .env.production.local dagi MEZON_DOMAIN / MEZON_SERVER_IPS bo'yicha.
+#     Kerak bo'lsa oraliq CA bilan yangisi chiqariladi; bo'lmasa eski sertifikat qoladi.
+Step 'Server HTTPS sertifikati tekshirilmoqda (MEZON_DOMAIN)'
+& npx --no-install tsx scripts/pki/ensure-server-cert.mts
+if ($LASTEXITCODE -ne 0) {
+  Write-Host 'Server sertifikati yangilanmadi - eski sertifikat bilan davom etiladi (sabab yuqorida).' -ForegroundColor Yellow
+}
+
 # 3) Yangilash: zaxira -> migratsiya -> ilova
 Step 'Stack yangilanmoqda (avval zaxira, keyin migratsiya)'
 Remove-StaleContainers

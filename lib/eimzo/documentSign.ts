@@ -3,7 +3,7 @@ import type { NextRequest } from 'next/server';
 import { createDbId, findDocumentById } from '@/lib/db/document';
 import { consumeChallenge, isAllowedOrigin } from '@/lib/eimzo/challenge';
 import { DeviceError, verifyDeviceAttestation } from '@/lib/eimzo/device';
-import { EimzoError, parseAndValidateCertificate, verifyEimzoSignature } from '@/lib/eimzo/verify';
+import { assertCertificateDomain, EimzoError, parseAndValidateCertificate, verifyEimzoSignature } from '@/lib/eimzo/verify';
 import connectToDatabase, { prisma } from '@/lib/prisma';
 
 /**
@@ -105,9 +105,14 @@ export async function verifyDocumentSignRequest(
     origin: e.origin as string,
   });
 
+  // Domen tekshiruvi superadmindan boshqalar uchun (superadmin yangi E-IMZO larni chiqaradi)
+  const isSuperAdmin =
+    (await prisma.job.findUnique({ where: { userId }, select: { role: { select: { role: true } } } }))?.role?.role ===
+    'superAdmin';
   let parsed;
   try {
     parsed = parseAndValidateCertificate(e.certPem);
+    if (!isSuperAdmin) assertCertificateDomain(parsed.cert);
     verifyEimzoSignature(parsed.cert, signedMessage, e.signature);
   } catch (err) {
     if (err instanceof EimzoError) {

@@ -1,6 +1,7 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import type { NextRequest, NextResponse } from 'next/server';
 import { NextResponse as Response } from 'next/server';
+import { allowedOrigins } from '@/lib/appDomain';
 import connectToDatabase, { prisma } from '@/lib/prisma';
 
 /** Kirishning qaysi turi uchun challenge berilgan (sessiya turi shunga qarab beriladi). */
@@ -45,13 +46,10 @@ export function challengeMessage(challengeId: string, nonce: string, origin: str
   return `mezon-login|${challengeId}|${nonce}|${origin}`;
 }
 
-/** Brauzer imzolagan origin shu serverniki ekanini tekshiradi (APP_ORIGIN yoki Host). */
+/** Brauzer imzolagan origin shu serverniki ekanini tekshiradi (MEZON_DOMAIN, MEZON_SERVER_IPS, APP_ORIGIN yoki Host). */
 export function isAllowedOrigin(request: NextRequest, origin: unknown): origin is string {
   if (typeof origin !== 'string' || origin.length > 200) return false;
-  const allowed = (process.env.APP_ORIGIN ?? '')
-    .split(',')
-    .map((v) => v.trim().replace(/\/+$/, ''))
-    .filter(Boolean);
+  const allowed = allowedOrigins();
   if (allowed.length > 0) return allowed.includes(origin);
   try {
     const host = new URL(origin).host;

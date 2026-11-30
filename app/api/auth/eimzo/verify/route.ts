@@ -11,7 +11,8 @@ import {
   PENDING_COOKIE,
   type EimzoLoginKind,
 } from '@/lib/eimzo/challenge';
-import { EimzoError, parseAndValidateCertificate, verifyEimzoSignature } from '@/lib/eimzo/verify';
+import { DeviceError, isLoginDeviceRequired, verifyDeviceAttestation } from '@/lib/eimzo/device';
+import { assertCertificateDomain, EimzoError, parseAndValidateCertificate, verifyEimzoSignature } from '@/lib/eimzo/verify';
 import { logLoginDenied, logLoginSuccess } from '@/lib/loginFlow';
 import { issueLoginSession } from '@/lib/loginSession';
 import connectToDatabase, { prisma } from '@/lib/prisma';
@@ -64,6 +65,8 @@ export async function POST(request: NextRequest) {
     let parsed;
     try {
       parsed = parseAndValidateCertificate(body?.certPem);
+      // Superadmin domen yozilgach o'zi uchun yangi E-IMZO chiqara olishi uchun istisno
+      if (user.job.role.role !== 'superAdmin') assertCertificateDomain(parsed.cert);
       verifyEimzoSignature(
         parsed.cert,
         challengeMessage(challenge.id, challenge.nonce, body!.origin as string),
@@ -88,6 +91,26 @@ export async function POST(request: NextRequest) {
     if (stored.status !== 'active') {
       logLoginDenied(ip, PATH, login, 'E-IMZO: bekor qilingan sertifikat');
       return deny(401, 'Sertifikat bekor qilingan. Administratorga murojaat qiling.', 'REVOKED');
+    }
+
+    // Kompyuter va kalit fleshkasi (Mezon agenti): ro'yxatdagi kompyuter bilan solishtiriladi,
+    // kompyuter hali yozilmagan bo'lsa — shu birinchi kirishda yoziladi
+    try {
+      await verifyDeviceAttestation(request, {
+        userId: user.id,
+        origin: body!.origin as string,
+        nonce: challenge.nonce,
+        certificateId: stored.id,
+        certificateSubject: stored.subject,
+        raw: body?.device,
+        forceRequired: isLoginDeviceRequired(),
+      });
+    } catch (e) {
+      if (e instanceof DeviceError) {
+        logLoginDenied(ip, PATH, login, `E-IMZO kompyuter: ${e.code}`);
+        return deny(e.status, e.message, e.code);
+      }
+      throw e;
     }
 
     // Parol va E-IMZO orasida ruxsat olib qo'yilgan bo'lishi mumkin

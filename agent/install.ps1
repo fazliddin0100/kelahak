@@ -56,11 +56,17 @@ Copy-Item (Join-Path $src 'MezonAgent.exe') $InstallDir -Force
 $cfgDst = Join-Path $InstallDir 'appsettings.json'
 if (-not (Test-Path $cfgDst)) { Copy-Item (Join-Path $src 'appsettings.json') $cfgDst }
 
+# Ruxsat etilgan saytlar: -Origin (vergul bilan bir nechta) yoki yangi versiyadagi appsettings.json.
+# Yangilashda o'rnatilgan sozlamadagi saytlar saqlanadi, yangilari qo'shiladi.
+$cfg = Get-Content $cfgDst -Raw | ConvertFrom-Json
 if ($Origin) {
-  $cfg = Get-Content $cfgDst -Raw | ConvertFrom-Json
-  $cfg.Agent.AllowedOrigins = @($Origin.TrimEnd('/'))
-  $cfg | ConvertTo-Json -Depth 10 | Set-Content $cfgDst -Encoding UTF8
+  $cfg.Agent.AllowedOrigins = @($Origin.Split(',') | ForEach-Object { $_.Trim().TrimEnd('/') } | Where-Object { $_ })
+} else {
+  $srcCfg = Get-Content (Join-Path $src 'appsettings.json') -Raw | ConvertFrom-Json
+  $cfg.Agent.AllowedOrigins = @(@($cfg.Agent.AllowedOrigins) + @($srcCfg.Agent.AllowedOrigins) | Where-Object { $_ } | Select-Object -Unique)
 }
+$cfg | ConvertTo-Json -Depth 10 | Set-Content $cfgDst -Encoding UTF8
+Write-Host ("  Ruxsat etilgan saytlar: " + (@($cfg.Agent.AllowedOrigins) -join ', '))
 
 # Papkaga faqat Administratorlar va SYSTEM yoza oladi (dasturni almashtirib bo'lmasin)
 & icacls $InstallDir /inheritance:r /grant:r '*S-1-5-32-544:(OI)(CI)F' '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-545:(OI)(CI)RX' | Out-Null
@@ -102,7 +108,7 @@ try {
   Write-Host ("  MAC:            {0}" -f $info.mac)
   Write-Host ("  Disk seriyasi:  {0}" -f $info.diskSerial)
   Write-Host ("  Qurilma kaliti: {0} (SHA-256 {1})" -f $(if ($info.hardwareKey) { 'TPM' } else { 'dasturiy' }), $info.publicKeySha256)
-  Write-Host ("  Ruxsat etilgan sayt: {0}" -f $allowed)
+  Write-Host ("  Ruxsat etilgan saytlar: {0}" -f (@($cfg.Agent.AllowedOrigins) -join ', '))
 } catch {
   Write-Warning "Xizmat ishga tushdi, lekin javob olinmadi: $($_.Exception.Message)"
   Write-Warning 'Windows jurnali (Event Viewer > Application, manba: MezonAgent) ni tekshiring.'

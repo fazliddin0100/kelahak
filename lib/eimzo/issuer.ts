@@ -3,6 +3,7 @@ import { randomBytes, webcrypto } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import * as x509 from '@peculiar/x509';
+import { domainUri, getAppDomain } from '@/lib/appDomain';
 import { MAC_OID } from './mac';
 import { EimzoError, issuingCaCertFile, loadIssuingCa, parseAndValidateCertificate } from './verify';
 
@@ -109,6 +110,10 @@ export async function issueUserCertificate(
       new x509.ExtendedKeyUsageExtension([x509.ExtendedKeyUsage.clientAuth], false),
       await x509.SubjectKeyIdentifierExtension.create(csr.publicKey),
       await x509.AuthorityKeyIdentifierExtension.create(issuer),
+      // Tizim domeni (MEZON_DOMAIN): sertifikat faqat shu tizimda kirish va imzo uchun
+      ...(getAppDomain() ?
+        [new x509.SubjectAlternativeNameExtension([{ type: 'url', value: domainUri(getAppDomain()) }], false)]
+      : []),
     ],
   });
   const pem = cert.toString('pem');

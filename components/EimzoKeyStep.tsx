@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { FileKey2, KeyRound, Loader2, RefreshCw, ShieldCheck, Usb } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { listUsbKeys, type UsbKey } from '@/lib/eimzo/agentClient';
+import { AgentUnavailableError, getDeviceAttestation, listUsbKeys, type DeviceAttestation, type UsbKey } from '@/lib/eimzo/agentClient';
 import {
   EimzoClientError,
   isEimzoSupported,
@@ -106,12 +106,15 @@ export default function EimzoKeyStep({
       const origin = window.location.origin;
       const key = await unlockKeyFile(fromUsb ? selected!.keyFile : (keyFile as File), password);
       const signature = await signWithKey(key, `mezon-login|${challenge.challengeId}|${challenge.nonce}|${origin}`);
+      // Kompyuter va kalit fleshkasi tasdig'i (Mezon agenti) — server ro'yxatdagi kompyuter bilan solishtiradi
+      let device: DeviceAttestation | undefined;
+      if (fromUsb) device = await getDeviceAttestation(challenge.nonce, selected!.keySha256);
       setPassword('');
       const res = await fetch('/api/auth/eimzo/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
-        body: JSON.stringify({ challengeId: challenge.challengeId, origin, certPem, signature }),
+        body: JSON.stringify({ challengeId: challenge.challengeId, origin, certPem, signature, ...(device ? { device } : {}) }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -122,7 +125,11 @@ export default function EimzoKeyStep({
       formRef.current?.reset();
       onSuccess(data);
     } catch (err) {
-      setError(err instanceof EimzoClientError ? err.message : 'Kalitni ochib bo‘lmadi. Fayllarni tekshiring.');
+      setError(
+        err instanceof EimzoClientError || err instanceof AgentUnavailableError ?
+          err.message
+        : 'Kalitni ochib bo‘lmadi. Fayllarni tekshiring.'
+      );
     } finally {
       setBusy(false);
     }
