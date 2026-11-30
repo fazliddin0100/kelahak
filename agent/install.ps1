@@ -3,16 +3,17 @@
 #   powershell -ExecutionPolicy Bypass -File install.ps1
 #   powershell -ExecutionPolicy Bypass -File install.ps1 -Origin https://192.168.100.12
 #   ... -Details   (oxirida MAC, disk seriyasi va qurilma kalitini ham ko'rsatadi)
+#   ... -Yes       (rozilik oldindan berilgan: savol so'ralmaydi)
 param(
   [string]$Origin = '',
   [switch]$Details,
+  [switch]$Yes,
   [string]$InstallDir = (Join-Path $env:ProgramFiles 'MezonAgent')
 )
 $ErrorActionPreference = 'Stop'
 $serviceName = 'MezonAgent'
 $src = Split-Path -Parent $MyInvocation.MyCommand.Path
 
-Write-Host 'Mezon agenti o''rnatilmoqda...'
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
   throw 'Administrator sifatida ishga tushiring.'
@@ -20,6 +21,28 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 if (-not (Test-Path (Join-Path $src 'MezonAgent.exe'))) {
   throw 'MezonAgent.exe topilmadi. Avval agent\build.ps1 bilan yig''ing va dist papkasidan ishga tushiring.'
 }
+
+# Rozilik: agent nima qilishi va qaysi ma'lumotlarni o'qishi oldindan ko'rsatiladi
+Write-Host ''
+Write-Host 'Mezon E-IMZO agenti shu kompyuterga Windows xizmati sifatida o''rnatiladi.'
+Write-Host 'Agent quyidagilarni o''qiydi va faqat Mezon saytiga (imzo qo''yilganda) beradi:'
+Write-Host '  - kompyuter nomi va jismoniy tarmoq kartalarining MAC manzillari;'
+Write-Host '  - Windows o''rnatilgan diskning (C:) seriya raqami va modeli;'
+Write-Host '  - ulangan fleshkadagi E-IMZO kalit fayli (.mzk) va sertifikat (.crt), fleshka seriya raqami.'
+Write-Host 'Boshqa disklarga (D:, E:, ...) murojaat qilmaydi, boshqa fayllarni o''qimaydi va hech'
+Write-Host 'qanday ma''lumotni tarmoqqa o''zi yubormaydi: faqat shu kompyuterdagi brauzerga (127.0.0.1) javob beradi.'
+Write-Host 'Kompyuter uchun eksport qilinmaydigan qurilma kaliti yaratiladi (TPM yoki Windows kalit ombori).'
+Write-Host 'O''chirish: uninstall.ps1'
+Write-Host ''
+if (-not $Yes) {
+  $answer = Read-Host 'O''rnatishga rozimisiz? (ha / yo''q)'
+  if ($answer.Trim().ToLowerInvariant() -notin @('ha', 'h', 'yes', 'y', 'da', 'd')) {
+    Write-Host 'O''rnatish bekor qilindi. Hech narsa o''zgartirilmadi.'
+    return
+  }
+}
+
+Write-Host 'Mezon agenti o''rnatilmoqda...'
 
 # Eski xizmat bo'lsa to'xtatiladi (qurilma kaliti Windows omborida qoladi - o'zgarmaydi)
 $existing = Get-Service -Name $serviceName -ErrorAction SilentlyContinue

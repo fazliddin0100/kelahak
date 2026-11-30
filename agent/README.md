@@ -10,7 +10,7 @@ olmaydi, agent esa o'qiydi. U shu ma'lumotlarni **qurilma kaliti** bilan imzolab
 | MAC manzil | Jismoniy tarmoq kartasi (Hyper-V, Docker, VPN, Bluetooth kabi virtual adapterlar hisobga olinmaydi). Asosiysi — tarmoqqa ulangan (shlyuzi bor) karta. Format: `3C-52-82-1A-7F-09` |
 | Disk seriyasi | Windows o'rnatilgan diskning (C:) jismoniy seriya raqami: `MSFT_Partition` → `MSFT_PhysicalDisk` (zaxira: `Win32_DiskDrive`). 10 daqiqa keshlanadi |
 | Qurilma kaliti | ECDSA P-256. Avval **TPM** (Microsoft Platform Crypto Provider), TPM bo'lmasa Windows kalit ombori. Yopiq kalit **eksport qilinmaydi** — boshqa kompyuterga ko'chirib bo'lmaydi |
-| Kalit fleshkasi | E-IMZO kaliti (`.mzk`) va sertifikat (`.crt`) **fleshkada** turadi. Agent faqat USB/SD qurilmalaridagi (tizim diski emas) `.mzk` fayllarni topadi (ildiz va 2 darajagacha papkalar), fleshkaning jismoniy seriya raqamini o'qiydi (`MSFT_PhysicalDisk`, zaxira: `USBSTOR` PNP ID, seriyasiz bo'lsa tom seriyasi `VOL-…`). Agent kalitni ochmaydi — u kalit paroli bilan shifrlangan |
+| Kalit fleshkasi | E-IMZO kaliti (`.mzk`) va sertifikat (`.crt`) **fleshkada** turadi. Agent faqat fleshkalardagi (Windows «olinadigan disk» deb belgilagan; qattiq disk va SSD larga umuman murojaat qilinmaydi) `.mzk` fayllarni topadi (ildiz va 2 darajagacha papkalar), fleshkaning jismoniy seriya raqamini o'qiydi (`MSFT_PhysicalDisk`, zaxira: `USBSTOR` PNP ID, seriyasiz bo'lsa tom seriyasi `VOL-…`). Agent kalitni ochmaydi — u kalit paroli bilan shifrlangan |
 | Tarmoq | Faqat `127.0.0.1:64650` — tarmoqdan kirib bo'lmaydi |
 | Ruxsat | Faqat `appsettings.json` dagi `AllowedOrigins` saytlari (masalan `https://192.168.100.12`) |
 

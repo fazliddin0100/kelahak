@@ -39,7 +39,8 @@ if (!isService)
     if (options.MachineKey && !IsAdministrator())
     {
         Console.Error.WriteLine("Mezon agenti Windows xizmati sifatida o'rnatiladi.");
-        Console.Error.WriteLine("Shu papkadagi install.cmd faylini ikki marta bosing (Administrator ruxsati so'raladi).");
+        Console.Error.WriteLine("O'rnatish: PowerShell ni Administrator sifatida oching va shu papkada bajaring:");
+        Console.Error.WriteLine("  powershell -ExecutionPolicy Bypass -File .\\install.ps1");
         WaitForKey();
         return 1;
     }

@@ -18,9 +18,6 @@ public static class UsbKey
     private const int MaxCertFileBytes = 16 * 1024;
     private const int MaxKeys = 8;
 
-    // MSFT_PhysicalDisk.BusType: 7 = USB, 12 = SD, 13 = MMC
-    private static readonly HashSet<ushort> RemovableBusTypes = [7, 12, 13];
-
     public sealed record UsbDrive(string Root, string Serial, bool SerialReliable, string Model);
 
     public sealed record KeyOnUsb(
@@ -106,22 +103,24 @@ public static class UsbKey
         return pem.Contains("BEGIN CERTIFICATE", StringComparison.Ordinal) ? pem : null;
     }
 
-    /// <summary>Ulangan USB/SD disklar (tizim diski hech qachon kirmaydi).</summary>
+    /// <summary>
+    /// Ulangan fleshkalar (Windows «olinadigan disk» deb belgilaganlar). Qattiq disklar, SSD va
+    /// boshqa doimiy disklarga (D:, E:, ...) umuman murojaat qilinmaydi: ularning turi faqat
+    /// Windowsning harf ro'yxatidan (GetDriveType) bilinadi, diskning o'ziga so'rov yuborilmaydi.
+    /// </summary>
     public static IReadOnlyList<UsbDrive> UsbDrives()
     {
         var systemRoot = Path.GetPathRoot(Environment.SystemDirectory) ?? "C:\\";
         var result = new List<UsbDrive>();
         foreach (var d in DriveInfo.GetDrives())
         {
-            if (d.DriveType is not (DriveType.Removable or DriveType.Fixed)) continue;
+            if (d.DriveType != DriveType.Removable) continue;
             if (string.Equals(d.Name, systemRoot, StringComparison.OrdinalIgnoreCase)) continue;
             bool ready;
             try { ready = d.IsReady; } catch (IOException) { ready = false; }
             if (!ready) continue;
 
             var phys = CachedPhysicalDisk(d.Name);
-            var removable = d.DriveType == DriveType.Removable || (phys is not null && RemovableBusTypes.Contains(phys.Value.BusType));
-            if (!removable) continue;
 
             var serial = phys?.Serial ?? "";
             var reliable = serial.Length > 0 && HardwareInfo.IsReliableSerial(serial);
