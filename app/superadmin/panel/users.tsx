@@ -1,5 +1,14 @@
 'use client';
 
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import LoadingState from '@/components/LoadingState';
 import { useSuperAdminUsers } from '@/hooks/useSuperAdminUsers';
@@ -10,6 +19,7 @@ import {
   CircleUserRound,
   Loader2,
   Search,
+  Trash2,
   UserRoundCheck,
   UserRoundX,
   Users,
@@ -102,6 +112,30 @@ export default function SuperAdminUsers() {
       toast.error(e instanceof Error ? e.message : 'Xatolik');
     } finally {
       setBusy(null);
+    }
+  };
+
+  // O'chirish (tasdiq oynasi orqali)
+  const [toDelete, setToDelete] = useState<(typeof users)[number] | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const confirmDelete = async () => {
+    if (!toDelete) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/superadmin/users/${encodeURIComponent(toDelete.userId)}`, {
+        method: 'DELETE',
+        credentials: 'include',
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || 'O‘chirib bo‘lmadi');
+      toast.success(data.message || 'O‘chirildi');
+      setToDelete(null);
+      refetch();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'Xatolik');
+      setToDelete(null);
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -266,6 +300,16 @@ export default function SuperAdminUsers() {
                                 Bekor
                               </Button>
                             }
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              disabled={isBusy || u.job?.roleName === 'superAdmin'}
+                              className="h-8 px-2 text-red-600 hover:bg-red-50 hover:text-red-700"
+                              title="Userni o‘chirish"
+                              aria-label={`${u.personal?.fName ?? ''} ${u.personal?.name ?? ''} ni o‘chirish`}
+                              onClick={() => setToDelete(u)}>
+                              <Trash2 className="size-3.5" />
+                            </Button>
                           </div>
                         </td>
                       </tr>
@@ -277,6 +321,40 @@ export default function SuperAdminUsers() {
           </div>
         }
       </div>
+
+      <AlertDialog open={!!toDelete} onOpenChange={(v) => !v && !deleting && setToDelete(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+              <Trash2 className="size-5 text-red-600" />
+              Userni o‘chirasizmi?
+            </AlertDialogTitle>
+            <AlertDialogDescription asChild>
+              <div className="space-y-2 text-sm text-slate-600">
+                <p>
+                  <b className="text-slate-800">
+                    {toDelete?.personal?.fName} {toDelete?.personal?.name} {toDelete?.personal?.sName}
+                  </b>
+                  {toDelete?.job?.shahobchaName ? ` (${toDelete.job.shahobchaName})` : ''} tizimdan butunlay
+                  o‘chiriladi: login, shaxsiy ma’lumot, E-IMZO sertifikatlari va kompyuterlari. Bu amalni qaytarib
+                  bo‘lmaydi.
+                </p>
+                <p>
+                  Userning hujjatlari yoki imzolari bo‘lsa, tarix buzilmasligi uchun o‘chirilmaydi — bunda ruxsatini
+                  bekor qiling.
+                </p>
+              </div>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleting}>Orqaga</AlertDialogCancel>
+            <Button variant="destructive" onClick={confirmDelete} disabled={deleting} className="gap-2">
+              {deleting && <Loader2 className="size-4 animate-spin" />}
+              Ha, o‘chirish
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </SaSectionShell>
   );
 }
