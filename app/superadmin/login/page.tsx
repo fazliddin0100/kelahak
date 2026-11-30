@@ -61,7 +61,7 @@ export default function SuperAdminLoginPage() {
         </div>
 
         {eimzo ?
-          <EimzoKeyStep challenge={eimzo} onSuccess={finish} onCancel={() => setEimzo(null)} />
+          <EimzoKeyStep challenge={eimzo} login={login} onSuccess={finish} onCancel={() => setEimzo(null)} />
         : <form onSubmit={onSubmit} className="space-y-4">
           <div>
             <label className="mb-1 block text-sm font-medium text-slate-700">

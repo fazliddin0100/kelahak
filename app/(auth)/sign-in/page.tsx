@@ -126,6 +126,7 @@ export default function LoginPage() {
         {eimzo ?
           <EimzoKeyStep
             challenge={eimzo}
+            login={form.getValues('login')}
             onSuccess={finishLogin}
             onCancel={() => setEimzo(null)}
           />

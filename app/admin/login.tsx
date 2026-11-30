@@ -124,7 +124,7 @@ export default function Login() {
 
         {/* Forma */}
         {eimzo ?
-          <EimzoKeyStep challenge={eimzo} onSuccess={goToPanel} onCancel={() => setEimzo(null)} />
+          <EimzoKeyStep challenge={eimzo} login={form.getValues('login')} onSuccess={goToPanel} onCancel={() => setEimzo(null)} />
         : <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
             <FormField
