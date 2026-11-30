@@ -15,6 +15,7 @@ if (Test-Path $dist) { Remove-Item -Recurse -Force $dist }
 if ($LASTEXITCODE -ne 0) { throw "dotnet publish xato bilan tugadi ($LASTEXITCODE)" }
 
 Copy-Item (Join-Path $root 'install.ps1') $dist
+Copy-Item (Join-Path $root 'install.cmd') $dist
 Copy-Item (Join-Path $root 'uninstall.ps1') $dist
 Get-ChildItem $dist -Filter '*.pdb' | Remove-Item -Force
 

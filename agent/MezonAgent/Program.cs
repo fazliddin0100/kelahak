@@ -32,6 +32,19 @@ var allowedOrigins = options.AllowedOrigins
     .Where(o => o.Length > 0)
     .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
+if (!isService)
+{
+    Console.WriteLine("Mezon agenti ishga tushmoqda...");
+    // Kompyuter kaliti va xizmat faqat Administrator bilan: oddiy ikki marta bosishda tushuntiriladi
+    if (options.MachineKey && !IsAdministrator())
+    {
+        Console.Error.WriteLine("Mezon agenti Windows xizmati sifatida o'rnatiladi.");
+        Console.Error.WriteLine("Shu papkadagi install.cmd faylini ikki marta bosing (Administrator ruxsati so'raladi).");
+        WaitForKey();
+        return 1;
+    }
+}
+
 // Faqat shu kompyuter ichida: 127.0.0.1 (tarmoqdan kirib bo'lmaydi)
 builder.WebHost.ConfigureKestrel(k =>
 {
@@ -285,8 +298,27 @@ return 0;
 void Fail(string message)
 {
     if (isService) log.LogError("{Message}", message);
-    else Console.Error.WriteLine(message);
+    else
+    {
+        Console.Error.WriteLine(message);
+        WaitForKey();
+    }
     Environment.ExitCode = 1;
+}
+
+static bool IsAdministrator()
+{
+    using var identity = System.Security.Principal.WindowsIdentity.GetCurrent();
+    return new System.Security.Principal.WindowsPrincipal(identity)
+        .IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
+}
+
+// Ikki marta bosib ochilgan oyna xabarni o'qimasdan yopilib ketmasin
+static void WaitForKey()
+{
+    if (Console.IsInputRedirected) return;
+    Console.Error.WriteLine("Oynani yopish uchun Enter bosing.");
+    Console.ReadLine();
 }
 
 /// <summary>appsettings.json dagi "Agent" bo'limi</summary>

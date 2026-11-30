@@ -12,6 +12,7 @@ $ErrorActionPreference = 'Stop'
 $serviceName = 'MezonAgent'
 $src = Split-Path -Parent $MyInvocation.MyCommand.Path
 
+Write-Host 'Mezon agenti o''rnatilmoqda...'
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
   throw 'Administrator sifatida ishga tushiring.'
@@ -26,6 +27,7 @@ if ($existing) {
   if ($existing.Status -ne 'Stopped') { Stop-Service $serviceName -Force; Start-Sleep -Seconds 2 }
 }
 
+Write-Host "  1/3 Fayllar nusxalanmoqda: $InstallDir"
 New-Item -ItemType Directory -Force $InstallDir | Out-Null
 Copy-Item (Join-Path $src 'MezonAgent.exe') $InstallDir -Force
 $cfgDst = Join-Path $InstallDir 'appsettings.json'
@@ -40,6 +42,7 @@ if ($Origin) {
 # Papkaga faqat Administratorlar va SYSTEM yoza oladi (dasturni almashtirib bo'lmasin)
 & icacls $InstallDir /inheritance:r /grant:r '*S-1-5-32-544:(OI)(CI)F' '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-545:(OI)(CI)RX' | Out-Null
 
+Write-Host '  2/3 Windows xizmati sozlanmoqda'
 $exe = '"' + (Join-Path $InstallDir 'MezonAgent.exe') + '"'
 if (-not $existing) {
   & sc.exe create $serviceName binPath= $exe start= auto obj= LocalSystem DisplayName= 'Mezon E-IMZO agenti' | Out-Null
@@ -48,14 +51,28 @@ if (-not $existing) {
 } else {
   & sc.exe config $serviceName binPath= $exe start= auto | Out-Null
 }
+Write-Host '  3/3 Xizmat ishga tushirilmoqda (birinchi marta qurilma kaliti yaratiladi, 1 daqiqagacha)'
 Start-Service $serviceName
-Start-Sleep -Seconds 3
 
 $cfg = Get-Content $cfgDst -Raw | ConvertFrom-Json
 $port = $cfg.Agent.Port
 $allowed = $cfg.Agent.AllowedOrigins[0]
+# Birinchi ishga tushishda TPM kaliti va disk seriyasi o'qilishi vaqt oladi - 90 soniyagacha kutiladi
+$info = $null
+$lastError = ''
+for ($i = 0; $i -lt 30 -and -not $info; $i++) {
+  Start-Sleep -Seconds 3
+  if ((Get-Service $serviceName).Status -eq 'Stopped') { $lastError = 'xizmat to''xtab qoldi'; break }
+  try {
+    $info = Invoke-RestMethod -Uri "http://127.0.0.1:$port/v1/info" -Headers @{ Origin = $allowed } -TimeoutSec 20
+  } catch {
+    $lastError = $_.Exception.Message
+    Write-Host '.' -NoNewline
+  }
+}
+Write-Host ''
 try {
-  $info = Invoke-RestMethod -Uri "http://127.0.0.1:$port/v1/info" -Headers @{ Origin = $allowed } -TimeoutSec 10
+  if (-not $info) { throw $lastError }
   Write-Host 'Mezon agenti o''rnatildi.'
   if (-not $Details) { return }
   Write-Host ("  Kompyuter:      {0}" -f $info.hostname)
