@@ -17,6 +17,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { toast } from '@/components/ui/sonner';
 import { cn } from '@/lib/utils';
 import { SectionShell, kotibiyatTdClass, kotibiyatThClass } from './section-shell';
+import EimzoSignHost from '@/components/EimzoSignHost';
+import { requestEimzoSignature } from '@/lib/eimzo/signRequest';
 
 type PrintRequestView = {
   id: string;
@@ -41,7 +43,7 @@ const STATUS: Record<string, { text: string; cls: string }> = {
 const fmt = (iso: string | null) =>
   iso ? new Date(iso).toLocaleString('uz-UZ', { dateStyle: 'short', timeStyle: 'short' }) : '';
 
-/** Kotibiyat: hujjat egalaridan kelgan chop etish so'rovlari (Word'ga yuklab olish) */
+/** Kotibiyat: hujjat egalaridan kelgan chop etish so'rovlari (E-IMZO tasdig'i bilan PDF yuklash) */
 export default function PrintRequests() {
   const [rows, setRows] = useState<PrintRequestView[]>([]);
   const [loading, setLoading] = useState(true);
@@ -79,19 +81,39 @@ export default function PrintRequests() {
   const replace = (updated: PrintRequestView) =>
     setRows((list) => list.map((r) => (r.id === updated.id ? { ...r, ...updated } : r)));
 
+  /**
+   * Yuklash: avval yuklovchi o'z E-IMZO kaliti paroli bilan tasdiqlaydi (server tekshiradi va qayd etadi),
+   * keyin hujjat barcha rekvizitlari bilan PDF ko'rinishida yuklanadi.
+   */
   const download = async (row: PrintRequestView) => {
     setBusyId(row.id);
     try {
-      const res = await axios.get(`/api/print-requests/${row.id}/docx`, { responseType: 'blob' });
-      const url = URL.createObjectURL(res.data as Blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `hujjat-${row.registrationIndex ?? row.documentId.slice(-6)}.docx`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      const pre = await fetch(`/api/print-requests/${row.id}/download`, { cache: 'no-store' });
+      const challenge = await pre.json().catch(() => ({}));
+      if (!pre.ok) {
+        toast.error(challenge.message || 'Yuklab bo‘lmadi');
+        return;
+      }
+      const eimzo = await requestEimzoSignature(challenge);
+      if (!eimzo) return; // foydalanuvchi bekor qildi
+
+      const res = await fetch(`/api/print-requests/${row.id}/download`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ eimzo }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast.error(data.message || 'Tasdiqlanmadi');
+        return;
+      }
       replace({ ...row, downloadCount: row.downloadCount + 1 });
+      toast.info('PDF tayyorlanmoqda...');
+      const { exportDocumentPdf } = await import('@/lib/pdf/exportDocumentPdf');
+      await exportDocumentPdf(data.documentId, data.fileName);
+      toast.success('PDF yuklandi');
     } catch {
-      toast.error('Word faylini yuklab bo‘lmadi');
+      toast.error('PDF faylini tayyorlab bo‘lmadi');
     } finally {
       setBusyId(null);
     }
@@ -103,7 +125,7 @@ export default function PrintRequests() {
       const { data } = await axios.patch(`/api/print-requests/${row.id}`, { action, note: reasonNote });
       replace(data.request);
       if (action === 'approve') {
-        toast.success('Tasdiqlandi. Word fayl yuklanmoqda...');
+        toast.success('Tasdiqlandi. Yuklash uchun E-IMZO paroli so‘raladi.');
         await download({ ...row, ...data.request });
       } else {
         toast.success('So‘rov rad etildi');
@@ -121,7 +143,7 @@ export default function PrintRequests() {
   return (
     <SectionShell
       title="Chop etish so‘rovlari"
-      description="Siz ro‘yxatga olgan hujjatlarni chop etish uchun kelgan so‘rovlar. Tasdiqlangach hujjat Word shaklida yuklanadi."
+      description="Siz ro‘yxatga olgan hujjatlarni chop etish uchun kelgan so‘rovlar. Tasdiqlangach hujjat barcha rekvizitlari bilan PDF ko‘rinishida yuklanadi (E-IMZO paroli bilan)."
       icon={Printer}
       actions={
         <Button variant="outline" size="sm" onClick={reload} disabled={loading} className="gap-2">
@@ -198,7 +220,7 @@ export default function PrintRequests() {
                             {busyId === r.id ?
                               <Loader2 className="size-4 animate-spin" />
                             : <Check className="size-4" />}
-                            Tasdiqlash va Word
+                            Tasdiqlash va yuklash
                           </Button>
                         </>
                       )}
@@ -212,7 +234,7 @@ export default function PrintRequests() {
                           {busyId === r.id ?
                             <Loader2 className="size-4 animate-spin" />
                           : <Download className="size-4" />}
-                          Word yuklash
+                          Yuklash
                         </Button>
                       )}
                     </div>
@@ -254,6 +276,8 @@ export default function PrintRequests() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      {/* Yuklashni tasdiqlash oynasi (E-IMZO kaliti paroli) */}
+      <EimzoSignHost />
     </SectionShell>
   );
 }

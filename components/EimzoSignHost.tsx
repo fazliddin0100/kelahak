@@ -29,7 +29,7 @@ import {
   subscribeEimzoSign,
   type DocumentSignChallenge,
 } from '@/lib/eimzo/signRequest';
-import { FileKey2, KeyRound, Loader2, LockOpen, PenLine, RefreshCw, Usb } from 'lucide-react';
+import { Download, FileKey2, KeyRound, Loader2, LockOpen, PenLine, RefreshCw, Usb } from 'lucide-react';
 import { useCallback, useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 
 const USB_REMOVED = 'Fleshka olib qo‘yildi — kalit yopildi. Fleshkani ulang va parolni qayta kiriting.';
@@ -48,8 +48,10 @@ function SignDialog({ challenge }: { challenge: DocumentSignChallenge }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(() => (takeClosedByUsb() ? USB_REMOVED : ''));
   const [now, setNow] = useState(() => Date.now());
+  // Chop etish uchun yuklash: parol har safar so'raladi (saqlangan kalit ishlatilmaydi)
+  const forPrint = challenge.purpose === 'print';
   // Oyna ochilganda: 3 soat ichida parol kiritilgan va fleshka ulangan bo'lsa — kalit xotirada ochiq
-  const [session, setSession] = useState(() => getSignSession());
+  const [session, setSession] = useState(() => (forPrint ? null : getSignSession()));
   // Fleshkadagi kalitlar: undefined — qidirilmoqda, null — Mezon agenti yo'q
   const [usbKeys, setUsbKeys] = useState<UsbKey[] | null | undefined>(undefined);
   const [selectedSha, setSelectedSha] = useState('');
@@ -74,15 +76,15 @@ function SignDialog({ challenge }: { challenge: DocumentSignChallenge }) {
   useEffect(() => {
     const t = setInterval(() => {
       setNow(Date.now());
-      const s = getSignSession(); // 3 soat tugasa yoki fleshka olinsa — parol formasi qaytadi
-      if (!s && takeClosedByUsb()) {
+      const s = forPrint ? null : getSignSession(); // 3 soat tugasa yoki fleshka olinsa — parol formasi qaytadi
+      if (!s && !forPrint && takeClosedByUsb()) {
         setError(USB_REMOVED);
         scanUsb();
       }
       setSession(s);
     }, 1000);
     return () => clearInterval(t);
-  }, [scanUsb]);
+  }, [scanUsb, forPrint]);
 
   const secondsLeft = Math.max(0, Math.round((new Date(challenge.expiresAt).getTime() - now) / 1000));
   const expired = secondsLeft === 0;
@@ -171,8 +173,9 @@ function SignDialog({ challenge }: { challenge: DocumentSignChallenge }) {
       const pem = certPem ?? (await readCertificateFile(certFile as File));
       const key = await unlockKeyFile(keySource, password);
       setPassword('');
-      // Parol kiritilgan paytdan 3 soat davomida (fleshka ulangan ekan) keyingi imzolar parolsiz
-      startSignSession(key, pem, label, keySha256);
+      // Parol kiritilgan paytdan 3 soat davomida (fleshka ulangan ekan) keyingi imzolar parolsiz.
+      // Chop etish tasdig'i bunday sessiya ochmaydi — har yuklashda parol.
+      if (!forPrint) startSignSession(key, pem, label, keySha256);
       await sign(key, pem, keySha256);
     } catch (err) {
       if (err instanceof KeyNotOnUsbError) {
@@ -207,12 +210,22 @@ function SignDialog({ challenge }: { challenge: DocumentSignChallenge }) {
         <form onSubmit={session ? submitWithSession : submitWithPassword} className="space-y-4" autoComplete="off">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <PenLine className="size-5 text-primary" />
-              Hujjatni E-IMZO bilan imzolash
+              {forPrint ?
+                <Download className="size-5 text-primary" />
+              : <PenLine className="size-5 text-primary" />}
+              {forPrint ? 'Yuklashni E-IMZO bilan tasdiqlash' : 'Hujjatni E-IMZO bilan imzolash'}
             </DialogTitle>
             <DialogDescription>
-              «{challenge.title || 'Hujjat'}» joriy mazmuni imzolanadi. Imzodan keyin hujjat o‘zgartirilsa, bu
-              imzolar ro‘yxatida ko‘rinadi.
+              {forPrint ?
+                <>
+                  «{challenge.title || 'Hujjat'}» chop etish uchun PDF ko‘rinishida yuklanadi. Yuklashni o‘z E-IMZO
+                  kalitingiz paroli bilan tasdiqlang — kim va qachon yuklagani qayd etiladi.
+                </>
+              : <>
+                  «{challenge.title || 'Hujjat'}» joriy mazmuni imzolanadi. Imzodan keyin hujjat o‘zgartirilsa, bu
+                  imzolar ro‘yxatida ko‘rinadi.
+                </>
+              }
             </DialogDescription>
           </DialogHeader>
 
@@ -275,8 +288,13 @@ function SignDialog({ challenge }: { challenge: DocumentSignChallenge }) {
                     placeholder="E-IMZO kalitining paroli"
                   />
                   <p className="text-xs text-slate-500">
-                    Parol kiritilgach 3 soat davomida keyingi imzolarda so‘ralmaydi
-                    {legacyFiles ? '.' : ' (fleshka ulangan ekan).'}
+                    {forPrint ?
+                      'Parol har bir yuklashda so‘raladi.'
+                    : <>
+                        Parol kiritilgach 3 soat davomida keyingi imzolarda so‘ralmaydi
+                        {legacyFiles ? '.' : ' (fleshka ulangan ekan).'}
+                      </>
+                    }
                   </p>
                 </div>
               )}
@@ -299,7 +317,7 @@ function SignDialog({ challenge }: { challenge: DocumentSignChallenge }) {
               </Button>
               <Button type="submit" disabled={busy || expired || !secure || !canSubmit} className="gap-2">
                 {busy && <Loader2 className="size-4 animate-spin" />}
-                Imzolash
+                {forPrint ? 'Tasdiqlash va yuklash' : 'Imzolash'}
               </Button>
             </div>
           </DialogFooter>

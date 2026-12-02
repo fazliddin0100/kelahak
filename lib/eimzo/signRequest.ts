@@ -14,6 +14,8 @@ export type DocumentSignChallenge = {
   expiresAt: string;
   /** true — Mezon agenti tasdig'isiz imzo qabul qilinmaydi */
   deviceRequired?: boolean;
+  /** 'print' — chop etish uchun yuklashni tasdiqlash: parol har safar so'raladi */
+  purpose?: 'sign' | 'print';
 };
 
 export type EimzoSignResult = {

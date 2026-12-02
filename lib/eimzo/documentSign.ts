@@ -77,7 +77,9 @@ export async function verifyDocumentSignRequest(
   request: NextRequest,
   userId: string,
   documentId: string,
-  eimzo: unknown
+  eimzo: unknown,
+  /** Challenge turi: odatda imzo (`sign:<id>`); chop etish uchun yuklash — `print:<so'rovId>` */
+  kind = `sign:${documentId}`
 ): Promise<VerifiedDocumentSignature> {
   const e = (eimzo ?? {}) as Record<string, unknown>;
   if (typeof e.challengeId !== 'string' || !e.challengeId) {
@@ -89,7 +91,7 @@ export async function verifyDocumentSignRequest(
 
   await connectToDatabase();
   const challenge = await consumeChallenge(e.challengeId);
-  if (!challenge || challenge.userId !== userId || challenge.kind !== `sign:${documentId}`) {
+  if (!challenge || challenge.userId !== userId || challenge.kind !== kind) {
     throw new DocumentSignError('Imzolash so‘rovi muddati tugagan. Qayta urinib ko‘ring.', 400, 'CHALLENGE_EXPIRED');
   }
 
