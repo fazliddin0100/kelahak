@@ -147,11 +147,32 @@ async function isAttachmentOfViewableDocument(
   return links.some((link) => canViewDocumentDirect(link.document, auth));
 }
 
+/** Kotibiyat xodimiga shu hujjat bo'yicha chop etish so'rovi kelganmi (ko'rib chiqish uchun ochadi) */
+async function hasPrintRequestForKotibiyat(
+  documentId: string,
+  auth: ApiAuthSession
+): Promise<boolean> {
+  if (!isKotibiyatStaffRole(auth.role)) return false;
+  const province = actorProvince(auth);
+  const found = await prisma.printRequest.findFirst({
+    where: {
+      documentId,
+      OR: [
+        { assigneeId: auth.userId },
+        ...(province ? [{ assigneeId: null, region: province }] : []),
+      ],
+    },
+    select: { id: true },
+  });
+  return !!found;
+}
+
 export async function canViewDocument(
   doc: AccessDocument & { id: string },
   auth: ApiAuthSession
 ): Promise<boolean> {
   if (canViewDocumentDirect(doc, auth)) return true;
+  if (await hasPrintRequestForKotibiyat(doc.id, auth)) return true;
   return isAttachmentOfViewableDocument(doc.id, auth);
 }
 

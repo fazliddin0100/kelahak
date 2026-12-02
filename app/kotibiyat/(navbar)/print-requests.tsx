@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
-import { Check, Download, Loader2, Printer, RefreshCw, X } from 'lucide-react';
+import { Check, Download, Eye, Loader2, Printer, RefreshCw, X } from 'lucide-react';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -171,6 +172,11 @@ export default function PrintRequests() {
                   </td>
                   <td className={cn(kotibiyatTdClass, 'text-right')}>
                     <div className="flex justify-end gap-2">
+                      <Button asChild size="sm" variant="outline" className="gap-1.5">
+                        <Link href={`/document-open/${r.documentId}`} title="Hujjatni ochib ko‘rish">
+                          <Eye className="size-4" /> Ko‘rish
+                        </Link>
+                      </Button>
                       {r.status === 'pending' && (
                         <>
                           <Button
