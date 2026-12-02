@@ -4,14 +4,30 @@
     {
       "name": "mezon-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 3001
     },
     {
       "name": "mezon-dev-3000",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["-e", "process.env.PORT='3000';import('./scripts/dev-with-migrations.mjs')"],
+      "runtimeArgs": [
+        "-e",
+        "process.env.PORT='3000';import('./scripts/dev-with-migrations.mjs')"
+      ],
       "port": 3000
+    },
+    {
+      "name": "mezon-dev-3005",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "process.env.PORT='3005';import('./scripts/dev-with-migrations.mjs')"
+      ],
+      "port": 3005,
+      "autoPort": false
     }
   ]
 }

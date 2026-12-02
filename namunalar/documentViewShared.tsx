@@ -134,7 +134,7 @@ export function getRegionLetter(region?: string): string {
   return r.charAt(0).toUpperCase();
 }
 
-/** Ro‘yxatga olingan qator: 31/B - 12 Xdfu */
+
 export function formatRegistrationLine(
   region?: string,
   registrationIndex?: string | number | null,
@@ -149,8 +149,8 @@ export function formatRegistrationLine(
       String(registrationIndex)
     : '';
   const grifPart = formatGrifDisplay(grif);
-  const parts = [`31/${letter}`];
-  if (reg) parts.push(`- ${reg}`);
+  const parts = [];
+  if (reg) parts.push(`${reg}`);
   else if (letter) parts.push('-');
   if (grifPart) parts.push(grifPart);
   return parts.join(' ');

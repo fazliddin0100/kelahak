@@ -1,17 +1,6 @@
 #!/usr/bin/env bash
 # Mezon: server (Nginx) uchun TLS sertifikati — ichki CA dan.
-#
-# Ishlatish:
-#   CA_DIR=secrets/pki-ca bash scripts/pki/issue-server.sh <nom> <DNS yoki IP> [DNS yoki IP ...]
-#   masalan: bash scripts/pki/issue-server.sh toshkent mezon.toshkent.lan 10.10.1.5
-#
-# Natija secrets/pki-servers/<nom>/:
-#   <nom>.crt  — server sertifikati (+ CA zanjiri: <nom>.fullchain.crt)
-#   <nom>.key  — server yopiq kaliti (faqat shu serverda, 600 ruxsat)
-# Brauzer va boshqa serverlar CA (ca.crt) ga ishonsa, ulanish ogohlantirishsiz bo'ladi.
-#
-# Viloyat serveri markazga mTLS bilan ulanishi uchun mijoz sertifikati:
-#   CLIENT=1 bash scripts/pki/issue-server.sh samarqand-sync samarqand.lan
+
 set -euo pipefail
 export MSYS_NO_PATHCONV=1
 
