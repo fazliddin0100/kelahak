@@ -12,10 +12,17 @@ export interface InstitutionalNavItem {
   Icon: LucideIcon;
   /** Kutilayotgan elementlar soni (0 yoki yo'q bo'lsa ko'rsatilmaydi) */
   badge?: number;
+  /** alert — kutilayotgan ish (qizil); muted — bo'limdagi jami hujjatlar (kulrang) */
+  badgeTone?: 'alert' | 'muted';
 }
 
 function formatBadge(n: number): string {
   return n > 99 ? '99+' : String(n);
+}
+
+function badgeColor(tone: InstitutionalNavItem['badgeTone'], active: boolean): string {
+  if (tone === 'muted') return active ? 'bg-primary/15 text-primary' : 'bg-slate-100 text-slate-600';
+  return 'bg-red-600 text-white';
 }
 
 interface InstitutionalNavigationProps {
@@ -86,15 +93,16 @@ export default function InstitutionalNavigation({
           </button>
         </div>
         <nav id="institutional-sidebar-nav" aria-label="Asosiy navigatsiya" className={`flex flex-col gap-1 py-2 ${isCollapsed ? 'px-2' : 'px-3'}`}>
-          {items.map(({ page, label, Icon, badge }) => {
+          {items.map(({ page, label, Icon, badge, badgeTone }) => {
             const active = activePage === page;
             const hasBadge = typeof badge === 'number' && badge > 0;
+            const toneLabel = badgeTone === 'muted' ? 'ta hujjat' : 'ta kutilmoqda';
             return (
               <button
                 key={page}
                 type="button"
                 aria-current={active ? 'page' : undefined}
-                aria-label={hasBadge ? `${label}: ${badge} ta kutilmoqda` : undefined}
+                aria-label={hasBadge ? `${label}: ${badge} ${toneLabel}` : undefined}
                 title={isCollapsed ? (hasBadge ? `${label} (${badge})` : label) : undefined}
                 onClick={() => onSelect(page)}
                 className={`group flex min-h-10 items-center rounded-lg text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${isCollapsed ? 'justify-center px-0' : 'gap-3 px-3 text-left'} ${
@@ -105,14 +113,14 @@ export default function InstitutionalNavigation({
                 <span className="relative shrink-0">
                   <Icon className={`size-[18px] ${active ? 'text-primary' : 'text-slate-400 group-hover:text-primary'}`} strokeWidth={1.9} />
                   {hasBadge && isCollapsed ?
-                    <span className="absolute -right-2.5 -top-2 min-w-4 rounded-full bg-red-600 px-1 text-center text-[10px] font-semibold leading-4 text-white ring-2 ring-white">
+                    <span className={`absolute -right-2.5 -top-2 min-w-4 rounded-full px-1 text-center text-[10px] font-semibold leading-4 ring-2 ring-white tabular-nums ${badgeColor(badgeTone, active)}`}>
                       {formatBadge(badge)}
                     </span>
                   : null}
                 </span>
                 {!isCollapsed && <span className="truncate">{label}</span>}
                 {hasBadge && !isCollapsed ?
-                  <span className="ml-auto min-w-5 rounded-full bg-red-600 px-1.5 text-center text-[11px] font-semibold leading-5 text-white tabular-nums">
+                  <span className={`ml-auto min-w-5 rounded-full px-1.5 text-center text-[11px] font-semibold leading-5 tabular-nums ${badgeColor(badgeTone, active)}`}>
                     {formatBadge(badge)}
                   </span>
                 : null}
@@ -126,7 +134,7 @@ export default function InstitutionalNavigation({
       </aside>
 
       <nav aria-label="Asosiy navigatsiya" className="sticky top-16 z-40 flex gap-1 overflow-x-auto border-b border-slate-200 bg-white px-3 py-2 md:hidden">
-        {items.map(({ page, label, Icon, badge }) => {
+        {items.map(({ page, label, Icon, badge, badgeTone }) => {
           const active = activePage === page;
           const hasBadge = typeof badge === 'number' && badge > 0;
           return (
@@ -141,7 +149,7 @@ export default function InstitutionalNavigation({
               <Icon className="size-4" strokeWidth={1.9} />
               {label}
               {hasBadge ?
-                <span className="min-w-4 rounded-full bg-red-600 px-1 text-center text-[10px] font-semibold leading-4 text-white tabular-nums">
+                <span className={`min-w-4 rounded-full px-1 text-center text-[10px] font-semibold leading-4 tabular-nums ${badgeColor(badgeTone, active)}`}>
                   {formatBadge(badge)}
                 </span>
               : null}

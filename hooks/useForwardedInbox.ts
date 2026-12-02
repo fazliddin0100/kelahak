@@ -2,6 +2,7 @@
 
 import { DocumentType } from '@/types/document';
 import { useCallback, useEffect, useState } from 'react';
+import { emitNavCount } from '@/hooks/useNavCounts';
 
 export function useForwardedInbox() {
   const [documents, setDocuments] = useState<DocumentType[]>([]);
@@ -20,7 +21,9 @@ export function useForwardedInbox() {
         throw new Error(data.message || 'Ma’lumot yuklanmadi');
       }
       const data = await res.json();
-      setDocuments(data.documents ?? []);
+      const list = data.documents ?? [];
+      setDocuments(list);
+      emitNavCount('kel', list.length);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Xatolik');
       setDocuments([]);

@@ -2,44 +2,7 @@
 
 import { DocumentType } from '@/types/document';
 import { useCallback, useEffect, useState } from 'react';
-
-/** Ro'yxatga olish navbati soni o'zgarganda yuboriladigan hodisa (detail: son) */
-export const KOTIBIYAT_QUEUE_EVENT = 'kotibiyat-queue-count';
-
-/** Ro'yxatga olish uchun kelgan (hali ro'yxatga olinmagan) hujjatlar soni — menyu nishoni uchun */
-export function useKotibiyatQueueCount() {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    let alive = true;
-    const load = () =>
-      fetch('/api/documents/get-doc-kotibiyat?count=1', { credentials: 'include' })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (alive && data && typeof data.count === 'number') setCount(data.count);
-        })
-        .catch(() => {});
-    const onEvent = (e: Event) => {
-      const n = (e as CustomEvent<number>).detail;
-      if (typeof n === 'number') setCount(n);
-    };
-    const onVisible = () => {
-      if (document.visibilityState === 'visible') load();
-    };
-    load();
-    const timer = window.setInterval(load, 60_000);
-    window.addEventListener(KOTIBIYAT_QUEUE_EVENT, onEvent);
-    document.addEventListener('visibilitychange', onVisible);
-    return () => {
-      alive = false;
-      window.clearInterval(timer);
-      window.removeEventListener(KOTIBIYAT_QUEUE_EVENT, onEvent);
-      document.removeEventListener('visibilitychange', onVisible);
-    };
-  }, []);
-
-  return count;
-}
+import { emitNavCount } from '@/hooks/useNavCounts';
 
 export function useGetDocumentsKotibiyat() {
   const [documents, setDocuments] = useState<DocumentType[]>([]);
@@ -67,7 +30,7 @@ export function useGetDocumentsKotibiyat() {
       const list = Array.isArray(data.documents) ? data.documents : [];
       setDocuments(list);
       // Menyudagi «Ro'yxatga olish» sanog'ini darhol yangilash
-      window.dispatchEvent(new CustomEvent(KOTIBIYAT_QUEUE_EVENT, { detail: list.length }));
+      emitNavCount('kel', list.length);
       setProvince(data.province ?? '');
     } catch (err: unknown) {
       const message =
