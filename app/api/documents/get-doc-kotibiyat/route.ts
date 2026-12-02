@@ -199,6 +199,11 @@ export async function GET(request: NextRequest) {
         )
     );
 
+    // Menyu nishoni uchun: faqat ro'yxatga olinmagan hujjatlar soni
+    if (request.nextUrl.searchParams.get('count') === '1') {
+      return NextResponse.json({ count: documents.length }, { status: 200 });
+    }
+
     return NextResponse.json(
       {
         message: 'Ro‘yxatga olish uchun kelgan hujjatlar',

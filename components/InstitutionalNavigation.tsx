@@ -10,6 +10,12 @@ export interface InstitutionalNavItem {
   page: string;
   label: string;
   Icon: LucideIcon;
+  /** Kutilayotgan elementlar soni (0 yoki yo'q bo'lsa ko'rsatilmaydi) */
+  badge?: number;
+}
+
+function formatBadge(n: number): string {
+  return n > 99 ? '99+' : String(n);
 }
 
 interface InstitutionalNavigationProps {
@@ -80,22 +86,36 @@ export default function InstitutionalNavigation({
           </button>
         </div>
         <nav id="institutional-sidebar-nav" aria-label="Asosiy navigatsiya" className={`flex flex-col gap-1 py-2 ${isCollapsed ? 'px-2' : 'px-3'}`}>
-          {items.map(({ page, label, Icon }) => {
+          {items.map(({ page, label, Icon, badge }) => {
             const active = activePage === page;
+            const hasBadge = typeof badge === 'number' && badge > 0;
             return (
               <button
                 key={page}
                 type="button"
                 aria-current={active ? 'page' : undefined}
-                title={isCollapsed ? label : undefined}
+                aria-label={hasBadge ? `${label}: ${badge} ta kutilmoqda` : undefined}
+                title={isCollapsed ? (hasBadge ? `${label} (${badge})` : label) : undefined}
                 onClick={() => onSelect(page)}
                 className={`group flex min-h-10 items-center rounded-lg text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${isCollapsed ? 'justify-center px-0' : 'gap-3 px-3 text-left'} ${
                   active
                     ? 'bg-primary-soft text-primary shadow-[inset_3px_0_0_#c7a75b]'
                     : 'text-slate-600 hover:bg-slate-50 hover:text-primary'
                 }`}>
-                <Icon className={`size-[18px] shrink-0 ${active ? 'text-primary' : 'text-slate-400 group-hover:text-primary'}`} strokeWidth={1.9} />
+                <span className="relative shrink-0">
+                  <Icon className={`size-[18px] ${active ? 'text-primary' : 'text-slate-400 group-hover:text-primary'}`} strokeWidth={1.9} />
+                  {hasBadge && isCollapsed ?
+                    <span className="absolute -right-2.5 -top-2 min-w-4 rounded-full bg-red-600 px-1 text-center text-[10px] font-semibold leading-4 text-white ring-2 ring-white">
+                      {formatBadge(badge)}
+                    </span>
+                  : null}
+                </span>
                 {!isCollapsed && <span className="truncate">{label}</span>}
+                {hasBadge && !isCollapsed ?
+                  <span className="ml-auto min-w-5 rounded-full bg-red-600 px-1.5 text-center text-[11px] font-semibold leading-5 text-white tabular-nums">
+                    {formatBadge(badge)}
+                  </span>
+                : null}
               </button>
             );
           })}
@@ -106,8 +126,9 @@ export default function InstitutionalNavigation({
       </aside>
 
       <nav aria-label="Asosiy navigatsiya" className="sticky top-16 z-40 flex gap-1 overflow-x-auto border-b border-slate-200 bg-white px-3 py-2 md:hidden">
-        {items.map(({ page, label, Icon }) => {
+        {items.map(({ page, label, Icon, badge }) => {
           const active = activePage === page;
+          const hasBadge = typeof badge === 'number' && badge > 0;
           return (
             <button
               key={page}
@@ -119,6 +140,11 @@ export default function InstitutionalNavigation({
               }`}>
               <Icon className="size-4" strokeWidth={1.9} />
               {label}
+              {hasBadge ?
+                <span className="min-w-4 rounded-full bg-red-600 px-1 text-center text-[10px] font-semibold leading-4 text-white tabular-nums">
+                  {formatBadge(badge)}
+                </span>
+              : null}
             </button>
           );
         })}

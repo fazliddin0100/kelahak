@@ -3,8 +3,9 @@
 import UserProfile from '@/components/UserProfile';
 import InstitutionalNavigation from '@/components/InstitutionalNavigation';
 import { useTashkilot } from '@/hooks/useTashkilot';
+import { useKotibiyatQueueCount } from '@/hooks/useGetDocumentKotibiyat';
 import { BookMarked, CalendarClock, FileText, Inbox, Library, MessageCircleMore, NotebookPen, Printer } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 
 interface NavbarKotibiyatProps {
@@ -26,6 +27,11 @@ const NAV_ITEMS = [
 const NavbarKotibiyat = ({ setPage, organ }: NavbarKotibiyatProps) => {
   const [activePage, setActivePage] = useState('file');
   const { data } = useTashkilot();
+  const queueCount = useKotibiyatQueueCount();
+  const items = useMemo(
+    () => NAV_ITEMS.map((item) => (item.page === 'kel' ? { ...item, badge: queueCount } : item)),
+    [queueCount]
+  );
 
   const handleClick = (page: string) => {
     setActivePage(page);
@@ -37,7 +43,7 @@ const NavbarKotibiyat = ({ setPage, organ }: NavbarKotibiyatProps) => {
       organization={data?.organ || organ}
       role="Kotibiyat"
       activePage={activePage}
-      items={NAV_ITEMS}
+      items={items}
       onSelect={handleClick}
       profile={<UserProfile />}
     />
