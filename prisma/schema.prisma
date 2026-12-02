@@ -76,6 +76,8 @@ model Personal {
   fName     String
   sName     String
   province  String
+  /// Hudud: shahar yoki tuman (lib/uzDistricts.ts), masalan «Chilonzor tumani»
+  district  String   @default("")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

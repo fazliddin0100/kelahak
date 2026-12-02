@@ -3,6 +3,8 @@ import { useCallback, useEffect, useState } from 'react';
 
 export const useSessionsUsers = () => {
   const [users, setUsers] = useState<IUserPopulated[]>([]);
+  // Admin: viloyati (hududlar ro'yxati uchun) va shahobchasi
+  const [me, setMe] = useState<{ province: string; shahobcha: string } | null>(null);
   const [loading, setLoading] = useState(true);
 
   const fetchData = useCallback(async () => {
@@ -14,6 +16,7 @@ export const useSessionsUsers = () => {
       const json = await res.json();
       if (res.ok) {
         setUsers(json.users || []);
+        setMe(json.me ?? null);
       } else {
         setUsers([]);
       }
@@ -29,5 +32,5 @@ export const useSessionsUsers = () => {
     fetchData();
   }, [fetchData]);
 
-  return { users, loading, refetch: fetchData };
+  return { users, me, loading, refetch: fetchData };
 };

@@ -24,7 +24,6 @@ import { NextRequest, NextResponse } from 'next/server';
 // ================= CONFIG =================
 const PUBLIC_PAGE_ROUTES = [
   '/sign-in',
-  '/sign-up',
   '/superadmin/login',
   '/superadmin/register',
 ];
@@ -33,7 +32,6 @@ const PUBLIC_PAGE_ROUTES = [
 const PUBLIC_AUTH_API = [
   '/api/auth/login',
   '/api/auth/admin',
-  '/api/auth/register',
   '/api/auth/check-user',
   '/api/superadmin/login',
   '/api/superadmin/register',

@@ -12,9 +12,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { toast } from '@/components/ui/sonner';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ArrowRight, UserPlus } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { PENDING_ACCESS_MESSAGE } from '@/lib/authConstants';
@@ -181,20 +179,6 @@ export default function LoginPage() {
           </form>
         </Form>
 
-        {/* Zamonaviy "Ro‘yxatdan o‘tish" havolasi */}
-        <div className="mt-8 text-center">
-          <p className="text-sm text-gray-600 mb-3">Hisobingiz yo‘qmi?</p>
-          <Link
-            href="/sign-up"
-            className="group inline-flex items-center gap-2 text-base font-medium text-primary hover:text-primary-hover transition-colors duration-150">
-            <UserPlus className="w-5 h-5 group-hover:scale-110 transition-transform" />
-            <span className="relative">
-              Ro‘yxatdan o‘tish
-              <span className="absolute -bottom-0.5 left-0 h-0.5 w-0 bg-gold transition-all duration-150 group-hover:w-full"></span>
-            </span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
         </>
         }
       </div>

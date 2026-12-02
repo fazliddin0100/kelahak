@@ -5,6 +5,8 @@ export interface IPersonal {
   fName: string;
   sName: string;
   province: string;
+  /** Hudud: shahar yoki tuman */
+  district?: string;
   createdAt: string;
   updatedAt: string;
   __v: number;

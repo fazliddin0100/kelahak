@@ -4,6 +4,7 @@ import { requireAdminOperator } from '@/lib/userAccess';
 import { findUserById } from '@/lib/db/user';
 import { canAdminManage } from '@/lib/adminScope';
 import { logAdminAction } from '@/lib/auditLog';
+import { isDistrictOf } from '@/lib/uzDistricts';
 
 const FIELDS = {
   name: { label: 'Ism', max: 60, required: true },
@@ -12,6 +13,7 @@ const FIELDS = {
   militaryRank: { label: 'Unvon', max: 80, required: false },
   position: { label: 'Lavozim', max: 150, required: false },
   department: { label: 'Bo‘lim', max: 150, required: false },
+  district: { label: 'Hudud', max: 150, required: false },
 } as const;
 
 type FieldKey = keyof typeof FIELDS;
@@ -50,6 +52,10 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
       }
       values[key] = v;
     }
+    // Hudud faqat xodim viloyatining ro'yxatidan
+    if (values.district && !isDistrictOf(target.personal.province, values.district)) {
+      return NextResponse.json({ message: 'Hudud ro‘yxatdan tanlanishi kerak' }, { status: 400 });
+    }
     if (Object.keys(values).length === 0) {
       return NextResponse.json({ message: 'O‘zgartiriladigan ma’lumot yo‘q' }, { status: 400 });
     }
@@ -59,6 +65,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
       name: target.personal.name,
       fName: target.personal.fName,
       sName: target.personal.sName,
+      district: target.personal.district ?? '',
       militaryRank: target.job.militaryRank,
       position: target.job.position,
       department: target.job.department,
@@ -75,6 +82,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
           ...(values.name !== undefined ? { name: values.name } : {}),
           ...(values.fName !== undefined ? { fName: values.fName } : {}),
           ...(values.sName !== undefined ? { sName: values.sName } : {}),
+          ...(values.district !== undefined ? { district: values.district } : {}),
         },
       }),
       prisma.job.update({
