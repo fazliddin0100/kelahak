@@ -300,12 +300,11 @@ body {
 
 /* Komandir izohi — ko‘k qo‘lyozma uslubi */
 .commander-comment-hand {
-  font-family: 'Segoe Script', 'Brush Script MT', 'Snell Roundhand', cursive;
+  font-family: 'Times New Roman', Times, serif;
   font-style: italic;
   color: #1d4ed8;
   font-size: 1.15rem;
   line-height: 1.5;
-  letter-spacing: 0.02em;
 }
 
 /* Tahrirdan keyin ko‘rish — jadval ustunlari saqlanadi */
