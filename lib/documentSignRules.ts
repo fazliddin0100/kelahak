@@ -25,22 +25,17 @@ export type ParticipantSignDocument = {
   receiver?: SignField[] | null;
 };
 
+/**
+ * Imzolovchilar: muallif, yuboruvchi va kelishuvchilar. Qabul qiluvchilar (`receiver` — bildirgi
+ * yoki xat «Kimga») imzolamaydi — ular hujjatni oladi, shuning uchun hisobga kirmaydi; aks holda
+ * hujjat «yangi» holatda qolib, boshliqqa hech qachon yetib bormasdi.
+ */
 export function countParticipantSigned(doc: ParticipantSignDocument): number {
-  return (
-    countSigned(doc.author) +
-    countSigned(doc.sender) +
-    countSigned(doc.approvers ?? []) +
-    countSigned(doc.receiver ?? [])
-  );
+  return countSigned(doc.author) + countSigned(doc.sender) + countSigned(doc.approvers ?? []);
 }
 
 export function countParticipantFields(doc: ParticipantSignDocument): number {
-  return (
-    countFields(doc.author) +
-    countFields(doc.sender) +
-    countFields(doc.approvers ?? []) +
-    countFields(doc.receiver ?? [])
-  );
+  return countFields(doc.author) + countFields(doc.sender) + countFields(doc.approvers ?? []);
 }
 
 /**
