@@ -1,4 +1,5 @@
 import QrCode from '@/helpers/qr-code';
+import { cn } from '@/lib/utils';
 import { Approver, DateLike, DocumentType } from '@/types/document';
 import { formatShortName } from '@/lib/formatShortName';
 
@@ -553,9 +554,13 @@ export function ForwardedReviewersNote({
             order?: number;
             signedAt?: DateLike;
             comment?: string;
+            commentAt?: DateLike;
+            organization?: string;
           };
           return {
             comment: typeof row.comment === 'string' ? row.comment.trim() : '',
+            commentAt: row.commentAt,
+            organization: row.organization?.trim() || '',
             position: row.position?.trim() || '',
             militaryRank: row.militaryRank?.trim() || '',
             fullName: row.fullName?.trim() || '',
@@ -571,28 +576,43 @@ export function ForwardedReviewersNote({
   const shownQueue = queue.filter((entry) => entry.hasSigned || entry.comment);
   if (shownQueue.length === 0) return null;
 
+  // Har bir ijrochi: izohi (komandir izohi uslubida — qo'lyozma matn va chiziq), ostida o'z imzosi
   return (
-    <div className="mt-8">
-      {shownQueue.map((entry, i) => (
-        <div key={`fwd-${i}`}>
-          {entry.comment ?
-            <p className="commander-comment-hand whitespace-pre-wrap text-base">
-              {entry.comment}
-              {!entry.hasSigned && (
-                <span className="ml-2 not-italic text-sm text-slate-500">— {formatShortName(entry.fullName)}</span>
-              )}
-            </p>
-          : null}
-          <KorildiSignerBlock
-            party={{
-              position: entry.position,
-              militaryRank: entry.militaryRank,
-              fullName: entry.fullName,
-              hasSigned: entry.hasSigned,
-            }}
-          />
-        </div>
-      ))}
+    <div className="mt-8 space-y-6">
+      {shownQueue.map((entry, i) => {
+        const date = formatDocDateUz(entry.hasSigned ? (entry.signedAt ?? entry.commentAt) : entry.commentAt);
+        return (
+          <div key={`fwd-${i}`} className="max-w-[60%]">
+            {entry.comment ?
+              <>
+                <p className="commander-comment-hand whitespace-pre-wrap">{entry.comment}</p>
+                <div className="mt-1.5 max-w-[min(100%,280px)] border-b-[2.5px] border-slate-800" aria-hidden />
+              </>
+            : null}
+            <div className={cn('flex items-end gap-2 font-bold', entry.comment ? 'mt-2' : '')}>
+              {entry.hasSigned ?
+                <span className="relative size-9 shrink-0">
+                  <QrCode
+                    party={{
+                      fullName: entry.fullName,
+                      position: entry.position,
+                      militaryRank: entry.militaryRank,
+                      organization: entry.organization,
+                      signedAt: entry.signedAt,
+                    }}
+                    size={36}
+                    logoSize={14}
+                  />
+                </span>
+              : null}
+              <span className="text-sm leading-tight">{formatShortName(entry.fullName)}</span>
+              {date ?
+                <i className="text-base font-normal text-slate-700">{date}</i>
+              : null}
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
