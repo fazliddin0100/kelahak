@@ -124,6 +124,7 @@ export function ForwardQueueSidebar({
 
   const saveCommentOnly = async () => {
     if (!comment.trim()) return toast.error('Izoh yozilmadi!');
+    setSubmitting(true);
     try {
       const res = await fetch(`/api/documents/${document._id}/comments`, {
         method: 'POST',
@@ -139,8 +140,22 @@ export function ForwardQueueSidebar({
       await onRefresh?.();
     } catch {
       toast.error('Server xatosi!');
+    } finally {
+      setSubmitting(false);
     }
   };
+
+  // Bitta tugma: xodim tanlangan bo'lsa — izoh bilan birga yuboriladi; faqat izoh bo'lsa — saqlanadi
+  const hasComment = comment.trim().length > 0;
+  const hasUsers = selectedIds.length > 0;
+  const canSubmit = !submitting && (hasComment || hasUsers);
+  const submit = () => (hasUsers ? handleForward() : saveCommentOnly());
+  const submitLabel =
+    !hasUsers ? 'Izohni saqlash'
+    : signsOnForward ? 'Imzolash va rezolyutsiya bilan yuborish'
+    : isExecutorReforward ? 'Tanishdim va yo‘naltirish'
+    : hasComment ? 'Izoh bilan yuborish'
+    : 'Navbat bilan yuborish';
 
   return (
     <aside className="flex h-full w-full flex-col border-l border-slate-200 bg-white lg:w-96">
@@ -154,22 +169,17 @@ export function ForwardQueueSidebar({
 
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-600">
-            Izoh
+          <label htmlFor="forward-comment" className="mb-1.5 flex items-center justify-between text-xs font-medium text-slate-600">
+            <span>Izoh</span>
+            <span className="font-normal text-slate-400">ixtiyoriy</span>
           </label>
           <Textarea
-            placeholder="Izoh yozing..."
+            id="forward-comment"
+            placeholder="Izoh yoki rezolyutsiya matni..."
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            className="min-h-[100px] resize-none rounded-xl border-slate-200 bg-slate-50/80 text-sm"
+            className="min-h-[84px] resize-none rounded-xl border-slate-200 bg-slate-50/80 text-sm focus-visible:bg-white"
           />
-          <Button
-            variant="outline"
-            size="sm"
-            className="mt-2 w-full"
-            onClick={saveCommentOnly}>
-            Izohni saqlash
-          </Button>
         </div>
 
         {existingQueue.length > 0 ?
@@ -276,39 +286,44 @@ export function ForwardQueueSidebar({
           }
         </div>
 
-        {selectedIds.length > 0 ?
-          <div className="rounded-lg border border-gold/30 bg-gold/10 p-2">
-            <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-primary">
-              Tanlangan navbat
-            </p>
-            <ol className="space-y-0.5 text-xs text-slate-700">
-              {selectedIds.map((id, i) => {
-                const u = users.find((x) => x.userId === id);
-                return (
-                  <li key={id}>
-                    {i + 1}. {u?.fullName ?? id}
-                  </li>
-                );
-              })}
-            </ol>
+        {hasUsers ?
+          <div className="flex flex-wrap gap-1.5" aria-label="Tanlangan navbat">
+            {selectedIds.map((id, i) => {
+              const u = users.find((x) => x.userId === id);
+              return (
+                <span
+                  key={id}
+                  className="inline-flex max-w-full items-center gap-1 rounded-full bg-sky-50 py-0.5 pl-1 pr-2 text-xs text-sky-900 ring-1 ring-sky-200">
+                  <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+                    {i + 1}
+                  </span>
+                  <span className="truncate">{u?.fullName ?? id}</span>
+                </span>
+              );
+            })}
           </div>
         : null}
       </div>
 
       <div className="shrink-0 border-t border-slate-100 p-4">
         <Button
-          disabled={submitting || selectedIds.length === 0}
-          onClick={handleForward}
+          disabled={!canSubmit}
+          onClick={submit}
           className="w-full gap-2 rounded-md bg-primary text-white transition-colors duration-150 hover:bg-primary-hover">
           {submitting ?
             <Loader2 className="size-4 animate-spin" />
-          : <Send className="size-4" />}
-          {signsOnForward ?
-            'Imzolash va rezolyutsiya bilan yuborish'
-          : isExecutorReforward ?
-            'Tanishdim va yo‘naltirish'
-          : 'Navbat bilan yuborish'}
+          : hasUsers ?
+            <Send className="size-4" />
+          : <MessageSquarePlus className="size-4" />}
+          {submitLabel}
         </Button>
+        <p className="mt-2 text-center text-[11px] text-slate-500">
+          {hasUsers ?
+            `${selectedIds.length} ta xodimga navbat bilan yuboriladi${hasComment ? ', izoh bilan' : ''}`
+          : hasComment ?
+            'Faqat izoh saqlanadi — yuborish uchun xodim tanlang'
+          : 'Izoh yozing yoki xodim tanlang'}
+        </p>
       </div>
     </aside>
   );
