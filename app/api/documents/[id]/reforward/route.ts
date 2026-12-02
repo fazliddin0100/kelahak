@@ -6,6 +6,8 @@ import {
   buildPersonalFullName,
   canForwardReviewerSign,
   normalizeForwardQueue,
+  isWorkflowClosed,
+  WORKFLOW_CLOSED_MESSAGE,
 } from '@/lib/forwardQueue';
 import { isSameUnitAsCommander } from '@/lib/unitPeerMatch';
 import { isValidDbId, serializeDocumentForApi, updateDocument } from '@/lib/db/document';
@@ -42,12 +44,12 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     if (userIds.length === 0) {
       return NextResponse.json({ message: 'Kamida bitta xodimni tanlang' }, { status: 400 });
     }
-    if (comment.length < 3) {
-      return NextResponse.json({ message: 'Rezolyutsiya (topshiriq) matnini yozing' }, { status: 400 });
-    }
 
     const document = await loadViewableDocument(id, auth);
     if (!document) return documentNotFoundResponse();
+    if (isWorkflowClosed(document)) {
+      return NextResponse.json({ message: WORKFLOW_CLOSED_MESSAGE }, { status: 400 });
+    }
     const docView = serializeDocumentForApi(document) as unknown as DocumentType;
     if (!canForwardReviewerSign(docView, auth.userId)) {
       return NextResponse.json(

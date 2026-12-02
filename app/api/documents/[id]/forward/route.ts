@@ -29,6 +29,7 @@ import {
   type VerifiedDocumentSignature,
 } from '@/lib/eimzo/documentSign';
 import { logDocumentEvent } from '@/lib/documentEvents';
+import { isWorkflowClosed, WORKFLOW_CLOSED_MESSAGE } from '@/lib/forwardQueue';
 import { type NextRequest, NextResponse } from 'next/server';
 
 const MAX_COMMENT_LENGTH = 2000;
@@ -83,6 +84,10 @@ export async function POST(
     const document = await loadViewableDocument(id, auth);
     if (!document) {
       return documentNotFoundResponse();
+    }
+
+    if (isWorkflowClosed(document)) {
+      return NextResponse.json({ message: WORKFLOW_CLOSED_MESSAGE }, { status: 400 });
     }
 
     if (!isDocumentEditableStatus(document.status)) {

@@ -37,6 +37,7 @@ import {
 import { resolveIdReference } from '@/lib/resolveIdReference';
 import { DocumentStatus } from '@/types/document-status.enum';
 import { logDocumentEvent } from '@/lib/documentEvents';
+import { isWorkflowClosed, WORKFLOW_CLOSED_MESSAGE } from '@/lib/forwardQueue';
 import { getSignerMeta, type SignerMeta } from '@/lib/documentSignerMeta';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -106,6 +107,10 @@ export async function POST(
     const document = await loadViewableDocument(id, auth);
     if (!document) {
       return documentNotFoundResponse();
+    }
+
+    if (isWorkflowClosed(document)) {
+      return NextResponse.json({ message: WORKFLOW_CLOSED_MESSAGE }, { status: 400 });
     }
 
     // Har bir user hujjatni faqat o'zining E-IMZO kaliti bilan imzolaydi (sertifikatsiz — taqiq)

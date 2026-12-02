@@ -6,11 +6,17 @@ import {
 } from '@/lib/documentAccess';
 import { isDocumentEditableStatus } from '@/lib/documentEditRules';
 import { buildForwardedSignerFromUserId } from '@/lib/documentForwardedSigner';
-import { buildPersonalFullName } from '@/lib/forwardQueue';
+import {
+  buildPersonalFullName,
+  findQueueEntryForUser,
+  isWorkflowClosed,
+  WORKFLOW_CLOSED_MESSAGE,
+} from '@/lib/forwardQueue';
 import { isSameUnitAsCommander } from '@/lib/unitPeerMatch';
 import { findUserById, findUsersByIds } from '@/lib/db/user';
 import connectToDatabase from '@/lib/prisma';
-import { isValidDbId, updateDocument } from '@/lib/db/document';
+import { isValidDbId, serializeDocumentForApi, updateDocument } from '@/lib/db/document';
+import type { DocumentType } from '@/types/document';
 import { type NextRequest, NextResponse } from 'next/server';
 
 const MAX_COMMENT_LENGTH = 2000;
@@ -31,13 +37,6 @@ export async function POST(
     if (isAuthError(auth)) return auth;
     const { userId } = auth;
 
-    if (!isCommanderActor(auth)) {
-      return NextResponse.json(
-        { message: 'Izohni faqat komandir qoldirishi mumkin' },
-        { status: 403 }
-      );
-    }
-
     const body = await request.json();
     const text = body?.text;
     const comment =
@@ -52,6 +51,28 @@ export async function POST(
     const document = await loadViewableDocument(id, auth);
     if (!document) {
       return documentNotFoundResponse();
+    }
+
+    if (isWorkflowClosed(document)) {
+      return NextResponse.json({ message: WORKFLOW_CLOSED_MESSAGE }, { status: 400 });
+    }
+
+    // Yo'naltirilgan xodim (ijrochi) — izoh navbatdagi o'z yozuviga saqlanadi
+    if (!isCommanderActor(auth)) {
+      const docView = serializeDocumentForApi(document) as unknown as DocumentType;
+      const entry = findQueueEntryForUser(docView, userId);
+      if (!entry) {
+        return NextResponse.json(
+          { message: 'Izohni komandir yoki hujjat yo‘naltirilgan xodim qoldiradi' },
+          { status: 403 }
+        );
+      }
+      const queue = (Array.isArray(document.forwardedTo) ? document.forwardedTo : []) as Record<string, unknown>[];
+      const forwardedTo = queue.map((item) =>
+        String(item.userId ?? '') === userId ? { ...item, comment, commentAt: new Date() } : item
+      );
+      await updateDocument(id, { forwardedTo });
+      return NextResponse.json({ message: 'Izoh saqlandi' }, { status: 200 });
     }
 
     if (!isDocumentEditableStatus(document.status)) {

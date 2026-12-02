@@ -552,8 +552,10 @@ export function ForwardedReviewersNote({
             hasSigned?: boolean;
             order?: number;
             signedAt?: DateLike;
+            comment?: string;
           };
           return {
+            comment: typeof row.comment === 'string' ? row.comment.trim() : '',
             position: row.position?.trim() || '',
             militaryRank: row.militaryRank?.trim() || '',
             fullName: row.fullName?.trim() || '',
@@ -565,21 +567,31 @@ export function ForwardedReviewersNote({
         .sort((a, b) => a.order - b.order)
     : [];
 
-  const signedQueue = queue.filter((entry) => entry.hasSigned);
-  if (signedQueue.length === 0) return null;
+  // Imzolagan ijrochilar va izoh qoldirganlar (izoh imzodan oldin ham ko'rinadi)
+  const shownQueue = queue.filter((entry) => entry.hasSigned || entry.comment);
+  if (shownQueue.length === 0) return null;
 
   return (
     <div className="mt-8">
-      {signedQueue.map((entry, i) => (
-        <KorildiSignerBlock
-          key={`fwd-${i}`}
-          party={{
-            position: entry.position,
-            militaryRank: entry.militaryRank,
-            fullName: entry.fullName,
-            hasSigned: entry.hasSigned,
-          }}
-        />
+      {shownQueue.map((entry, i) => (
+        <div key={`fwd-${i}`}>
+          {entry.comment ?
+            <p className="commander-comment-hand whitespace-pre-wrap text-base">
+              {entry.comment}
+              {!entry.hasSigned && (
+                <span className="ml-2 not-italic text-sm text-slate-500">— {formatShortName(entry.fullName)}</span>
+              )}
+            </p>
+          : null}
+          <KorildiSignerBlock
+            party={{
+              position: entry.position,
+              militaryRank: entry.militaryRank,
+              fullName: entry.fullName,
+              hasSigned: entry.hasSigned,
+            }}
+          />
+        </div>
       ))}
     </div>
   );

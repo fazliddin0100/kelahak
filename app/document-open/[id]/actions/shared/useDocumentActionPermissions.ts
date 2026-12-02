@@ -3,6 +3,7 @@
 import {
   canForwardReviewerSign,
   findQueueEntryForUser,
+  isLastExecutorReadyForWorkFile,
 } from '@/lib/forwardQueue';
 import { canUserEditOwnDocument } from '@/lib/documentEditRules';
 import {
@@ -142,7 +143,8 @@ export function useDocumentActionPermissions({
     const canSubmitKotibiyat =
       isOwner && canOwnerSubmitToKotibiyat(document);
     const canLinkWorkFile =
-      isOwner && canOwnerLinkToNomeklatura(document);
+      (isOwner && canOwnerLinkToNomeklatura(document)) ||
+      (!!currentUserId && !linked && isLastExecutorReadyForWorkFile(document, currentUserId));
 
     if (roleGroup === 'kotibiyat') {
       return {

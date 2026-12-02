@@ -88,9 +88,6 @@ export function ForwardQueueSidebar({
     }
     setSubmitting(true);
     try {
-      if (isExecutorReforward && comment.trim().length < 3) {
-        return toast.error('Rezolyutsiya (topshiriq) matnini yozing');
-      }
       // Rezolyutsiya va «tanishdim» ham imzo (QR) — har doim o'z E-IMZO kaliti bilan
       let eimzo: unknown;
       {

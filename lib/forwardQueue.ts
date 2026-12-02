@@ -70,6 +70,25 @@ export function normalizeForwardQueue(document: DocumentType): ForwardQueueEntry
     .sort((a, b) => a.order - b.order);
 }
 
+/**
+ * Navbatdagi OXIRGI ijrochi hujjatni ish jildga biriktira oladi: navbat oxiri shu user va
+ * hamma (o'zi ham — «Tanishdim» E-IMZO bilan) imzolagan. Kimgadir qayta yo'naltirsa,
+ * yangi xodimlar navbat oxiriga qo'shiladi va bu huquq ularga o'tadi.
+ */
+export function isLastExecutorReadyForWorkFile(document: DocumentType, userId: string): boolean {
+  const queue = normalizeForwardQueue(document);
+  if (queue.length === 0) return false;
+  const last = queue[queue.length - 1];
+  return last.userId === userId.trim() && queue.every((q) => q.hasSigned);
+}
+
+/** Hujjat ish jildga biriktirilgan — barcha amallar (imzo, izoh, yo'naltirish) yakunlangan */
+export function isWorkflowClosed(document: { status?: string | null }): boolean {
+  return document.status === DocumentStatus.IN_WORK_FILE || document.status === DocumentStatus.ARCHIVED;
+}
+
+export const WORKFLOW_CLOSED_MESSAGE = 'Hujjat ish jildga biriktirilgan — barcha amallar yakunlangan.';
+
 export function hasPendingForwardSignatures(document: DocumentType): boolean {
   return normalizeForwardQueue(document).some((q) => !q.hasSigned);
 }

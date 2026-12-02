@@ -18,6 +18,8 @@ import {
 } from '@/lib/db/document';
 import { serializeNomeklaturaPopulated } from '@/lib/db/nomeklatura';
 import { DocumentStatus } from '@/types/document-status.enum';
+import type { DocumentType } from '@/types/document';
+import { isLastExecutorReadyForWorkFile } from '@/lib/forwardQueue';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(
@@ -52,9 +54,16 @@ export async function POST(
 
     const docView = serializeDocumentForApi(document);
     const isOwner = document.ownerId === userId;
+    // Navbatdagi oxirgi ijrochi («Tanishdim» bilan imzolagan) — ish jildga biriktirib, jarayonni yakunlaydi
+    const isLastExecutor =
+      !isOwner && isLastExecutorReadyForWorkFile(docView as unknown as DocumentType, userId);
+    if (isLastExecutor && document.status === DocumentStatus.IN_WORK_FILE) {
+      return NextResponse.json({ message: 'Hujjat allaqachon ish jildda' }, { status: 400 });
+    }
 
     if (
       !isOwner &&
+      !isLastExecutor &&
       !(
         isKotibiyatActor(auth) &&
         regionsMatch(document.ownerRegion, province)
@@ -96,7 +105,7 @@ export async function POST(
       );
     }
 
-    if (isOwner) {
+    if (isOwner || isLastExecutor) {
       if (!nomeklaturaId) {
         return NextResponse.json(
           { message: 'Ish jildni ro‘yxatdan tanlang' },
@@ -172,7 +181,7 @@ export async function POST(
 
     const updated = await updateDocument(id, {
       nomenclatureId: nomeklaturaId,
-      status: isOwner ? DocumentStatus.IN_WORK_FILE : document.status,
+      status: isOwner || isLastExecutor ? DocumentStatus.IN_WORK_FILE : document.status,
     });
     await logDocumentEvent({ documentId: id, actorId: userId, type: 'linked_workfile' });
 
