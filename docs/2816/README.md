@@ -17,7 +17,7 @@ Avtomatik tahlil: `node_modules/.bin/jiti scripts/ndv/analyze.ts` → [hisobot-a
 ## 1. Tahlil obyekti
 
 **Axborotni muhofaza qilish vositasi (AMV) — kriptografik modul:** `lib/crypto/uz/*` (O'zMSt 270/285/286),
-`lib/crypto/mezon/*` (Mezon/1 protokoli). 14 fayl, 203 funksional obyekt, 58 axborot obyekti (jadvallar, konstantalar).
+`lib/crypto/mezon/*` (Mezon/1 protokoli). 17 fayl, 227 funksional obyekt, 80 axborot obyekti (jadvallar, konstantalar).
 Tashqi bog'liqligi **yo'q** — faqat o'z fayllari va platformaning `crypto.getRandomValues` funksiyasi.
 
 **Uni o'rab turgan tizim:** Mezon veb-ilovasi (477 ta TS/JS fayl, 858 ta npm paket) va Mezon agenti (C#).
@@ -32,10 +32,10 @@ Belgilar: ✅ bajarilgan, ⚠️ qisman, ❌ bajarilmagan. Daraja ustuni — tal
 | **Hujjatlar tarkibi:** spetsifikatsiya, dastur tavsifi, dastur matni, sinov dasturi va metodikasi, foydalanuvchi qo'llanmasi | 4 | ⚠️ algoritmlar va protokol tavsifi, sinov dasturlari bor; ESPD shaklidagi rasmiy to'plam yo'q | ⚠️ README va qo'llanma bo'limi bor, rasmiy to'plam yo'q |
 | **Manba kodi to'liqligi va fayl darajasida ortiqcha yo'qligi** | 4 | ✅ barcha fayllar ishlatiladi | ❌ 54 ta ishlatilmaydigan fayl (§3.1) |
 | **Manba kodi va bajariladigan kod mosligi** (qayta yig'iladigan build) | 4 | ⚠️ manba nazorat yig'indilari bor; build natijasi bilan solishtirilmagan | ⚠️ `npm ci` + qotirilgan versiyalar; bit-bitigacha takrorlanishi tekshirilmagan |
-| **Funksional obyektlar darajasida ortiqcha yo'qligi** | 3 | ✅ o'lik funksiya yo'q (203/203 chaqiriladi yoki ommaviy API) | — tahlil qilinmagan |
+| **Funksional obyektlar darajasida ortiqcha yo'qligi** | 3 | ✅ o'lik funksiya yo'q (227/227 chaqiriladi yoki ommaviy API) | — tahlil qilinmagan |
 | **Funksional obyektlar o'rtasidagi bog'lanishlar** (boshqaruv bo'yicha — chaqiruvlar grafi) | 3 | ✅ to'liq graf JSON da | — |
-| **Axborot obyektlari bilan bog'lanishlar** | 3 | ✅ 58 obyekt, har birining o‘quvchilari | — |
-| **Dinamik tahlil: funksional obyektlarning bajarilishi** | 3 | ✅ 203/203 testlarda bajariladi (155 ta tekshiruv: selftest 128 + mezon-test 27) | — |
+| **Axborot obyektlari bilan bog'lanishlar** | 3 | ✅ 80 obyekt, har birining o‘quvchilari | — |
+| **Dinamik tahlil: funksional obyektlarning bajarilishi** | 3 | ✅ 227/227 testlarda bajariladi (170 ta tekshiruv: selftest 143 + mezon-test 27) | — |
 | **Bajarilish yo'llari (tarmoqlanish) nazorati** | 2 | ⚠️ faqat funksiya darajasida; shart tarmoqlari bo'yicha qamrov o'lchanmagan | — |
 | **Potensial xavfli konstruksiyalar yo'qligi** (eval, dinamik kod, yashirin tarmoq, tasodifiy bo'lmagan RNG) | 3–1 | ✅ topilmadi | ✅ tashqi manzil yo'q; 10 ta joy ko'rib chiqildi, xavfli emas (§3.2) |
 | **Ekspert semantik tahlili** (har bir funksiyaning deklaratsiyaga mosligi) | 1 | ⚠️ algoritmlar standart nazorat misollari bilan tasdiqlangan; mustaqil ekspertiza yo'q | — |

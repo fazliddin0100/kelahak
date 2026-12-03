@@ -3,7 +3,9 @@
 import LoadingState from '@/components/LoadingState';
 import type { KatCase, KatReport, KatSection } from '@/lib/crypto/uz/katReport';
 import { cn } from '@/lib/utils';
-import { CheckCircle2, FlaskConical, RefreshCw, XCircle } from 'lucide-react';
+import { CheckCircle2, FlaskConical, Keyboard, RefreshCw, XCircle } from 'lucide-react';
+import { useState } from 'react';
+import CryptoManualCheck from './crypto-manual';
 import useSWR from 'swr';
 import { SaSectionShell } from './shared';
 
@@ -128,7 +130,7 @@ const fetcher = (url: string) =>
     return r.json() as Promise<KatReport>;
   });
 
-export default function SuperAdminCryptoKat() {
+function StandardKat() {
   const { data: report, error: swrError, isValidating: loading, mutate } = useSWR('/api/superadmin/crypto-kat', fetcher, {
     revalidateOnFocus: false,
   });
@@ -176,5 +178,46 @@ export default function SuperAdminCryptoKat() {
         </>
       )}
     </SaSectionShell>
+  );
+}
+
+export default function SuperAdminCryptoKat() {
+  const [tab, setTab] = useState<'standard' | 'manual'>('standard');
+  const tabs = [
+    { id: 'standard' as const, label: 'Standart nazorat misollari', Icon: FlaskConical },
+    { id: 'manual' as const, label: 'Qo‘lda tekshirish', Icon: Keyboard },
+  ];
+  return (
+    <div>
+      <div className="mx-auto w-full max-w-[1600px] px-4 pt-6 sm:px-6">
+        <div role="tablist" className="inline-flex rounded-lg border border-slate-200 bg-white p-1">
+          {tabs.map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={tab === id}
+              onClick={() => setTab(id)}
+              className={cn(
+                'inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
+                tab === id ? 'bg-primary text-white' : 'text-slate-600 hover:bg-slate-50'
+              )}>
+              <Icon className="size-3.5" />
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      {tab === 'standard' ? (
+        <StandardKat />
+      ) : (
+        <SaSectionShell
+          title="Kriptomodulni qo‘lda tekshirish"
+          description="Qiymatlarni kiriting: kirish qiymatlari tekshiriladi, natija hisoblanadi va kutilgan qiymat bilan solishtiriladi"
+          icon={Keyboard}>
+          <CryptoManualCheck />
+        </SaSectionShell>
+      )}
+    </div>
   );
 }

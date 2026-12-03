@@ -1399,6 +1399,8 @@
       "eksport": true,
       "chaqiradi": [],
       "chaqiriladi": [
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#signSection",
         "lib/crypto/uz/mst286Sign.ts#<modul>",
         "lib/crypto/uz/selfTest.ts#<modul>",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
@@ -1406,7 +1408,7 @@
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 30
+      "testdaBajarildi": 35
     },
     {
       "id": "lib/crypto/uz/bytes.ts#bigToBytesBE",
@@ -1426,7 +1428,7 @@
         "lib/crypto/uz/mst286Sign.ts#sign"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 184
+      "testdaBajarildi": 186
     },
     {
       "id": "lib/crypto/uz/bytes.ts#bigToBytesLE",
@@ -1438,13 +1440,17 @@
         "lib/crypto/uz/bytes.ts#bigToBytesBE"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#signSection",
         "lib/crypto/uz/selfTest.ts#<modul>",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
       ],
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 3
+      "testdaBajarildi": 5
     },
     {
       "id": "lib/crypto/uz/bytes.ts#bytesToBigBE",
@@ -1467,7 +1473,7 @@
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 612
+      "testdaBajarildi": 614
     },
     {
       "id": "lib/crypto/uz/bytes.ts#bytesToBigLE",
@@ -1483,7 +1489,7 @@
         "lib/crypto/uz/mst286Sign.ts#hashToE"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 69
+      "testdaBajarildi": 71
     },
     {
       "id": "lib/crypto/uz/bytes.ts#bytesToHex",
@@ -1495,6 +1501,10 @@
       "chaqiriladi": [
         "lib/crypto/uz/bytes.ts#bytesToBigBE",
         "lib/crypto/uz/bytes.ts#leToWordHex",
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#aesSection",
         "lib/crypto/uz/selfTest.ts#<modul>",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
       ],
@@ -1503,7 +1513,7 @@
         "scripts/crypto/selftest.ts",
         "scripts/crypto/wrap-key.ts"
       ],
-      "testdaBajarildi": 1163
+      "testdaBajarildi": 1213
     },
     {
       "id": "lib/crypto/uz/bytes.ts#concatBytes",
@@ -1549,7 +1559,7 @@
         "lib/crypto/uz/mst285Mac.ts#Hmac285.verify"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 106
+      "testdaBajarildi": 111
     },
     {
       "id": "lib/crypto/uz/bytes.ts#hexToBytes",
@@ -1560,13 +1570,17 @@
       "chaqiradi": [],
       "chaqiriladi": [
         "lib/crypto/uz/bytes.ts#bigToBytesBE",
-        "lib/crypto/uz/bytes.ts#wordHexToLe"
+        "lib/crypto/uz/bytes.ts#wordHexToLe",
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#parseField",
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#aesSection"
       ],
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts",
         "scripts/crypto/wrap-key.ts"
       ],
-      "testdaBajarildi": 205
+      "testdaBajarildi": 303
     },
     {
       "id": "lib/crypto/uz/bytes.ts#leToWordHex",
@@ -1578,13 +1592,18 @@
         "lib/crypto/uz/bytes.ts#bytesToHex"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#wordsOut",
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#block64Section",
+        "lib/crypto/uz/katReport.ts#hashSection",
         "lib/crypto/uz/selfTest.ts#<modul>",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
       ],
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 17
+      "testdaBajarildi": 39
     },
     {
       "id": "lib/crypto/uz/bytes.ts#randomBytes",
@@ -1608,7 +1627,7 @@
         "scripts/crypto/mezon-test.ts",
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 66835
+      "testdaBajarildi": 94664
     },
     {
       "id": "lib/crypto/uz/bytes.ts#readU32BE",
@@ -1628,7 +1647,7 @@
         "lib/crypto/uz/mst270Aes.ts#inc32"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 596346
+      "testdaBajarildi": 597101
     },
     {
       "id": "lib/crypto/uz/bytes.ts#readU32LE",
@@ -1648,7 +1667,7 @@
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 282334
+      "testdaBajarildi": 282954
     },
     {
       "id": "lib/crypto/uz/bytes.ts#u64BE",
@@ -1672,6 +1691,10 @@
       "eksport": true,
       "chaqiradi": [],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#parseField",
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#hashSection",
         "lib/crypto/uz/selfTest.ts#<modul>",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
       ],
@@ -1679,7 +1702,7 @@
         "scripts/crypto/mezon-test.ts",
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 44
+      "testdaBajarildi": 49
     },
     {
       "id": "lib/crypto/uz/bytes.ts#wipe",
@@ -1711,7 +1734,7 @@
         "lib/crypto/uz/mst286Sign.ts#generateKeyPair"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 10210
+      "testdaBajarildi": 10224
     },
     {
       "id": "lib/crypto/uz/bytes.ts#wordHexToLe",
@@ -1723,13 +1746,15 @@
         "lib/crypto/uz/bytes.ts#hexToBytes"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#block64Section",
         "lib/crypto/uz/selfTest.ts#<modul>",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
       ],
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 5
+      "testdaBajarildi": 17
     },
     {
       "id": "lib/crypto/uz/bytes.ts#writeU32BE",
@@ -1749,7 +1774,7 @@
         "lib/crypto/uz/mst285Mac.ts#pbkdf2_285"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 298086
+      "testdaBajarildi": 298459
     },
     {
       "id": "lib/crypto/uz/bytes.ts#writeU32LE",
@@ -1768,7 +1793,7 @@
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 56578
+      "testdaBajarildi": 56702
     },
     {
       "id": "lib/crypto/uz/bytes.ts#xorBytes",
@@ -1787,6 +1812,425 @@
       "testdaBajarildi": 172
     },
     {
+      "id": "lib/crypto/uz/katManual.ts#bytesLabel",
+      "tur": "funksiya",
+      "satr": 34,
+      "hajm": 1,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#parseField"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 21
+    },
+    {
+      "id": "lib/crypto/uz/katManual.ts#checkLength",
+      "tur": "funksiya",
+      "satr": 51,
+      "hajm": 6,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#parseField"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 22
+    },
+    {
+      "id": "lib/crypto/uz/katManual.ts#clean",
+      "tur": "funksiya",
+      "satr": 30,
+      "hajm": 1,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#compareExpected",
+        "lib/crypto/uz/katManual.ts#parseField"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 73
+    },
+    {
+      "id": "lib/crypto/uz/katManual.ts#compareExpected",
+      "tur": "funksiya",
+      "satr": 212,
+      "hajm": 33,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/katManual.ts#clean",
+        "lib/crypto/uz/katManual.ts#groupWords"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#runManualCheck"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 22
+    },
+    {
+      "id": "lib/crypto/uz/katManual.ts#compute",
+      "tur": "funksiya",
+      "satr": 147,
+      "hajm": 63,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#bigToBytesLE",
+        "lib/crypto/uz/bytes.ts#bytesToHex",
+        "lib/crypto/uz/katManual.ts#curveOf",
+        "lib/crypto/uz/katManual.ts#intOut",
+        "lib/crypto/uz/katManual.ts#sboxOf",
+        "lib/crypto/uz/katManual.ts#wordsOut",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.constructor",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.decryptBlock",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptBlock",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.constructor",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.open",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.cfbDecrypt",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.cfbEncrypt",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.constructor",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.decryptBlock",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptBlock",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.gamma",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.imito",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.constructor",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.digest",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.update",
+        "lib/crypto/uz/mst285Mac.ts#hmac285",
+        "lib/crypto/uz/mst286Sign.ts#basePoint",
+        "lib/crypto/uz/mst286Sign.ts#invMod",
+        "lib/crypto/uz/mst286Sign.ts#mod",
+        "lib/crypto/uz/mst286Sign.ts#pointAdd",
+        "lib/crypto/uz/mst286Sign.ts#publicFromPrivate",
+        "lib/crypto/uz/mst286Sign.ts#scalarMul",
+        "lib/crypto/uz/mst286Sign.ts#signWithK",
+        "lib/crypto/uz/mst286Sign.ts#verifyRS"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#runManualCheck"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 12
+    },
+    {
+      "id": "lib/crypto/uz/katManual.ts#curveOf",
+      "tur": "funksiya",
+      "satr": 112,
+      "hajm": 3,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katManual.ts#extraChecks"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 6
+    },
+    {
+      "id": "lib/crypto/uz/katManual.ts#extraChecks",
+      "tur": "funksiya",
+      "satr": 120,
+      "hajm": 24,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/katManual.ts#curveOf",
+        "lib/crypto/uz/mst286Sign.ts#isOnCurve"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#runManualCheck"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 12
+    },
+    {
+      "id": "lib/crypto/uz/katManual.ts#groupWords",
+      "tur": "funksiya",
+      "satr": 31,
+      "hajm": 1,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#compareExpected",
+        "lib/crypto/uz/katManual.ts#wordsOut"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 8
+    },
+    {
+      "id": "lib/crypto/uz/katManual.ts#intOut",
+      "tur": "funksiya",
+      "satr": 33,
+      "hajm": 1,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#compute"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 10
+    },
+    {
+      "id": "lib/crypto/uz/katManual.ts#parseField",
+      "tur": "funksiya",
+      "satr": 59,
+      "hajm": 50,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#hexToBytes",
+        "lib/crypto/uz/bytes.ts#utf8",
+        "lib/crypto/uz/katManual.ts#bytesLabel",
+        "lib/crypto/uz/katManual.ts#checkLength",
+        "lib/crypto/uz/katManual.ts#clean",
+        "lib/crypto/uz/katManual.ts#parseSBox"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#runManualCheck"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 49
+    },
+    {
+      "id": "lib/crypto/uz/katManual.ts#parseSBox",
+      "tur": "funksiya",
+      "satr": 36,
+      "hajm": 14,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Block64.ts#validateSBox"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#parseField"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 2
+    },
+    {
+      "id": "lib/crypto/uz/katManual.ts#runManualCheck",
+      "tur": "funksiya",
+      "satr": 246,
+      "hajm": 38,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/katManual.ts#compareExpected",
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katManual.ts#extraChecks",
+        "lib/crypto/uz/katManual.ts#parseField",
+        "lib/crypto/uz/katManual.ts#visible"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "app/api/superadmin/crypto-kat/manual/route.ts",
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 14
+    },
+    {
+      "id": "lib/crypto/uz/katManual.ts#sboxOf",
+      "tur": "funksiya",
+      "satr": 115,
+      "hajm": 3,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#compute"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 4
+    },
+    {
+      "id": "lib/crypto/uz/katManual.ts#visible",
+      "tur": "funksiya",
+      "satr": 110,
+      "hajm": 1,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#runManualCheck"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 52
+    },
+    {
+      "id": "lib/crypto/uz/katManual.ts#wordsOut",
+      "tur": "funksiya",
+      "satr": 32,
+      "hajm": 1,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#leToWordHex",
+        "lib/crypto/uz/katManual.ts#groupWords"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#compute"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 4
+    },
+    {
+      "id": "lib/crypto/uz/katReport.ts#aesSection",
+      "tur": "funksiya",
+      "satr": 41,
+      "hajm": 97,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#bytesToHex",
+        "lib/crypto/uz/bytes.ts#hexToBytes",
+        "lib/crypto/uz/katReport.ts#out",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.constructor",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.decryptBlock",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptBlock",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptBlockSpec",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.roundWord",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.constructor",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.open",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/katReport.ts#buildKatReport"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 1
+    },
+    {
+      "id": "lib/crypto/uz/katReport.ts#block64Section",
+      "tur": "funksiya",
+      "satr": 145,
+      "hajm": 29,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#leToWordHex",
+        "lib/crypto/uz/bytes.ts#wordHexToLe",
+        "lib/crypto/uz/katReport.ts#out",
+        "lib/crypto/uz/katReport.ts#sboxRows",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.constructor",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.decryptBlock",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptBlock"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/katReport.ts#buildKatReport"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 1
+    },
+    {
+      "id": "lib/crypto/uz/katReport.ts#buildKatReport",
+      "tur": "funksiya",
+      "satr": 318,
+      "hajm": 19,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/katReport.ts#aesSection",
+        "lib/crypto/uz/katReport.ts#block64Section",
+        "lib/crypto/uz/katReport.ts#hashSection",
+        "lib/crypto/uz/katReport.ts#signSection",
+        "lib/crypto/uz/params.ts#systemHashParamsOrNull"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "app/api/superadmin/crypto-kat/route.ts",
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 1
+    },
+    {
+      "id": "lib/crypto/uz/katReport.ts#hashSection",
+      "tur": "funksiya",
+      "satr": 175,
+      "hajm": 49,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#leToWordHex",
+        "lib/crypto/uz/bytes.ts#utf8",
+        "lib/crypto/uz/katReport.ts#out",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.constructor",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.digest",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.update"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/katReport.ts#buildKatReport"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 1
+    },
+    {
+      "id": "lib/crypto/uz/katReport.ts#hx",
+      "tur": "funksiya",
+      "satr": 39,
+      "hajm": 1,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/katReport.ts#signSection"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 17
+    },
+    {
+      "id": "lib/crypto/uz/katReport.ts#norm",
+      "tur": "funksiya",
+      "satr": 27,
+      "hajm": 1,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/katReport.ts#out"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 102
+    },
+    {
+      "id": "lib/crypto/uz/katReport.ts#out",
+      "tur": "funksiya",
+      "satr": 29,
+      "hajm": 9,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/katReport.ts#norm"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/katReport.ts#aesSection",
+        "lib/crypto/uz/katReport.ts#block64Section",
+        "lib/crypto/uz/katReport.ts#hashSection",
+        "lib/crypto/uz/katReport.ts#signSection"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 51
+    },
+    {
+      "id": "lib/crypto/uz/katReport.ts#sboxRows",
+      "tur": "funksiya",
+      "satr": 139,
+      "hajm": 5,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/katReport.ts#block64Section"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 1
+    },
+    {
+      "id": "lib/crypto/uz/katReport.ts#signSection",
+      "tur": "funksiya",
+      "satr": 225,
+      "hajm": 92,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#bigFromHex",
+        "lib/crypto/uz/bytes.ts#bigToBytesLE",
+        "lib/crypto/uz/katReport.ts#hx",
+        "lib/crypto/uz/katReport.ts#out",
+        "lib/crypto/uz/mst286Sign.ts#publicFromPrivate",
+        "lib/crypto/uz/mst286Sign.ts#signWithK",
+        "lib/crypto/uz/mst286Sign.ts#verifyRS"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/katReport.ts#buildKatReport"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 1
+    },
+    {
       "id": "lib/crypto/uz/mst270Aes.ts#expandKey",
       "tur": "funksiya",
       "satr": 60,
@@ -1800,7 +2244,7 @@
         "lib/crypto/uz/mst270Aes.ts#Mst270Aes.constructor"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 359
+      "testdaBajarildi": 387
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#gctr",
@@ -1819,7 +2263,7 @@
         "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 466
+      "testdaBajarildi": 492
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#gfMul",
@@ -1867,7 +2311,7 @@
         "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 250
+      "testdaBajarildi": 263
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#Ghash.digest",
@@ -1885,7 +2329,7 @@
         "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 250
+      "testdaBajarildi": 263
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#Ghash.mulBlock",
@@ -1898,7 +2342,7 @@
         "lib/crypto/uz/mst270Aes.ts#Ghash.update"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 73986
+      "testdaBajarildi": 74039
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#Ghash.update",
@@ -1917,7 +2361,7 @@
         "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 738
+      "testdaBajarildi": 777
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#gmul",
@@ -1933,7 +2377,7 @@
         "lib/crypto/uz/mst270Aes.ts#Mst270Aes.decryptBlock"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 132228
+      "testdaBajarildi": 135748
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#inc32",
@@ -1950,7 +2394,7 @@
         "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 228
+      "testdaBajarildi": 241
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#Mst270Aes.addRoundKey",
@@ -1964,7 +2408,7 @@
         "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptBlockSpec"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 2659
+      "testdaBajarildi": 2735
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#Mst270Aes.constructor",
@@ -1976,6 +2420,10 @@
         "lib/crypto/uz/mst270Aes.ts#expandKey"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#aesSection",
         "lib/crypto/uz/mst270Aes.ts#<modul>",
         "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.constructor",
         "lib/crypto/uz/mst270Aes.ts#gctr",
@@ -1985,7 +2433,7 @@
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 359
+      "testdaBajarildi": 387
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#Mst270Aes.decryptBlock",
@@ -1997,11 +2445,14 @@
         "lib/crypto/uz/mst270Aes.ts#Mst270Aes.addRoundKey",
         "lib/crypto/uz/mst270Aes.ts#gmul"
       ],
-      "chaqiriladi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katReport.ts#aesSection"
+      ],
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 4
+      "testdaBajarildi": 9
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptBlock",
@@ -2015,13 +2466,15 @@
         "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptWords"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katReport.ts#aesSection",
         "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.constructor",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
       ],
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 356
+      "testdaBajarildi": 375
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptBlockSpec",
@@ -2034,12 +2487,13 @@
         "lib/crypto/uz/mst270Aes.ts#xtime"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katReport.ts#aesSection",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
       ],
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 201
+      "testdaBajarildi": 202
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptWords",
@@ -2053,7 +2507,7 @@
         "lib/crypto/uz/mst270Aes.ts#gctr"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 73961
+      "testdaBajarildi": 74025
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#Mst270Aes.roundWord",
@@ -2062,11 +2516,13 @@
       "hajm": 3,
       "eksport": true,
       "chaqiradi": [],
-      "chaqiriladi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/katReport.ts#aesSection"
+      ],
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 3
+      "testdaBajarildi": 6
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#Mst270Aes.wipe",
@@ -2094,6 +2550,10 @@
       "chaqiriladi": [
         "lib/crypto/mezon/protocol.ts#<modul>",
         "lib/crypto/mezon/protocol.ts#makeDirection",
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#aesSection",
         "lib/crypto/uz/mst270Aes.ts#<modul>",
         "lib/crypto/uz/selfTest.ts#<modul>",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
@@ -2102,7 +2562,7 @@
         "lib/documentContentEncryption.ts",
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 151
+      "testdaBajarildi": 164
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.j0",
@@ -2120,7 +2580,7 @@
         "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 238
+      "testdaBajarildi": 251
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.open",
@@ -2138,13 +2598,15 @@
         "lib/crypto/uz/mst270Aes.ts#inc32"
       ],
       "chaqiriladi": [
-        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord"
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord",
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katReport.ts#aesSection"
       ],
       "tashqiFoydalanuvchilar": [
         "lib/documentContentEncryption.ts",
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 78
+      "testdaBajarildi": 83
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal",
@@ -2163,13 +2625,15 @@
       "chaqiriladi": [
         "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitRecord",
         "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate",
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katReport.ts#aesSection",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
       ],
       "tashqiFoydalanuvchilar": [
         "lib/documentContentEncryption.ts",
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 160
+      "testdaBajarildi": 168
     },
     {
       "id": "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.wipe",
@@ -2203,7 +2667,7 @@
         "lib/crypto/uz/mst270Aes.ts#gmul"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 995616
+      "testdaBajarildi": 1010246
     },
     {
       "id": "lib/crypto/uz/mst270Block64.ts#add32",
@@ -2244,7 +2708,7 @@
         "lib/crypto/uz/mst270Block64.ts#Mst270Block64.constructor"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 28214
+      "testdaBajarildi": 28276
     },
     {
       "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.cfbDecrypt",
@@ -2255,7 +2719,9 @@
       "chaqiradi": [
         "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptBlock"
       ],
-      "chaqiriladi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#compute"
+      ],
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
@@ -2270,7 +2736,9 @@
       "chaqiradi": [
         "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptBlock"
       ],
-      "chaqiriladi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#compute"
+      ],
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
@@ -2287,6 +2755,10 @@
         "lib/crypto/uz/mst270Block64.ts#buildTables"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#block64Section",
         "lib/crypto/uz/mst270Block64.ts#<modul>",
         "lib/crypto/uz/mst270Block64.ts#unwrapKey",
         "lib/crypto/uz/mst270Block64.ts#wrapKey",
@@ -2298,7 +2770,7 @@
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 28214
+      "testdaBajarildi": 28276
     },
     {
       "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.decryptBlock",
@@ -2312,12 +2784,14 @@
         "lib/crypto/uz/mst270Block64.ts#Mst270Block64.decryptWords"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katReport.ts#block64Section",
         "lib/crypto/uz/mst270Block64.ts#Mst270Block64.ecbDecrypt"
       ],
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 20
+      "testdaBajarildi": 25
     },
     {
       "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.decryptWords",
@@ -2332,7 +2806,7 @@
         "lib/crypto/uz/mst270Block64.ts#Mst270Block64.decryptBlock"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 20
+      "testdaBajarildi": 25
     },
     {
       "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.ecbDecrypt",
@@ -2380,6 +2854,8 @@
         "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptWords"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katReport.ts#block64Section",
         "lib/crypto/uz/mst270Block64.ts#Mst270Block64.cfbDecrypt",
         "lib/crypto/uz/mst270Block64.ts#Mst270Block64.cfbEncrypt",
         "lib/crypto/uz/mst270Block64.ts#Mst270Block64.ecbEncrypt",
@@ -2389,7 +2865,7 @@
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 28239
+      "testdaBajarildi": 28296
     },
     {
       "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptWords",
@@ -2407,7 +2883,7 @@
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 28269
+      "testdaBajarildi": 28326
     },
     {
       "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.f",
@@ -2422,7 +2898,7 @@
         "lib/crypto/uz/mst270Block64.ts#Mst270Block64.mac16"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 906016
+      "testdaBajarildi": 908000
     },
     {
       "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.gamma",
@@ -2437,7 +2913,9 @@
         "lib/crypto/uz/mst270Block64.ts#add32",
         "lib/crypto/uz/mst270Block64.ts#add32m1"
       ],
-      "chaqiriladi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#compute"
+      ],
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
@@ -2455,6 +2933,7 @@
         "lib/crypto/uz/mst270Block64.ts#Mst270Block64.mac16"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#compute",
         "lib/crypto/uz/mst270Block64.ts#unwrapKey",
         "lib/crypto/uz/mst270Block64.ts#wrapKey"
       ],
@@ -2491,7 +2970,7 @@
         "lib/crypto/uz/mst285Hash.ts#stepFunction"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 28208
+      "testdaBajarildi": 28260
     },
     {
       "id": "lib/crypto/uz/mst270Block64.ts#unwrapKey",
@@ -2521,13 +3000,15 @@
       "eksport": true,
       "chaqiradi": [],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#parseSBox",
         "lib/crypto/uz/mst270Block64.ts#buildTables",
         "lib/crypto/uz/sbox.ts#<modul>",
         "lib/crypto/uz/sbox.ts#assertProductionSBox",
         "lib/crypto/uz/sbox.ts#decodeSBox"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 28218
+      "testdaBajarildi": 28282
     },
     {
       "id": "lib/crypto/uz/mst270Block64.ts#wrapKey",
@@ -2559,7 +3040,7 @@
         "lib/crypto/uz/mst285Hash.ts#generateKeys"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 63459
+      "testdaBajarildi": 63576
     },
     {
       "id": "lib/crypto/uz/mst285Hash.ts#add256",
@@ -2573,7 +3054,7 @@
         "lib/crypto/uz/mst285Hash.ts#Mst285Hash.digest"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 4529
+      "testdaBajarildi": 4534
     },
     {
       "id": "lib/crypto/uz/mst285Hash.ts#generateKeys",
@@ -2590,7 +3071,7 @@
         "lib/crypto/uz/mst285Hash.ts#stepFunction"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 7051
+      "testdaBajarildi": 7064
     },
     {
       "id": "lib/crypto/uz/mst285Hash.ts#lengthWord",
@@ -2603,7 +3084,7 @@
         "lib/crypto/uz/mst285Hash.ts#Mst285Hash.digest"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 1261
+      "testdaBajarildi": 1265
     },
     {
       "id": "lib/crypto/uz/mst285Hash.ts#mst285",
@@ -2636,7 +3117,7 @@
         "lib/crypto/uz/mst285Hash.ts#Mst285Hash.update"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 3268
+      "testdaBajarildi": 3269
     },
     {
       "id": "lib/crypto/uz/mst285Hash.ts#Mst285Hash.constructor",
@@ -2646,6 +3127,10 @@
       "eksport": true,
       "chaqiradi": [],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#hashSection",
         "lib/crypto/uz/mst285Hash.ts#<modul>",
         "lib/crypto/uz/mst285Hash.ts#mst285",
         "lib/crypto/uz/mst285Mac.ts#<modul>",
@@ -2656,7 +3141,7 @@
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 1261
+      "testdaBajarildi": 1265
     },
     {
       "id": "lib/crypto/uz/mst285Hash.ts#Mst285Hash.digest",
@@ -2671,6 +3156,8 @@
         "lib/crypto/uz/mst285Hash.ts#stepFunction"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katReport.ts#hashSection",
         "lib/crypto/uz/mst285Hash.ts#mst285",
         "lib/crypto/uz/mst285Mac.ts#hash285",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
@@ -2678,7 +3165,7 @@
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 1261
+      "testdaBajarildi": 1265
     },
     {
       "id": "lib/crypto/uz/mst285Hash.ts#Mst285Hash.update",
@@ -2690,6 +3177,8 @@
         "lib/crypto/uz/mst285Hash.ts#Mst285Hash.compress"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katReport.ts#hashSection",
         "lib/crypto/uz/mst285Hash.ts#mst285",
         "lib/crypto/uz/mst285Mac.ts#hash285",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
@@ -2697,7 +3186,7 @@
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 3522
+      "testdaBajarildi": 3526
     },
     {
       "id": "lib/crypto/uz/mst285Hash.ts#P",
@@ -2710,7 +3199,7 @@
         "lib/crypto/uz/mst285Hash.ts#generateKeys"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 28204
+      "testdaBajarildi": 28256
     },
     {
       "id": "lib/crypto/uz/mst285Hash.ts#psiInPlace",
@@ -2724,7 +3213,7 @@
         "lib/crypto/uz/mst285Hash.ts#stepFunction"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 521774
+      "testdaBajarildi": 522736
     },
     {
       "id": "lib/crypto/uz/mst285Hash.ts#psiN",
@@ -2739,7 +3228,7 @@
         "lib/crypto/uz/mst285Hash.ts#stepFunction"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 14102
+      "testdaBajarildi": 14128
     },
     {
       "id": "lib/crypto/uz/mst285Hash.ts#stepFunction",
@@ -2762,7 +3251,7 @@
         "lib/crypto/uz/mst285Hash.ts#Mst285Hash.digest"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 7051
+      "testdaBajarildi": 7064
     },
     {
       "id": "lib/crypto/uz/mst285Hash.ts#xor32",
@@ -2776,7 +3265,7 @@
         "lib/crypto/uz/mst285Hash.ts#stepFunction"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 63459
+      "testdaBajarildi": 63576
     },
     {
       "id": "lib/crypto/uz/mst285Mac.ts#hash285",
@@ -2859,6 +3348,8 @@
       "chaqiriladi": [
         "lib/crypto/mezon/protocol.ts#<modul>",
         "lib/crypto/mezon/protocol.ts#MezonEndpoint.finishedMac",
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#compute",
         "lib/crypto/uz/mst285Mac.ts#hkdfExtract"
       ],
       "tashqiFoydalanuvchilar": [
@@ -2966,6 +3457,8 @@
       "eksport": true,
       "chaqiradi": [],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#compute",
         "lib/crypto/uz/mst286Sign.ts#generateKeyPair",
         "lib/crypto/uz/mst286Sign.ts#publicFromPrivate",
         "lib/crypto/uz/mst286Sign.ts#signWithK",
@@ -2973,7 +3466,7 @@
         "lib/crypto/uz/mst286Sign.ts#verifyRS"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 116
+      "testdaBajarildi": 123
     },
     {
       "id": "lib/crypto/uz/mst286Sign.ts#decodePoint",
@@ -3036,7 +3529,7 @@
         "lib/crypto/uz/mst286Sign.ts#verifyRS"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 45
+      "testdaBajarildi": 47
     },
     {
       "id": "lib/crypto/uz/mst286Sign.ts#ecdh",
@@ -3120,7 +3613,7 @@
         "lib/crypto/uz/mst286Sign.ts#verifyRS"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 69
+      "testdaBajarildi": 71
     },
     {
       "id": "lib/crypto/uz/mst286Sign.ts#invMod",
@@ -3132,12 +3625,14 @@
         "lib/crypto/uz/mst286Sign.ts#mod"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#compute",
         "lib/crypto/uz/mst286Sign.ts#toAffine",
         "lib/crypto/uz/mst286Sign.ts#validateCurve",
         "lib/crypto/uz/mst286Sign.ts#verifyRS"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 196
+      "testdaBajarildi": 208
     },
     {
       "id": "lib/crypto/uz/mst286Sign.ts#isOnCurve",
@@ -3149,13 +3644,15 @@
         "lib/crypto/uz/mst286Sign.ts#mod"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#extraChecks",
         "lib/crypto/uz/mst286Sign.ts#decodePoint",
         "lib/crypto/uz/mst286Sign.ts#ecdh",
         "lib/crypto/uz/mst286Sign.ts#validateCurve",
         "lib/crypto/uz/mst286Sign.ts#verifyRS"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 147
+      "testdaBajarildi": 150
     },
     {
       "id": "lib/crypto/uz/mst286Sign.ts#isProbablePrime",
@@ -3191,7 +3688,7 @@
         "lib/crypto/uz/mst286Sign.ts#scalarMul"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 35969
+      "testdaBajarildi": 37849
     },
     {
       "id": "lib/crypto/uz/mst286Sign.ts#jDouble",
@@ -3208,7 +3705,7 @@
         "lib/crypto/uz/mst286Sign.ts#scalarMul"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 38612
+      "testdaBajarildi": 40662
     },
     {
       "id": "lib/crypto/uz/mst286Sign.ts#mod",
@@ -3218,6 +3715,8 @@
       "eksport": true,
       "chaqiradi": [],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#compute",
         "lib/crypto/uz/mst286Sign.ts#deriveK",
         "lib/crypto/uz/mst286Sign.ts#generateKeyPair",
         "lib/crypto/uz/mst286Sign.ts#hashToE",
@@ -3232,7 +3731,7 @@
         "lib/crypto/uz/mst286Sign.ts#verifyRS"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 217885
+      "testdaBajarildi": 229619
     },
     {
       "id": "lib/crypto/uz/mst286Sign.ts#pointAdd",
@@ -3245,11 +3744,14 @@
         "lib/crypto/uz/mst286Sign.ts#toAffine",
         "lib/crypto/uz/mst286Sign.ts#toJ"
       ],
-      "chaqiriladi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#compute"
+      ],
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 3
+      "testdaBajarildi": 4
     },
     {
       "id": "lib/crypto/uz/mst286Sign.ts#powMod",
@@ -3277,13 +3779,17 @@
         "lib/crypto/uz/mst286Sign.ts#scalarMul"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#signSection",
         "lib/crypto/uz/selfTest.ts#<modul>",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
       ],
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 7
+      "testdaBajarildi": 9
     },
     {
       "id": "lib/crypto/uz/mst286Sign.ts#scalarMul",
@@ -3298,6 +3804,8 @@
         "lib/crypto/uz/mst286Sign.ts#toJ"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#compute",
         "lib/crypto/uz/mst286Sign.ts#decodePoint",
         "lib/crypto/uz/mst286Sign.ts#ecdh",
         "lib/crypto/uz/mst286Sign.ts#generateKeyPair",
@@ -3308,7 +3816,7 @@
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 106
+      "testdaBajarildi": 112
     },
     {
       "id": "lib/crypto/uz/mst286Sign.ts#sign",
@@ -3346,6 +3854,10 @@
         "lib/crypto/uz/mst286Sign.ts#scalarMul"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#signSection",
         "lib/crypto/uz/mst286Sign.ts#sign",
         "lib/crypto/uz/selfTest.ts#<modul>",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
@@ -3353,7 +3865,7 @@
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 26
+      "testdaBajarildi": 28
     },
     {
       "id": "lib/crypto/uz/mst286Sign.ts#toAffine",
@@ -3370,7 +3882,7 @@
         "lib/crypto/uz/mst286Sign.ts#scalarMul"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 154
+      "testdaBajarildi": 163
     },
     {
       "id": "lib/crypto/uz/mst286Sign.ts#toJ",
@@ -3385,7 +3897,7 @@
         "lib/crypto/uz/mst286Sign.ts#scalarMul"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 202
+      "testdaBajarildi": 214
     },
     {
       "id": "lib/crypto/uz/mst286Sign.ts#validateCurve",
@@ -3443,6 +3955,10 @@
         "lib/crypto/uz/mst286Sign.ts#mod"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#compute",
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#signSection",
         "lib/crypto/uz/mst286Sign.ts#verify",
         "lib/crypto/uz/selfTest.ts#<modul>",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
@@ -3450,7 +3966,7 @@
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 47
+      "testdaBajarildi": 49
     },
     {
       "id": "lib/crypto/uz/params.ts#readSBoxHex",
@@ -3524,6 +4040,8 @@
         "lib/crypto/uz/sbox.ts#decodeSBox"
       ],
       "chaqiriladi": [
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#buildKatReport",
         "lib/crypto/uz/params.ts#systemHashParams",
         "lib/crypto/uz/selfTest.ts#<modul>",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
@@ -3531,7 +4049,7 @@
       "tashqiFoydalanuvchilar": [
         "lib/documentContentEncryption.ts"
       ],
-      "testdaBajarildi": 3
+      "testdaBajarildi": 4
     },
     {
       "id": "lib/crypto/uz/sbox.ts#analyzeNode",
@@ -3551,7 +4069,7 @@
         "scripts/crypto/gen-sbox.ts",
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 4367
+      "testdaBajarildi": 6204
     },
     {
       "id": "lib/crypto/uz/sbox.ts#assertProductionSBox",
@@ -3602,7 +4120,7 @@
         "lib/crypto/uz/sbox.ts#analyzeNode"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 4367
+      "testdaBajarildi": 6204
     },
     {
       "id": "lib/crypto/uz/sbox.ts#encodeSBox",
@@ -3649,7 +4167,7 @@
         "lib/crypto/uz/sbox.ts#analyzeNode"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 4367
+      "testdaBajarildi": 6204
     },
     {
       "id": "lib/crypto/uz/sbox.ts#minAlgebraicDegree",
@@ -3665,7 +4183,7 @@
         "lib/crypto/uz/sbox.ts#analyzeNode"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 4367
+      "testdaBajarildi": 6204
     },
     {
       "id": "lib/crypto/uz/sbox.ts#nodeMeetsCriteria",
@@ -3683,7 +4201,7 @@
       "tashqiFoydalanuvchilar": [
         "scripts/crypto/selftest.ts"
       ],
-      "testdaBajarildi": 4358
+      "testdaBajarildi": 6195
     },
     {
       "id": "lib/crypto/uz/sbox.ts#parity4",
@@ -3697,7 +4215,7 @@
         "lib/crypto/uz/sbox.ts#minAlgebraicDegree"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 17817360
+      "testdaBajarildi": 25312320
     },
     {
       "id": "lib/crypto/uz/sbox.ts#popcnt",
@@ -3710,7 +4228,7 @@
         "lib/crypto/uz/sbox.ts#minAlgebraicDegree"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 496096
+      "testdaBajarildi": 705008
     },
     {
       "id": "lib/crypto/uz/sbox.ts#uniform",
@@ -3723,7 +4241,7 @@
         "lib/crypto/uz/sbox.ts#generateSBox"
       ],
       "tashqiFoydalanuvchilar": [],
-      "testdaBajarildi": 65100
+      "testdaBajarildi": 92655
     },
     {
       "id": "lib/crypto/uz/selfTest.ts#expect",
@@ -4067,6 +4585,10 @@
       "eksport": true,
       "oqiydi": [
         "lib/crypto/mezon/suite.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#curveOf",
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#signSection",
         "lib/crypto/uz/selfTest.ts#<modul>",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest",
         "scripts/crypto/selftest.ts"
@@ -4078,6 +4600,8 @@
       "eksport": true,
       "oqiydi": [
         "lib/crypto/mezon/suite.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#curveOf",
         "lib/crypto/uz/params.ts#<modul>",
         "lib/crypto/uz/params.ts#systemCrypto",
         "scripts/crypto/mezon-test.ts",
@@ -4141,6 +4665,12 @@
       "satr": 15,
       "eksport": true,
       "oqiydi": [
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#sboxOf",
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#block64Section",
+        "lib/crypto/uz/katReport.ts#hashSection",
+        "lib/crypto/uz/katReport.ts#sboxRows",
         "lib/crypto/uz/selfTest.ts#<modul>",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest",
         "scripts/crypto/selftest.ts"
@@ -4151,6 +4681,9 @@
       "satr": 23,
       "eksport": true,
       "oqiydi": [
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#block64Section",
+        "lib/crypto/uz/katReport.ts#hashSection",
         "lib/crypto/uz/selfTest.ts#<modul>",
         "lib/crypto/uz/selfTest.ts#runCryptoSelfTest",
         "scripts/crypto/selftest.ts"
@@ -4161,7 +4694,188 @@
       "satr": 41,
       "eksport": true,
       "oqiydi": [
+        "lib/crypto/uz/katReport.ts#<modul>",
+        "lib/crypto/uz/katReport.ts#hashSection",
         "scripts/crypto/selftest.ts"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#KM_MAX_DATA",
+      "satr": 36,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#SBOX_FIELDS",
+      "satr": 38,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#CURVE_FIELD",
+      "satr": 58,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#C31_K1",
+      "satr": 68,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#D286",
+      "satr": 69,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#E286",
+      "satr": 70,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#K286",
+      "satr": 71,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#XT",
+      "satr": 72,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#YT",
+      "satr": 73,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#R286",
+      "satr": 74,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#S286",
+      "satr": 75,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#GCM_PT",
+      "satr": 76,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#GCM_CT",
+      "satr": 78,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#G270_2",
+      "satr": 81,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#G270_3",
+      "satr": 82,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#G285",
+      "satr": 83,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#G286",
+      "satr": 84,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#AES_KEY",
+      "satr": 86,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#B64_KEY",
+      "satr": 87,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#SYNC",
+      "satr": 88,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManualSpec.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManualSpec.ts#KM_OPS",
+      "satr": 90,
+      "eksport": true,
+      "oqiydi": [
+        "app/superadmin/panel/crypto-manual.tsx",
+        "lib/crypto/uz/katManual.ts#<modul>",
+        "lib/crypto/uz/katManual.ts#runManualCheck",
+        "scripts/crypto/selftest.ts"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/katManual.ts#ZERO",
+      "satr": 145,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/katManual.ts#compute"
       ]
     },
     {
@@ -4386,6 +5100,21 @@
       "file": "lib/crypto/uz/bytes.ts",
       "sha256": "c50e33868d1ae06b49da2fd06bf8a06e2946f32e6ea567046f0f71261fb37aee",
       "lines": 141
+    },
+    {
+      "file": "lib/crypto/uz/katManual.ts",
+      "sha256": "39b7ffebceabf6fd83254a5977a734875c94e115e263e70fd310d0c94f0c09d1",
+      "lines": 284
+    },
+    {
+      "file": "lib/crypto/uz/katManualSpec.ts",
+      "sha256": "f6a5afd139396017f34fe0f913c02bb31607ebbe9719deb23c4bdf0fd77e7e31",
+      "lines": 342
+    },
+    {
+      "file": "lib/crypto/uz/katReport.ts",
+      "sha256": "f3ee17a4af7f57f7edcf1be7427b82988ebf34a878e1f356974a8aaa93115d37",
+      "lines": 337
     },
     {
       "file": "lib/crypto/uz/mst270Aes.ts",

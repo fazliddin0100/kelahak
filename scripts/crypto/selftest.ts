@@ -27,6 +27,9 @@ import { Mst285Hash, mst285 } from '../../lib/crypto/uz/mst285Hash';
 import { Hmac285, hash285, hkdfExpand, hkdfExtract, hmac285, pbkdf2_285 } from '../../lib/crypto/uz/mst285Mac';
 import { resetSystemParamsForTests, systemCrypto, systemHashParams } from '../../lib/crypto/uz/params';
 import { analyzeNode, assertProductionSBox, decodeSBox, encodeSBox, generateSBox, nodeMeetsCriteria } from '../../lib/crypto/uz/sbox';
+import { buildKatReport } from '../../lib/crypto/uz/katReport';
+import { runManualCheck } from '../../lib/crypto/uz/katManual';
+import { KM_OPS } from '../../lib/crypto/uz/katManualSpec';
 import { runCryptoSelfTest } from '../../lib/crypto/uz/selfTest';
 import { MST285_C31, MST285_C32, TEST_SBOX_285 } from '../../lib/crypto/uz/testVectors';
 
@@ -365,6 +368,27 @@ testParams();
 test270Modes();
 testSBox();
 testMac();
+{
+  console.log('\nSuperadmin paneli: nazorat misollari va qo‘lda tekshirish');
+  const rep = buildKatReport();
+  check(`KAT hisoboti: ${rep.total} ta qiymat mos`, String(rep.passed), String(rep.total));
+  for (const op of KM_OPS) {
+    if (!op.example) continue;
+    const r = runManualCheck(op.id, op.example.values, op.example.expected);
+    ok(`Qo‘lda: ${op.id} — namuna mos`, r.inputsOk && r.outputs.every((o) => o.ok === true));
+  }
+  const bad = runManualCheck('aes-encrypt', { key: '00', block: 'zz' }, {});
+  ok('Qo‘lda: noto‘g‘ri kirish rad etiladi', !bad.inputsOk && bad.outputs.length === 0);
+  const rows = ['1D4675E4', 'FBBCD8BA', 'D4A7A149', '01011DC2', '53750A6D', '7F2F83D8', 'A51D94F0', '49D8F2AE', '9034EE26', '2A6A4F3B', '3E896C81', 'E75EC71C', '6690B607', 'B8C3207F', '82FB5955', 'CCE23B93'];
+  const hashOp = KM_OPS.find((o) => o.id === 'hash285')!;
+  const custom = runManualCheck('hash285', { ...hashOp.example!.values, sbox: 'custom', sboxCustom: rows.join('\n') }, hashOp.example!.expected);
+  ok('Qo‘lda: S-blok jadvali qo‘lda kiritilganda C.3.1 mos', custom.inputsOk && custom.outputs[0].ok === true);
+  const badRows = [...rows];
+  badRows[1] = badRows[0];
+  ok('Qo‘lda: o‘rin almashtirish bo‘lmagan S-blok rad etiladi', !runManualCheck('hash285', { sbox: 'custom', sboxCustom: badRows.join('\n'), format: 'text', message: '' }, {}).inputsOk);
+  const diff = runManualCheck('aes-encrypt', { key: '2b7e151628aed2a6abf7158809cf4f3c', block: '3243f6a8885a308d313198a2e0370734' }, { out: '00' });
+  ok('Qo‘lda: mos kelmagan kutilgan qiymat aniqlanadi', diff.outputs[0].ok === false);
+}
 {
   const r = runCryptoSelfTest();
   ok(`Ishga tushishdagi o‘z-o‘zini tekshirish (runCryptoSelfTest, ${r.ms} ms)`, r.ms >= 0);
