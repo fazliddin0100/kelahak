@@ -37,6 +37,7 @@ export async function GET(request: NextRequest) {
             id: true,
             auth: { select: { login: true } },
             personal: { select: { fName: true, name: true, sName: true } },
+            job: { select: { shahobcha: { select: { id: true, name: true, province: true } } } },
           },
         },
       },
@@ -47,6 +48,7 @@ export async function GET(request: NextRequest) {
       userId: user.id,
       login: user.auth?.login ?? '',
       fullName: [user.personal?.fName, user.personal?.name, user.personal?.sName].filter(Boolean).join(' '),
+      shahobcha: user.job?.shahobcha ?? null,
     }));
     return NextResponse.json({ ca: caInfo(), certificates });
   } catch {

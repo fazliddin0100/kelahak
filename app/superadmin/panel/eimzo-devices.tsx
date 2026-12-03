@@ -7,6 +7,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Cpu, Loader2, MonitorX } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { StatusPill, TablePager, TableSearch, useSearchPaging } from './table-tools';
+import { ShahobchaGroupRow, ShahobchaSelect, type ShahobchaRef, useShahobchaGroups, withGroupHeaders } from './shahobcha-group';
 
 type Device = {
   id: string;
@@ -29,6 +30,7 @@ type Device = {
   lastSeenAt: string;
   revokedAt: string | null;
   revokedReason: string | null;
+  shahobcha: ShahobchaRef;
 };
 
 const fmt = (v: string | null) => (v ? new Date(v).toLocaleString('uz-UZ') : '—');
@@ -73,7 +75,8 @@ export default function EimzoDevicesCard() {
       [d.fullName, d.login, d.hostname, d.macs, d.diskSerial, d.diskModel, d.usbSerial, d.usbModel].join(' '),
     []
   );
-  const t = useSearchPaging(devices, haystack, 25);
+  const g = useShahobchaGroups(devices);
+  const t = useSearchPaging(g.rows, haystack, 25);
   const active = devices.filter((d) => d.status === 'active').length;
 
   return (
@@ -93,12 +96,23 @@ export default function EimzoDevicesCard() {
         </p>
       </div>
 
-      <TableSearch
-        value={t.query}
-        onChange={t.setQuery}
-        placeholder="F.I.Sh, login, kompyuter, MAC, disk yoki fleshka seriyasi..."
-        label="Kompyuterlarni qidirish"
-      />
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <TableSearch
+          value={t.query}
+          onChange={t.setQuery}
+          placeholder="F.I.Sh, login, kompyuter, MAC, disk yoki fleshka seriyasi..."
+          label="Kompyuterlarni qidirish"
+        />
+        <ShahobchaSelect
+          options={g.options}
+          value={g.selected}
+          total={g.total}
+          onChange={(v) => {
+            g.setSelected(v);
+            t.setPage(0);
+          }}
+        />
+      </div>
 
       {isLoading ?
         <p className="text-sm text-slate-500">Yuklanmoqda...</p>
@@ -122,69 +136,74 @@ export default function EimzoDevicesCard() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {t.rows.map((d) => (
-                  <tr key={d.id} className={cn('align-top hover:bg-slate-50/70', d.status !== 'active' && 'text-slate-400')}>
-                    <td className="px-3 py-2">
-                      <div className="font-medium text-slate-800">{d.fullName || '—'}</div>
-                      <div className="text-slate-500">{d.login}</div>
-                    </td>
-                    <td className="px-3 py-2">
-                      <div>{d.hostname || '—'}</div>
-                      <div className="font-mono text-[11px] text-slate-500" title={d.macs.split(',').join(', ')}>
-                        {d.primaryMac}
-                        {d.macs.split(',').length > 1 && <span className="text-slate-400"> +{d.macs.split(',').length - 1}</span>}
-                      </div>
-                    </td>
-                    <td className="px-3 py-2">
-                      <div className="max-w-[160px] truncate" title={d.diskModel}>{d.diskModel || '—'}</div>
-                      <div className="max-w-[160px] truncate font-mono text-[11px] text-slate-500" title={d.diskSerial}>
-                        {d.diskSerial}
-                      </div>
-                      {!d.diskSerialReliable && <div className="text-[11px] text-amber-700">seriya noyob emas</div>}
-                    </td>
-                    <td className="px-3 py-2">
-                      {d.usbSerial ?
-                        <>
-                          <div className="max-w-[160px] truncate" title={d.usbModel}>{d.usbModel || '—'}</div>
-                          <div className="font-mono text-[11px] text-slate-500">{d.usbSerial}</div>
-                          {!d.usbSerialReliable && <div className="text-[11px] text-amber-700">seriya noyob emas</div>}
-                        </>
-                      : <span className="text-slate-400">keyingi imzoda</span>}
-                    </td>
-                    <td className="px-3 py-2 whitespace-nowrap">{d.hardwareKey ? 'TPM' : 'Dasturiy'}</td>
-                    <td className="px-3 py-2 whitespace-nowrap">
-                      <div>{fmt(d.createdAt)}</div>
-                      <div className="text-slate-500">{fmt(d.lastSeenAt)}</div>
-                    </td>
-                    <td className="px-3 py-2">
-                      {d.status === 'active' ?
-                        <StatusPill tone="green">Faol</StatusPill>
-                      : <StatusPill tone="red" title={d.revokedReason ?? ''}>
-                          Bekor qilingan
-                        </StatusPill>}
-                      {d.revokedAt && (
-                        <div className="mt-1 max-w-[160px] text-[11px] text-slate-500">
-                          {fmt(d.revokedAt)}
-                          {d.revokedReason ? ` · ${d.revokedReason}` : ''}
+                {withGroupHeaders(t.rows, t.filtered).map((item) => {
+                  if (item.kind === 'header')
+                    return <ShahobchaGroupRow key={item.key} shahobcha={item.shahobcha} count={item.count} colSpan={8} />;
+                  const d = item.row;
+                  return (
+                    <tr key={d.id} className={cn('align-top hover:bg-slate-50/70', d.status !== 'active' && 'text-slate-400')}>
+                      <td className="px-3 py-2">
+                        <div className="font-medium text-slate-800">{d.fullName || '—'}</div>
+                        <div className="text-slate-500">{d.login}</div>
+                      </td>
+                      <td className="px-3 py-2">
+                        <div>{d.hostname || '—'}</div>
+                        <div className="font-mono text-[11px] text-slate-500" title={d.macs.split(',').join(', ')}>
+                          {d.primaryMac}
+                          {d.macs.split(',').length > 1 && <span className="text-slate-400"> +{d.macs.split(',').length - 1}</span>}
                         </div>
-                      )}
-                    </td>
-                    <td className="px-3 py-1.5 text-right">
-                      {d.status === 'active' && (
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          className="h-8 gap-1.5 px-2 text-xs text-red-600 hover:bg-red-50 hover:text-red-700"
-                          disabled={busy === d.id}
-                          onClick={() => void revoke(d)}
-                          aria-label={`${d.login} kompyuterini bekor qilish`}>
-                          {busy === d.id ? <Loader2 className="size-3.5 animate-spin" /> : <MonitorX className="size-3.5" />}
-                          Bekor qilish
-                        </Button>
-                      )}
-                    </td>
-                  </tr>
-                ))}
+                      </td>
+                      <td className="px-3 py-2">
+                        <div className="max-w-[160px] truncate" title={d.diskModel}>{d.diskModel || '—'}</div>
+                        <div className="max-w-[160px] truncate font-mono text-[11px] text-slate-500" title={d.diskSerial}>
+                          {d.diskSerial}
+                        </div>
+                        {!d.diskSerialReliable && <div className="text-[11px] text-amber-700">seriya noyob emas</div>}
+                      </td>
+                      <td className="px-3 py-2">
+                        {d.usbSerial ?
+                          <>
+                            <div className="max-w-[160px] truncate" title={d.usbModel}>{d.usbModel || '—'}</div>
+                            <div className="font-mono text-[11px] text-slate-500">{d.usbSerial}</div>
+                            {!d.usbSerialReliable && <div className="text-[11px] text-amber-700">seriya noyob emas</div>}
+                          </>
+                        : <span className="text-slate-400">keyingi imzoda</span>}
+                      </td>
+                      <td className="px-3 py-2 whitespace-nowrap">{d.hardwareKey ? 'TPM' : 'Dasturiy'}</td>
+                      <td className="px-3 py-2 whitespace-nowrap">
+                        <div>{fmt(d.createdAt)}</div>
+                        <div className="text-slate-500">{fmt(d.lastSeenAt)}</div>
+                      </td>
+                      <td className="px-3 py-2">
+                        {d.status === 'active' ?
+                          <StatusPill tone="green">Faol</StatusPill>
+                        : <StatusPill tone="red" title={d.revokedReason ?? ''}>
+                            Bekor qilingan
+                          </StatusPill>}
+                        {d.revokedAt && (
+                          <div className="mt-1 max-w-[160px] text-[11px] text-slate-500">
+                            {fmt(d.revokedAt)}
+                            {d.revokedReason ? ` · ${d.revokedReason}` : ''}
+                          </div>
+                        )}
+                      </td>
+                      <td className="px-3 py-1.5 text-right">
+                        {d.status === 'active' && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="h-8 gap-1.5 px-2 text-xs text-red-600 hover:bg-red-50 hover:text-red-700"
+                            disabled={busy === d.id}
+                            onClick={() => void revoke(d)}
+                            aria-label={`${d.login} kompyuterini bekor qilish`}>
+                            {busy === d.id ? <Loader2 className="size-3.5 animate-spin" /> : <MonitorX className="size-3.5" />}
+                            Bekor qilish
+                          </Button>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

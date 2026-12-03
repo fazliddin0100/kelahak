@@ -37,6 +37,7 @@ export function useSearchPaging<T>(items: T[], haystack: (item: T) => string, pa
       setPage(0);
     },
     rows,
+    filtered,
     total: filtered.length,
     page: current,
     pageCount,

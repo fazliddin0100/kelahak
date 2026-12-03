@@ -24,6 +24,7 @@ import EimzoDevicesCard from './eimzo-devices';
 import KeyRequestCard from './key-request';
 import { SaSectionShell } from './shared';
 import { StatusPill, TablePager, TableSearch, useSearchPaging } from './table-tools';
+import { ShahobchaGroupRow, ShahobchaSelect, type ShahobchaRef, useShahobchaGroups, withGroupHeaders } from './shahobcha-group';
 
 type CertRow = {
   id: string;
@@ -37,6 +38,7 @@ type CertRow = {
   revokedReason: string | null;
   login: string;
   fullName: string;
+  shahobcha: ShahobchaRef;
 };
 
 type CaInfo = { configured: boolean; subject?: string; validTo?: string; message?: string };
@@ -136,14 +138,16 @@ export default function SuperAdminCertificates() {
   const ca = data?.ca;
   const allRows = useMemo(() => data?.certificates ?? [], [data]);
   const [stateFilter, setStateFilter] = useState<'all' | CertState>('all');
+  // Shahobchalar kesimida: avval shahobcha, keyin holat va qidiruv
+  const g = useShahobchaGroups(allRows);
   const counts = useMemo(() => {
-    const c = { all: allRows.length, active: 0, expired: 0, revoked: 0 };
-    for (const r of allRows) c[certState(r)]++;
+    const c = { all: g.rows.length, active: 0, expired: 0, revoked: 0 };
+    for (const r of g.rows) c[certState(r)]++;
     return c;
-  }, [allRows]);
+  }, [g.rows]);
   const stateRows = useMemo(
-    () => (stateFilter === 'all' ? allRows : allRows.filter((r) => certState(r) === stateFilter)),
-    [allRows, stateFilter]
+    () => (stateFilter === 'all' ? g.rows : g.rows.filter((r) => certState(r) === stateFilter)),
+    [g.rows, stateFilter]
   );
   const haystack = useCallback(
     (r: CertRow) => [r.fullName, r.login, r.subject, r.serialNumber, r.fingerprint256].join(' '),
@@ -187,8 +191,8 @@ export default function SuperAdminCertificates() {
             <TabsTrigger value="list" className={tabTrigger}>
               <ListChecks className="size-4" />
               Sertifikatlar ro‘yxati
-              {counts.all > 0 && (
-                <span className="rounded-full bg-slate-200 px-1.5 text-[11px] tabular-nums text-slate-600">{counts.all}</span>
+              {allRows.length > 0 && (
+                <span className="rounded-full bg-slate-200 px-1.5 text-[11px] tabular-nums text-slate-600">{allRows.length}</span>
               )}
             </TabsTrigger>
           </TabsList>
@@ -231,12 +235,23 @@ export default function SuperAdminCertificates() {
 
           <TabsContent value="list" className="space-y-3">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-              <TableSearch
-                value={t.query}
-                onChange={t.setQuery}
-                placeholder="F.I.Sh, login, seriya yoki SHA-256..."
-                label="Sertifikatlarni qidirish"
-              />
+              <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center lg:w-auto lg:flex-1">
+                <TableSearch
+                  value={t.query}
+                  onChange={t.setQuery}
+                  placeholder="F.I.Sh, login, seriya yoki SHA-256..."
+                  label="Sertifikatlarni qidirish"
+                />
+                <ShahobchaSelect
+                  options={g.options}
+                  value={g.selected}
+                  total={g.total}
+                  onChange={(v) => {
+                    g.setSelected(v);
+                    t.setPage(0);
+                  }}
+                />
+              </div>
               <div className="flex flex-wrap gap-1.5" role="group" aria-label="Holat bo‘yicha saralash">
                 {STATE_FILTERS.map((f) => (
                   <button
@@ -284,7 +299,10 @@ export default function SuperAdminCertificates() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
-                      {t.rows.map((r) => {
+                      {withGroupHeaders(t.rows, t.filtered).map((item) => {
+                        if (item.kind === 'header')
+                          return <ShahobchaGroupRow key={item.key} shahobcha={item.shahobcha} count={item.count} colSpan={6} />;
+                        const r = item.row;
                         const st = certState(r);
                         return (
                           <tr key={r.id} className="hover:bg-slate-50/70">
