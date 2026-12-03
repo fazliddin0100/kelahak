@@ -8,6 +8,7 @@ import SuperAdminGuide from './guide';
 import SuperAdminSecurity from './security';
 import SuperAdminShahobchalar from './shahobchalar';
 import SuperAdminCertificates from './certificates';
+import SuperAdminCryptoKat from './crypto-kat';
 
 export default function SuperAdminPanelPage() {
   const [page, setPage] = useState('dashboard');
@@ -21,6 +22,7 @@ export default function SuperAdminPanelPage() {
         {page === 'shahobchalar' && <SuperAdminShahobchalar />}
         {page === 'users' && <SuperAdminUsers />}
         {page === 'certificates' && <SuperAdminCertificates />}
+        {page === 'crypto' && <SuperAdminCryptoKat />}
         {page === 'guide' && <SuperAdminGuide />}
       </main>
     </div>
