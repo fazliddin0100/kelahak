@@ -136,8 +136,11 @@ services:
       EIMZO_DEVICE_REQUIRED: ${EIMZO_DEVICE_REQUIRED:-false}
       # Nginx (pastdagi konteyner) X-Forwarded-For ga mijoz IP sini qo‘shadi.
       TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-1}
+      # Tizim S-bloki (O‘zMSt 270/285): hujjatlar v3 (milliy algoritmlar) formatida shifrlanadi
+      MEZON_SBOX_FILE: /run/secrets/mezon_sbox
     secrets:
       - app_encryption_key
+      - mezon_sbox
       - eimzo_ca_cert
       - eimzo_issuing_ca_cert
       - eimzo_issuing_ca_key
@@ -236,6 +239,9 @@ secrets:
     file: ./secrets/app-encryption-key
   backup_repository_password:
     file: ./secrets/backup-repository-password
+  # Generatsiya: node_modules/.bin/jiti scripts/crypto/gen-sbox.ts > secrets/mezon-sbox (oflayn zaxira shart!)
+  mezon_sbox:
+    file: ./secrets/mezon-sbox
   eimzo_ca_cert:
     file: ./secrets/pki/ca.crt
   eimzo_issuing_ca_cert:

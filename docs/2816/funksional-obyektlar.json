@@ -1,0 +1,4436 @@
+{
+  "funksiyalar": [
+    {
+      "id": "lib/crypto/mezon/cert.ts#issueCert",
+      "tur": "funksiya",
+      "satr": 50,
+      "hajm": 15,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/cert.ts#tbsDigest",
+        "lib/crypto/mezon/codec.ts#Writer.bytes",
+        "lib/crypto/mezon/codec.ts#Writer.u16",
+        "lib/crypto/mezon/codec.ts#Writer.u64",
+        "lib/crypto/mezon/codec.ts#Writer.u8",
+        "lib/crypto/mezon/codec.ts#Writer.vec16",
+        "lib/crypto/mezon/codec.ts#Writer.vec8",
+        "lib/crypto/mezon/codec.ts#utf8Enc",
+        "lib/crypto/mezon/suite.ts#curveId",
+        "lib/crypto/uz/bytes.ts#randomBytes",
+        "lib/crypto/uz/mst286Sign.ts#encodePoint",
+        "lib/crypto/uz/mst286Sign.ts#sign"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#selfSignedRoot"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/mezon-test.ts"
+      ],
+      "testdaBajarildi": 7
+    },
+    {
+      "id": "lib/crypto/mezon/cert.ts#parseCert",
+      "tur": "funksiya",
+      "satr": 66,
+      "hajm": 19,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Reader.constructor",
+        "lib/crypto/mezon/codec.ts#Reader.end",
+        "lib/crypto/mezon/codec.ts#Reader.u16",
+        "lib/crypto/mezon/codec.ts#Reader.u64",
+        "lib/crypto/mezon/codec.ts#Reader.u8",
+        "lib/crypto/mezon/codec.ts#Reader.vec16",
+        "lib/crypto/mezon/codec.ts#Reader.vec8",
+        "lib/crypto/mezon/codec.ts#utf8Dec",
+        "lib/crypto/uz/mst286Sign.ts#decodePoint"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#verifyChain"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 37
+    },
+    {
+      "id": "lib/crypto/mezon/cert.ts#selfSignedRoot",
+      "tur": "funksiya",
+      "satr": 128,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/cert.ts#issueCert"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/mezon-test.ts"
+      ],
+      "testdaBajarildi": 3
+    },
+    {
+      "id": "lib/crypto/mezon/cert.ts#tbsDigest",
+      "tur": "funksiya",
+      "satr": 35,
+      "hajm": 3,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/suite.ts#H"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#issueCert",
+        "lib/crypto/mezon/cert.ts#verifyChain"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 36
+    },
+    {
+      "id": "lib/crypto/mezon/cert.ts#verifyChain",
+      "tur": "funksiya",
+      "satr": 92,
+      "hajm": 35,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/cert.ts#parseCert",
+        "lib/crypto/mezon/cert.ts#tbsDigest",
+        "lib/crypto/uz/mst286Sign.ts#verify"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.checkPeerChain"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 13
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Reader.constructor",
+      "tur": "konstruktor",
+      "satr": 59,
+      "hajm": 1,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#<modul>",
+        "lib/crypto/mezon/cert.ts#parseCert",
+        "lib/crypto/mezon/codec.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.parseCertificate",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.verifyPeerCv"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 213
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Reader.end",
+      "tur": "metod",
+      "satr": 111,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#parseCert",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.parseCertificate",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.verifyPeerCv"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 131
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Reader.need",
+      "tur": "xususiy metod",
+      "satr": 61,
+      "hajm": 3,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/codec.ts#Reader.raw",
+        "lib/crypto/mezon/codec.ts#Reader.u16",
+        "lib/crypto/mezon/codec.ts#Reader.u24",
+        "lib/crypto/mezon/codec.ts#Reader.u32",
+        "lib/crypto/mezon/codec.ts#Reader.u8"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 1198
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Reader.raw",
+      "tur": "metod",
+      "satr": 93,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Reader.need"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/codec.ts#Reader.vec16",
+        "lib/crypto/mezon/codec.ts#Reader.vec24",
+        "lib/crypto/mezon/codec.ts#Reader.vec8",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerHello"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 1457
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Reader.remaining",
+      "tur": "metod",
+      "satr": 108,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 158
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Reader.u16",
+      "tur": "metod",
+      "satr": 68,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Reader.need"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#parseCert",
+        "lib/crypto/mezon/codec.ts#Reader.vec16",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerHello"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 952
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Reader.u24",
+      "tur": "metod",
+      "satr": 74,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Reader.need"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/codec.ts#Reader.vec24"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 223
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Reader.u32",
+      "tur": "metod",
+      "satr": 80,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Reader.need"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/codec.ts#Reader.u64"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 176
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Reader.u64",
+      "tur": "metod",
+      "satr": 86,
+      "hajm": 7,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Reader.u32"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#parseCert"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 88
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Reader.u8",
+      "tur": "metod",
+      "satr": 64,
+      "hajm": 4,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Reader.need"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#parseCert",
+        "lib/crypto/mezon/codec.ts#Reader.vec8",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.parseCertificate",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 1438
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Reader.vec16",
+      "tur": "metod",
+      "satr": 102,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Reader.raw",
+        "lib/crypto/mezon/codec.ts#Reader.u16"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#parseCert",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.parseCertificate"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 212
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Reader.vec24",
+      "tur": "metod",
+      "satr": 105,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Reader.raw",
+        "lib/crypto/mezon/codec.ts#Reader.u24"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 223
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Reader.vec8",
+      "tur": "metod",
+      "satr": 99,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Reader.raw",
+        "lib/crypto/mezon/codec.ts#Reader.u8"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#parseCert",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.parseCertificate",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.verifyPeerCv"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 970
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#utf8Dec",
+      "tur": "funksiya",
+      "satr": 117,
+      "hajm": 1,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#<modul>",
+        "lib/crypto/mezon/cert.ts#parseCert"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 74
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#utf8Enc",
+      "tur": "funksiya",
+      "satr": 116,
+      "hajm": 1,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#<modul>",
+        "lib/crypto/mezon/cert.ts#issueCert",
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeHandshakeSecrets",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.cvDigest",
+        "lib/crypto/mezon/protocol.ts#expandLabel"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 415
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Writer.bytes",
+      "tur": "metod",
+      "satr": 46,
+      "hajm": 9,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#issueCert",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendCertificateFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.start",
+        "lib/crypto/mezon/protocol.ts#expandLabel"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 713
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Writer.push",
+      "tur": "xususiy metod",
+      "satr": 10,
+      "hajm": 5,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/codec.ts#Writer.raw",
+        "lib/crypto/mezon/codec.ts#Writer.u16",
+        "lib/crypto/mezon/codec.ts#Writer.u24",
+        "lib/crypto/mezon/codec.ts#Writer.u32",
+        "lib/crypto/mezon/codec.ts#Writer.u8"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 3048
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Writer.raw",
+      "tur": "metod",
+      "satr": 31,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Writer.push"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/codec.ts#Writer.vec16",
+        "lib/crypto/mezon/codec.ts#Writer.vec24",
+        "lib/crypto/mezon/codec.ts#Writer.vec8",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.start"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 1457
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Writer.u16",
+      "tur": "metod",
+      "satr": 18,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Writer.push"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#issueCert",
+        "lib/crypto/mezon/codec.ts#Writer.vec16",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.start",
+        "lib/crypto/mezon/protocol.ts#expandLabel"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 952
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Writer.u24",
+      "tur": "metod",
+      "satr": 21,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Writer.push"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/codec.ts#Writer.vec24"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 223
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Writer.u32",
+      "tur": "metod",
+      "satr": 24,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Writer.push"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/codec.ts#Writer.u64"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 176
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Writer.u64",
+      "tur": "metod",
+      "satr": 27,
+      "hajm": 4,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Writer.u32"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#issueCert"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 88
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Writer.u8",
+      "tur": "metod",
+      "satr": 15,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Writer.push"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#issueCert",
+        "lib/crypto/mezon/codec.ts#Writer.vec8",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendCertificateFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 1438
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Writer.vec16",
+      "tur": "metod",
+      "satr": 38,
+      "hajm": 4,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Writer.raw",
+        "lib/crypto/mezon/codec.ts#Writer.u16"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#issueCert",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendCertificateFlight"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 212
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Writer.vec24",
+      "tur": "metod",
+      "satr": 42,
+      "hajm": 4,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Writer.raw",
+        "lib/crypto/mezon/codec.ts#Writer.u24"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 223
+    },
+    {
+      "id": "lib/crypto/mezon/codec.ts#Writer.vec8",
+      "tur": "metod",
+      "satr": 34,
+      "hajm": 4,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Writer.raw",
+        "lib/crypto/mezon/codec.ts#Writer.u8"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#issueCert",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendCertificateFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.start",
+        "lib/crypto/mezon/protocol.ts#expandLabel"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 970
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#deriveSecret",
+      "tur": "funksiya",
+      "satr": 68,
+      "hajm": 3,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/protocol.ts#expandLabel"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeAppSecrets",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeHandshakeSecrets",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.exportKeyingMaterial"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 134
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#destroyDirection",
+      "tur": "funksiya",
+      "satr": 82,
+      "hajm": 5,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#wipe",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.wipe"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.teardown"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 78
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#expandLabel",
+      "tur": "funksiya",
+      "satr": 63,
+      "hajm": 4,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Writer.bytes",
+        "lib/crypto/mezon/codec.ts#Writer.u16",
+        "lib/crypto/mezon/codec.ts#Writer.vec8",
+        "lib/crypto/mezon/codec.ts#utf8Enc",
+        "lib/crypto/uz/mst285Mac.ts#hkdfExpand"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.exportKeyingMaterial",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.finishedMac",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate",
+        "lib/crypto/mezon/protocol.ts#deriveSecret",
+        "lib/crypto/mezon/protocol.ts#makeDirection"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 350
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#makeDirection",
+      "tur": "funksiya",
+      "satr": 74,
+      "hajm": 7,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/protocol.ts#expandLabel",
+        "lib/crypto/uz/bytes.ts#wipe",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.constructor"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 86
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonAlert.constructor",
+      "tur": "konstruktor",
+      "satr": 53,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.checkPeerChain",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.parseCertificate",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.receive",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.verifyPeerCv"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 16
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.checkPeerChain",
+      "tur": "xususiy metod",
+      "satr": 432,
+      "hajm": 11,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/cert.ts#verifyChain",
+        "lib/crypto/mezon/protocol.ts#MezonAlert.constructor",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.now"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 13
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.close",
+      "tur": "metod",
+      "satr": 250,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.flush",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.teardown"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/mezon-test.ts"
+      ],
+      "testdaBajarildi": 1
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeAppSecrets",
+      "tur": "xususiy metod",
+      "satr": 389,
+      "hajm": 12,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.th",
+        "lib/crypto/mezon/protocol.ts#deriveSecret",
+        "lib/crypto/mezon/suite.ts#H",
+        "lib/crypto/uz/bytes.ts#wipe",
+        "lib/crypto/uz/mst285Mac.ts#hkdfExtract"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 20
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeHandshakeSecrets",
+      "tur": "xususiy metod",
+      "satr": 378,
+      "hajm": 10,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#utf8Enc",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.th",
+        "lib/crypto/mezon/protocol.ts#deriveSecret",
+        "lib/crypto/mezon/suite.ts#H",
+        "lib/crypto/uz/bytes.ts#wipe",
+        "lib/crypto/uz/mst285Mac.ts#hkdfExtract",
+        "lib/crypto/uz/mst286Sign.ts#ecdh"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerHello"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 26
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.constructor",
+      "tur": "konstruktor",
+      "satr": 150,
+      "hajm": 9,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#<modul>"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/mezon-test.ts"
+      ],
+      "testdaBajarildi": 28
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.cvDigest",
+      "tur": "xususiy metod",
+      "satr": 409,
+      "hajm": 3,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#utf8Enc",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.th",
+        "lib/crypto/mezon/suite.ts#H"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendCertificateFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.verifyPeerCv"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 24
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitHandshake",
+      "tur": "xususiy metod",
+      "satr": 196,
+      "hajm": 6,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Writer.bytes",
+        "lib/crypto/mezon/codec.ts#Writer.u8",
+        "lib/crypto/mezon/codec.ts#Writer.vec24",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitRecord"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendCertificateFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.start"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 80
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitRecord",
+      "tur": "xususiy metod",
+      "satr": 181,
+      "hajm": 14,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Writer.bytes",
+        "lib/crypto/mezon/codec.ts#Writer.u16",
+        "lib/crypto/mezon/codec.ts#Writer.u8",
+        "lib/crypto/mezon/codec.ts#Writer.vec16",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate",
+        "lib/crypto/mezon/protocol.ts#nonce",
+        "lib/crypto/uz/bytes.ts#concatBytes",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.close",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.receive",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.send"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 117
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.established",
+      "tur": "getter",
+      "satr": 160,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/mezon-test.ts"
+      ],
+      "testdaBajarildi": 14
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.exportKeyingMaterial",
+      "tur": "metod",
+      "satr": 258,
+      "hajm": 5,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/protocol.ts#deriveSecret",
+        "lib/crypto/mezon/protocol.ts#expandLabel",
+        "lib/crypto/mezon/suite.ts#H"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/mezon-test.ts"
+      ],
+      "testdaBajarildi": 2
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.finishedMac",
+      "tur": "xususiy metod",
+      "satr": 402,
+      "hajm": 6,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.th",
+        "lib/crypto/mezon/protocol.ts#expandLabel",
+        "lib/crypto/uz/bytes.ts#wipe",
+        "lib/crypto/uz/mst285Mac.ts#hmac285"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 32
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.finishHandshake",
+      "tur": "xususiy metod",
+      "satr": 600,
+      "hajm": 6,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#wipe"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 12
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.flush",
+      "tur": "xususiy metod",
+      "satr": 203,
+      "hajm": 5,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#concatBytes"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.close",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.keyUpdate",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.receive",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.send",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.start"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 146
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake",
+      "tur": "xususiy metod",
+      "satr": 341,
+      "hajm": 23,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Reader.constructor",
+        "lib/crypto/mezon/codec.ts#Reader.end",
+        "lib/crypto/mezon/codec.ts#Reader.u8",
+        "lib/crypto/mezon/protocol.ts#MezonAlert.constructor",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate",
+        "lib/crypto/mezon/protocol.ts#destroyDirection",
+        "lib/crypto/mezon/protocol.ts#expandLabel",
+        "lib/crypto/mezon/protocol.ts#makeDirection"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 69
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.isClosed",
+      "tur": "getter",
+      "satr": 163,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.receive"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/mezon-test.ts"
+      ],
+      "testdaBajarildi": 155
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.keyUpdate",
+      "tur": "metod",
+      "satr": 243,
+      "hajm": 5,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.flush",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/mezon-test.ts"
+      ],
+      "testdaBajarildi": 1
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.now",
+      "tur": "xususiy metod",
+      "satr": 175,
+      "hajm": 3,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.checkPeerChain"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 13
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientFlight",
+      "tur": "xususiy metod",
+      "satr": 500,
+      "hajm": 27,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/protocol.ts#MezonAlert.constructor",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.checkPeerChain",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.finishHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.finishedMac",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.parseCertificate",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.verifyPeerCv",
+        "lib/crypto/mezon/protocol.ts#destroyDirection",
+        "lib/crypto/mezon/protocol.ts#makeDirection",
+        "lib/crypto/uz/bytes.ts#equalBytes"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 10
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+      "tur": "xususiy metod",
+      "satr": 455,
+      "hajm": 42,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Reader.constructor",
+        "lib/crypto/mezon/codec.ts#Reader.end",
+        "lib/crypto/mezon/codec.ts#Reader.raw",
+        "lib/crypto/mezon/codec.ts#Reader.remaining",
+        "lib/crypto/mezon/codec.ts#Reader.u16",
+        "lib/crypto/mezon/codec.ts#Reader.vec8",
+        "lib/crypto/mezon/codec.ts#Writer.bytes",
+        "lib/crypto/mezon/codec.ts#Writer.raw",
+        "lib/crypto/mezon/codec.ts#Writer.u16",
+        "lib/crypto/mezon/codec.ts#Writer.vec8",
+        "lib/crypto/mezon/protocol.ts#MezonAlert.constructor",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeAppSecrets",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeHandshakeSecrets",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.finishedMac",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendCertificateFlight",
+        "lib/crypto/mezon/protocol.ts#makeDirection",
+        "lib/crypto/mezon/suite.ts#curveId",
+        "lib/crypto/uz/bytes.ts#randomBytes",
+        "lib/crypto/uz/mst286Sign.ts#decodePoint",
+        "lib/crypto/uz/mst286Sign.ts#encodePoint",
+        "lib/crypto/uz/mst286Sign.ts#generateKeyPair"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 13
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight",
+      "tur": "xususiy metod",
+      "satr": 554,
+      "hajm": 45,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Reader.constructor",
+        "lib/crypto/mezon/codec.ts#Reader.end",
+        "lib/crypto/mezon/codec.ts#Reader.vec8",
+        "lib/crypto/mezon/codec.ts#Writer.bytes",
+        "lib/crypto/mezon/codec.ts#Writer.u8",
+        "lib/crypto/mezon/codec.ts#Writer.vec8",
+        "lib/crypto/mezon/protocol.ts#MezonAlert.constructor",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.checkPeerChain",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeAppSecrets",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.finishHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.finishedMac",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.parseCertificate",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendCertificateFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.verifyPeerCv",
+        "lib/crypto/mezon/protocol.ts#destroyDirection",
+        "lib/crypto/mezon/protocol.ts#makeDirection",
+        "lib/crypto/uz/bytes.ts#equalBytes"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 28
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerHello",
+      "tur": "xususiy metod",
+      "satr": 530,
+      "hajm": 21,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Reader.constructor",
+        "lib/crypto/mezon/codec.ts#Reader.end",
+        "lib/crypto/mezon/codec.ts#Reader.raw",
+        "lib/crypto/mezon/codec.ts#Reader.u16",
+        "lib/crypto/mezon/codec.ts#Reader.vec8",
+        "lib/crypto/mezon/protocol.ts#MezonAlert.constructor",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeHandshakeSecrets",
+        "lib/crypto/mezon/protocol.ts#makeDirection",
+        "lib/crypto/uz/mst286Sign.ts#decodePoint"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 13
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.parseCertificate",
+      "tur": "xususiy metod",
+      "satr": 421,
+      "hajm": 10,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Reader.constructor",
+        "lib/crypto/mezon/codec.ts#Reader.end",
+        "lib/crypto/mezon/codec.ts#Reader.u8",
+        "lib/crypto/mezon/codec.ts#Reader.vec16",
+        "lib/crypto/mezon/codec.ts#Reader.vec8",
+        "lib/crypto/mezon/protocol.ts#MezonAlert.constructor",
+        "lib/crypto/uz/bytes.ts#equalBytes"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 14
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.peerCertificate",
+      "tur": "getter",
+      "satr": 167,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/mezon-test.ts"
+      ],
+      "testdaBajarildi": 3
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.peerCertificateChain",
+      "tur": "getter",
+      "satr": 171,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/mezon-test.ts"
+      ],
+      "testdaBajarildi": 2
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord",
+      "tur": "xususiy metod",
+      "satr": 298,
+      "hajm": 42,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Reader.constructor",
+        "lib/crypto/mezon/codec.ts#Reader.remaining",
+        "lib/crypto/mezon/codec.ts#Reader.u8",
+        "lib/crypto/mezon/codec.ts#Reader.vec24",
+        "lib/crypto/mezon/codec.ts#Writer.bytes",
+        "lib/crypto/mezon/codec.ts#Writer.u8",
+        "lib/crypto/mezon/codec.ts#Writer.vec24",
+        "lib/crypto/mezon/protocol.ts#MezonAlert.constructor",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.teardown",
+        "lib/crypto/mezon/protocol.ts#nonce",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.open"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.receive"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 102
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.receive",
+      "tur": "metod",
+      "satr": 264,
+      "hajm": 31,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/protocol.ts#MezonAlert.constructor",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.flush",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.isClosed",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.teardown",
+        "lib/crypto/uz/bytes.ts#concatBytes"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/mezon-test.ts"
+      ],
+      "testdaBajarildi": 118
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.send",
+      "tur": "metod",
+      "satr": 232,
+      "hajm": 9,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.flush"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/mezon-test.ts"
+      ],
+      "testdaBajarildi": 17
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendCertificateFlight",
+      "tur": "xususiy metod",
+      "satr": 413,
+      "hajm": 7,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Writer.bytes",
+        "lib/crypto/mezon/codec.ts#Writer.u8",
+        "lib/crypto/mezon/codec.ts#Writer.vec16",
+        "lib/crypto/mezon/codec.ts#Writer.vec8",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.cvDigest",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitHandshake",
+        "lib/crypto/uz/mst286Sign.ts#sign"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 15
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate",
+      "tur": "xususiy metod",
+      "satr": 365,
+      "hajm": 12,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Writer.bytes",
+        "lib/crypto/mezon/codec.ts#Writer.u16",
+        "lib/crypto/mezon/codec.ts#Writer.u8",
+        "lib/crypto/mezon/codec.ts#Writer.vec24",
+        "lib/crypto/mezon/protocol.ts#destroyDirection",
+        "lib/crypto/mezon/protocol.ts#expandLabel",
+        "lib/crypto/mezon/protocol.ts#makeDirection",
+        "lib/crypto/mezon/protocol.ts#nonce",
+        "lib/crypto/uz/bytes.ts#concatBytes",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.keyUpdate"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 5
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.start",
+      "tur": "metod",
+      "satr": 216,
+      "hajm": 14,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Writer.bytes",
+        "lib/crypto/mezon/codec.ts#Writer.raw",
+        "lib/crypto/mezon/codec.ts#Writer.u16",
+        "lib/crypto/mezon/codec.ts#Writer.vec8",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.flush",
+        "lib/crypto/mezon/suite.ts#curveId",
+        "lib/crypto/uz/mst286Sign.ts#encodePoint",
+        "lib/crypto/uz/mst286Sign.ts#generateKeyPair"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/mezon-test.ts"
+      ],
+      "testdaBajarildi": 13
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.teardown",
+      "tur": "xususiy metod",
+      "satr": 607,
+      "hajm": 8,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/protocol.ts#destroyDirection",
+        "lib/crypto/uz/bytes.ts#wipe"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.close",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.receive"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 22
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.th",
+      "tur": "xususiy metod",
+      "satr": 209,
+      "hajm": 3,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/suite.ts#H"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeAppSecrets",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeHandshakeSecrets",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.cvDigest",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.finishedMac"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 102
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MezonEndpoint.verifyPeerCv",
+      "tur": "xususiy metod",
+      "satr": 444,
+      "hajm": 8,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/mezon/codec.ts#Reader.constructor",
+        "lib/crypto/mezon/codec.ts#Reader.end",
+        "lib/crypto/mezon/codec.ts#Reader.vec8",
+        "lib/crypto/mezon/protocol.ts#MezonAlert.constructor",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.cvDigest",
+        "lib/crypto/uz/mst286Sign.ts#verify"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 9
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#nonce",
+      "tur": "funksiya",
+      "satr": 88,
+      "hajm": 3,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#concatBytes",
+        "lib/crypto/uz/bytes.ts#u64BE",
+        "lib/crypto/uz/bytes.ts#xorBytes"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 169
+    },
+    {
+      "id": "lib/crypto/mezon/suite.ts#curveId",
+      "tur": "funksiya",
+      "satr": 22,
+      "hajm": 4,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#<modul>",
+        "lib/crypto/mezon/cert.ts#issueCert",
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.start"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 33
+    },
+    {
+      "id": "lib/crypto/mezon/suite.ts#H",
+      "tur": "funksiya",
+      "satr": 32,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst285Mac.ts#hash285"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#<modul>",
+        "lib/crypto/mezon/cert.ts#tbsDigest",
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeAppSecrets",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeHandshakeSecrets",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.cvDigest",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.exportKeyingMaterial",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.th"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 212
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#bigFromHex",
+      "tur": "funksiya",
+      "satr": 122,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 30
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#bigToBytesBE",
+      "tur": "funksiya",
+      "satr": 111,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#hexToBytes"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/bytes.ts#bigToBytesLE",
+        "lib/crypto/uz/mst286Sign.ts#<modul>",
+        "lib/crypto/uz/mst286Sign.ts#deriveK",
+        "lib/crypto/uz/mst286Sign.ts#ecdh",
+        "lib/crypto/uz/mst286Sign.ts#encodePoint",
+        "lib/crypto/uz/mst286Sign.ts#sign"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 184
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#bigToBytesLE",
+      "tur": "funksiya",
+      "satr": 118,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#bigToBytesBE"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/selfTest.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 3
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#bytesToBigBE",
+      "tur": "funksiya",
+      "satr": 103,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#bytesToHex"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/bytes.ts#bytesToBigLE",
+        "lib/crypto/uz/mst286Sign.ts#<modul>",
+        "lib/crypto/uz/mst286Sign.ts#decodePoint",
+        "lib/crypto/uz/mst286Sign.ts#deriveK",
+        "lib/crypto/uz/mst286Sign.ts#generateKeyPair",
+        "lib/crypto/uz/mst286Sign.ts#isProbablePrime",
+        "lib/crypto/uz/mst286Sign.ts#verify"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 612
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#bytesToBigLE",
+      "tur": "funksiya",
+      "satr": 107,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#bytesToBigBE"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#<modul>",
+        "lib/crypto/uz/mst286Sign.ts#hashToE"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 69
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#bytesToHex",
+      "tur": "funksiya",
+      "satr": 21,
+      "hajm": 5,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/bytes.ts#bytesToBigBE",
+        "lib/crypto/uz/bytes.ts#leToWordHex",
+        "lib/crypto/uz/selfTest.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/mezon-test.ts",
+        "scripts/crypto/selftest.ts",
+        "scripts/crypto/wrap-key.ts"
+      ],
+      "testdaBajarildi": 1163
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#concatBytes",
+      "tur": "funksiya",
+      "satr": 37,
+      "hajm": 11,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.flush",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.receive",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate",
+        "lib/crypto/mezon/protocol.ts#nonce",
+        "lib/crypto/uz/mst285Mac.ts#<modul>",
+        "lib/crypto/uz/mst285Mac.ts#pbkdf2_285",
+        "lib/crypto/uz/mst286Sign.ts#<modul>",
+        "lib/crypto/uz/mst286Sign.ts#deriveK",
+        "lib/crypto/uz/mst286Sign.ts#encodePoint",
+        "lib/crypto/uz/mst286Sign.ts#sign"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/mezon-test.ts"
+      ],
+      "testdaBajarildi": 776
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#equalBytes",
+      "tur": "funksiya",
+      "satr": 57,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.parseCertificate",
+        "lib/crypto/uz/mst270Aes.ts#<modul>",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.open",
+        "lib/crypto/uz/mst285Mac.ts#<modul>",
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.verify"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 106
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#hexToBytes",
+      "tur": "funksiya",
+      "satr": 13,
+      "hajm": 7,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/bytes.ts#bigToBytesBE",
+        "lib/crypto/uz/bytes.ts#wordHexToLe"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts",
+        "scripts/crypto/wrap-key.ts"
+      ],
+      "testdaBajarildi": 205
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#leToWordHex",
+      "tur": "funksiya",
+      "satr": 33,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#bytesToHex"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/selfTest.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 17
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#randomBytes",
+      "tur": "funksiya",
+      "satr": 129,
+      "hajm": 7,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#<modul>",
+        "lib/crypto/mezon/cert.ts#issueCert",
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/uz/mst286Sign.ts#<modul>",
+        "lib/crypto/uz/mst286Sign.ts#deriveK",
+        "lib/crypto/uz/mst286Sign.ts#generateKeyPair",
+        "lib/crypto/uz/mst286Sign.ts#isProbablePrime"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/gen-sbox.ts",
+        "scripts/crypto/mezon-test.ts",
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 66835
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#readU32BE",
+      "tur": "funksiya",
+      "satr": 86,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#<modul>",
+        "lib/crypto/uz/mst270Aes.ts#Ghash.constructor",
+        "lib/crypto/uz/mst270Aes.ts#Ghash.update",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptBlock",
+        "lib/crypto/uz/mst270Aes.ts#expandKey",
+        "lib/crypto/uz/mst270Aes.ts#gctr",
+        "lib/crypto/uz/mst270Aes.ts#gfMulSpec",
+        "lib/crypto/uz/mst270Aes.ts#inc32"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 596346
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#readU32LE",
+      "tur": "funksiya",
+      "satr": 68,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Block64.ts#<modul>",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.constructor",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.decryptBlock",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptBlock",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.gamma",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.imito"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 282334
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#u64BE",
+      "tur": "funksiya",
+      "satr": 91,
+      "hajm": 9,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#nonce"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 169
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#utf8",
+      "tur": "funksiya",
+      "satr": 64,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/selfTest.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/mezon-test.ts",
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 44
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#wipe",
+      "tur": "funksiya",
+      "satr": 138,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeAppSecrets",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeHandshakeSecrets",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.finishHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.finishedMac",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.teardown",
+        "lib/crypto/mezon/protocol.ts#destroyDirection",
+        "lib/crypto/mezon/protocol.ts#makeDirection",
+        "lib/crypto/uz/mst270Aes.ts#<modul>",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.wipe",
+        "lib/crypto/uz/mst285Hash.ts#<modul>",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.digest",
+        "lib/crypto/uz/mst285Hash.ts#stepFunction",
+        "lib/crypto/uz/mst285Mac.ts#<modul>",
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.constructor",
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.mac",
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.wipe",
+        "lib/crypto/uz/mst286Sign.ts#<modul>",
+        "lib/crypto/uz/mst286Sign.ts#deriveK",
+        "lib/crypto/uz/mst286Sign.ts#generateKeyPair"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 10210
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#wordHexToLe",
+      "tur": "funksiya",
+      "satr": 28,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#hexToBytes"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/selfTest.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 5
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#writeU32BE",
+      "tur": "funksiya",
+      "satr": 79,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#<modul>",
+        "lib/crypto/uz/mst270Aes.ts#Ghash.digest",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptBlock",
+        "lib/crypto/uz/mst270Aes.ts#gctr",
+        "lib/crypto/uz/mst270Aes.ts#gfMulSpec",
+        "lib/crypto/uz/mst270Aes.ts#inc32",
+        "lib/crypto/uz/mst285Mac.ts#<modul>",
+        "lib/crypto/uz/mst285Mac.ts#pbkdf2_285"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 298086
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#writeU32LE",
+      "tur": "funksiya",
+      "satr": 72,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Block64.ts#<modul>",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.decryptBlock",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptBlock",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.gamma",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.imito"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 56578
+    },
+    {
+      "id": "lib/crypto/uz/bytes.ts#xorBytes",
+      "tur": "funksiya",
+      "satr": 49,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#nonce"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 172
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#expandKey",
+      "tur": "funksiya",
+      "satr": 60,
+      "hajm": 21,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#readU32BE",
+        "lib/crypto/uz/mst270Aes.ts#xtime"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.constructor"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 359
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#gctr",
+      "tur": "funksiya",
+      "satr": 348,
+      "hajm": 24,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#readU32BE",
+        "lib/crypto/uz/bytes.ts#writeU32BE",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.constructor",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptWords"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.open",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 466
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#gfMul",
+      "tur": "funksiya",
+      "satr": 196,
+      "hajm": 16,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#gfMulSpec"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 3
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#gfMulSpec",
+      "tur": "funksiya",
+      "satr": 214,
+      "hajm": 12,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#readU32BE",
+        "lib/crypto/uz/bytes.ts#writeU32BE",
+        "lib/crypto/uz/mst270Aes.ts#gfMul"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 3
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#Ghash.constructor",
+      "tur": "konstruktor",
+      "satr": 261,
+      "hajm": 24,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#readU32BE"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#<modul>",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.j0",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.open",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 250
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#Ghash.digest",
+      "tur": "metod",
+      "satr": 323,
+      "hajm": 18,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#writeU32BE",
+        "lib/crypto/uz/mst270Aes.ts#Ghash.update"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.j0",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.open",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 250
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#Ghash.mulBlock",
+      "tur": "xususiy metod",
+      "satr": 287,
+      "hajm": 22,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#Ghash.update"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 73986
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#Ghash.update",
+      "tur": "metod",
+      "satr": 311,
+      "hajm": 11,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#readU32BE",
+        "lib/crypto/uz/mst270Aes.ts#Ghash.mulBlock"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#Ghash.digest",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.j0",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.open",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 738
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#gmul",
+      "tur": "funksiya",
+      "satr": 14,
+      "hajm": 8,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Aes.ts#xtime"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#<modul>",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.decryptBlock"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 132228
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#inc32",
+      "tur": "funksiya",
+      "satr": 343,
+      "hajm": 3,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#readU32BE",
+        "lib/crypto/uz/bytes.ts#writeU32BE"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.open",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 228
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#Mst270Aes.addRoundKey",
+      "tur": "xususiy metod",
+      "satr": 91,
+      "hajm": 9,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.decryptBlock",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptBlockSpec"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 2659
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#Mst270Aes.constructor",
+      "tur": "konstruktor",
+      "satr": 86,
+      "hajm": 4,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Aes.ts#expandKey"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#<modul>",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.constructor",
+        "lib/crypto/uz/mst270Aes.ts#gctr",
+        "lib/crypto/uz/selfTest.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 359
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#Mst270Aes.decryptBlock",
+      "tur": "metod",
+      "satr": 158,
+      "hajm": 24,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.addRoundKey",
+        "lib/crypto/uz/mst270Aes.ts#gmul"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 4
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptBlock",
+      "tur": "metod",
+      "satr": 124,
+      "hajm": 8,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#readU32BE",
+        "lib/crypto/uz/bytes.ts#writeU32BE",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptWords"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.constructor",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 356
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptBlockSpec",
+      "tur": "metod",
+      "satr": 134,
+      "hajm": 23,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.addRoundKey",
+        "lib/crypto/uz/mst270Aes.ts#xtime"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 201
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptWords",
+      "tur": "metod",
+      "satr": 105,
+      "hajm": 18,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptBlock",
+        "lib/crypto/uz/mst270Aes.ts#gctr"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 73961
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#Mst270Aes.roundWord",
+      "tur": "metod",
+      "satr": 184,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 3
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#Mst270Aes.wipe",
+      "tur": "metod",
+      "satr": 188,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.wipe"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 148
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.constructor",
+      "tur": "konstruktor",
+      "satr": 383,
+      "hajm": 4,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.constructor",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptBlock"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#makeDirection",
+        "lib/crypto/uz/mst270Aes.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "lib/documentContentEncryption.ts",
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 151
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.j0",
+      "tur": "xususiy metod",
+      "satr": 388,
+      "hajm": 12,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Aes.ts#Ghash.constructor",
+        "lib/crypto/uz/mst270Aes.ts#Ghash.digest",
+        "lib/crypto/uz/mst270Aes.ts#Ghash.update"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.open",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 238
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.open",
+      "tur": "metod",
+      "satr": 420,
+      "hajm": 14,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#equalBytes",
+        "lib/crypto/uz/mst270Aes.ts#Ghash.constructor",
+        "lib/crypto/uz/mst270Aes.ts#Ghash.digest",
+        "lib/crypto/uz/mst270Aes.ts#Ghash.update",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.j0",
+        "lib/crypto/uz/mst270Aes.ts#gctr",
+        "lib/crypto/uz/mst270Aes.ts#inc32"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "lib/documentContentEncryption.ts",
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 78
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal",
+      "tur": "metod",
+      "satr": 402,
+      "hajm": 16,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Aes.ts#Ghash.constructor",
+        "lib/crypto/uz/mst270Aes.ts#Ghash.digest",
+        "lib/crypto/uz/mst270Aes.ts#Ghash.update",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.j0",
+        "lib/crypto/uz/mst270Aes.ts#gctr",
+        "lib/crypto/uz/mst270Aes.ts#inc32"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "lib/documentContentEncryption.ts",
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 160
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.wipe",
+      "tur": "metod",
+      "satr": 435,
+      "hajm": 4,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#wipe",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.wipe"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#destroyDirection"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "lib/documentContentEncryption.ts"
+      ],
+      "testdaBajarildi": 148
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#xtime",
+      "tur": "funksiya",
+      "satr": 11,
+      "hajm": 3,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Aes.ts#<modul>",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptBlockSpec",
+        "lib/crypto/uz/mst270Aes.ts#expandKey",
+        "lib/crypto/uz/mst270Aes.ts#gmul"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 995616
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#add32",
+      "tur": "funksiya",
+      "satr": 29,
+      "hajm": 1,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.gamma"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 23
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#add32m1",
+      "tur": "funksiya",
+      "satr": 31,
+      "hajm": 4,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.gamma"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 23
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#buildTables",
+      "tur": "funksiya",
+      "satr": 48,
+      "hajm": 15,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Block64.ts#validateSBox"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.constructor"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 28214
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.cfbDecrypt",
+      "tur": "metod",
+      "satr": 207,
+      "hajm": 12,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptBlock"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 1
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.cfbEncrypt",
+      "tur": "metod",
+      "satr": 194,
+      "hajm": 12,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptBlock"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 1
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.constructor",
+      "tur": "konstruktor",
+      "satr": 68,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#readU32LE",
+        "lib/crypto/uz/mst270Block64.ts#buildTables"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Block64.ts#<modul>",
+        "lib/crypto/uz/mst270Block64.ts#unwrapKey",
+        "lib/crypto/uz/mst270Block64.ts#wrapKey",
+        "lib/crypto/uz/mst285Hash.ts#<modul>",
+        "lib/crypto/uz/mst285Hash.ts#stepFunction",
+        "lib/crypto/uz/selfTest.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 28214
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.decryptBlock",
+      "tur": "metod",
+      "satr": 147,
+      "hajm": 8,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#readU32LE",
+        "lib/crypto/uz/bytes.ts#writeU32LE",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.decryptWords"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.ecbDecrypt"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 20
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.decryptWords",
+      "tur": "metod",
+      "satr": 103,
+      "hajm": 20,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.f"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.decryptBlock"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 20
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.ecbDecrypt",
+      "tur": "metod",
+      "satr": 164,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.decryptBlock"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Block64.ts#unwrapKey"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 4
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.ecbEncrypt",
+      "tur": "metod",
+      "satr": 157,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptBlock"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Block64.ts#wrapKey"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 2
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptBlock",
+      "tur": "metod",
+      "satr": 138,
+      "hajm": 8,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#readU32LE",
+        "lib/crypto/uz/bytes.ts#writeU32LE",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptWords"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.cfbDecrypt",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.cfbEncrypt",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.ecbEncrypt",
+        "lib/crypto/uz/mst285Hash.ts#stepFunction",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 28239
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptWords",
+      "tur": "metod",
+      "satr": 83,
+      "hajm": 18,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.f"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptBlock",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.gamma"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 28269
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.f",
+      "tur": "xususiy metod",
+      "satr": 76,
+      "hajm": 5,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.decryptWords",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptWords",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.mac16"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 906016
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.gamma",
+      "tur": "metod",
+      "satr": 173,
+      "hajm": 18,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#readU32LE",
+        "lib/crypto/uz/bytes.ts#writeU32LE",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptWords",
+        "lib/crypto/uz/mst270Block64.ts#add32",
+        "lib/crypto/uz/mst270Block64.ts#add32m1"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 3
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.imito",
+      "tur": "metod",
+      "satr": 227,
+      "hajm": 17,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#readU32LE",
+        "lib/crypto/uz/bytes.ts#writeU32LE",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.mac16"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Block64.ts#unwrapKey",
+        "lib/crypto/uz/mst270Block64.ts#wrapKey"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 8
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.mac16",
+      "tur": "xususiy metod",
+      "satr": 125,
+      "hajm": 10,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.f"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.imito"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 48
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#Mst270Block64.wipe",
+      "tur": "metod",
+      "satr": 245,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Block64.ts#unwrapKey",
+        "lib/crypto/uz/mst270Block64.ts#wrapKey",
+        "lib/crypto/uz/mst285Hash.ts#stepFunction"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 28208
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#unwrapKey",
+      "tur": "funksiya",
+      "satr": 264,
+      "hajm": 14,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.constructor",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.ecbDecrypt",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.imito",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.wipe"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "lib/documentContentEncryption.ts",
+        "scripts/crypto/selftest.ts",
+        "scripts/crypto/wrap-key.ts"
+      ],
+      "testdaBajarildi": 3
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#validateSBox",
+      "tur": "funksiya",
+      "satr": 36,
+      "hajm": 10,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst270Block64.ts#buildTables",
+        "lib/crypto/uz/sbox.ts#<modul>",
+        "lib/crypto/uz/sbox.ts#assertProductionSBox",
+        "lib/crypto/uz/sbox.ts#decodeSBox"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 28218
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#wrapKey",
+      "tur": "funksiya",
+      "satr": 254,
+      "hajm": 8,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.constructor",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.ecbEncrypt",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.imito",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.wipe"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts",
+        "scripts/crypto/wrap-key.ts"
+      ],
+      "testdaBajarildi": 1
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#A",
+      "tur": "funksiya",
+      "satr": 26,
+      "hajm": 6,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst285Hash.ts#generateKeys"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 63459
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#add256",
+      "tur": "funksiya",
+      "satr": 64,
+      "hajm": 10,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.compress",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.digest"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 4529
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#generateKeys",
+      "tur": "funksiya",
+      "satr": 76,
+      "hajm": 11,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst285Hash.ts#A",
+        "lib/crypto/uz/mst285Hash.ts#P",
+        "lib/crypto/uz/mst285Hash.ts#xor32"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst285Hash.ts#stepFunction"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 7051
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#lengthWord",
+      "tur": "funksiya",
+      "satr": 120,
+      "hajm": 9,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.digest"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 1261
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#mst285",
+      "tur": "funksiya",
+      "satr": 192,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.constructor",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.digest",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.update"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 1
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#Mst285Hash.compress",
+      "tur": "xususiy metod",
+      "satr": 152,
+      "hajm": 6,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/mst285Hash.ts#add256",
+        "lib/crypto/uz/mst285Hash.ts#stepFunction"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.update"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 3268
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#Mst285Hash.constructor",
+      "tur": "konstruktor",
+      "satr": 143,
+      "hajm": 8,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst285Hash.ts#<modul>",
+        "lib/crypto/uz/mst285Hash.ts#mst285",
+        "lib/crypto/uz/mst285Mac.ts#<modul>",
+        "lib/crypto/uz/mst285Mac.ts#hash285",
+        "lib/crypto/uz/selfTest.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 1261
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#Mst285Hash.digest",
+      "tur": "metod",
+      "satr": 176,
+      "hajm": 14,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#wipe",
+        "lib/crypto/uz/mst285Hash.ts#add256",
+        "lib/crypto/uz/mst285Hash.ts#lengthWord",
+        "lib/crypto/uz/mst285Hash.ts#stepFunction"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst285Hash.ts#mst285",
+        "lib/crypto/uz/mst285Mac.ts#hash285",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 1261
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#Mst285Hash.update",
+      "tur": "metod",
+      "satr": 159,
+      "hajm": 16,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.compress"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst285Hash.ts#mst285",
+        "lib/crypto/uz/mst285Mac.ts#hash285",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 3522
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#P",
+      "tur": "funksiya",
+      "satr": 39,
+      "hajm": 5,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst285Hash.ts#generateKeys"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 28204
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#psiInPlace",
+      "tur": "funksiya",
+      "satr": 46,
+      "hajm": 7,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst285Hash.ts#psiN",
+        "lib/crypto/uz/mst285Hash.ts#stepFunction"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 521774
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#psiN",
+      "tur": "funksiya",
+      "satr": 53,
+      "hajm": 3,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/mst285Hash.ts#psiInPlace"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst285Hash.ts#stepFunction"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 14102
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#stepFunction",
+      "tur": "funksiya",
+      "satr": 91,
+      "hajm": 20,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#wipe",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.constructor",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptBlock",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.wipe",
+        "lib/crypto/uz/mst285Hash.ts#generateKeys",
+        "lib/crypto/uz/mst285Hash.ts#psiInPlace",
+        "lib/crypto/uz/mst285Hash.ts#psiN",
+        "lib/crypto/uz/mst285Hash.ts#xor32"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.compress",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.digest"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 7051
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#xor32",
+      "tur": "funksiya",
+      "satr": 57,
+      "hajm": 5,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst285Hash.ts#generateKeys",
+        "lib/crypto/uz/mst285Hash.ts#stepFunction"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 63459
+    },
+    {
+      "id": "lib/crypto/uz/mst285Mac.ts#hash285",
+      "tur": "funksiya",
+      "satr": 14,
+      "hajm": 5,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.constructor",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.digest",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.update"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/suite.ts#<modul>",
+        "lib/crypto/mezon/suite.ts#H",
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.constructor",
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.mac"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 1257
+    },
+    {
+      "id": "lib/crypto/uz/mst285Mac.ts#hkdfExpand",
+      "tur": "funksiya",
+      "satr": 64,
+      "hajm": 13,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.constructor",
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.mac",
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.wipe"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#expandLabel",
+        "lib/crypto/uz/mst286Sign.ts#<modul>",
+        "lib/crypto/uz/mst286Sign.ts#deriveK"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "lib/documentContentEncryption.ts",
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 375
+    },
+    {
+      "id": "lib/crypto/uz/mst285Mac.ts#hkdfExtract",
+      "tur": "funksiya",
+      "satr": 59,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst285Mac.ts#hmac285"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeAppSecrets",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeHandshakeSecrets",
+        "lib/crypto/uz/mst286Sign.ts#<modul>",
+        "lib/crypto/uz/mst286Sign.ts#deriveK"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "lib/documentContentEncryption.ts",
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 71
+    },
+    {
+      "id": "lib/crypto/uz/mst285Mac.ts#hmac285",
+      "tur": "funksiya",
+      "satr": 51,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.constructor",
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.mac",
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.wipe"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.finishedMac",
+        "lib/crypto/uz/mst285Mac.ts#hkdfExtract"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 114
+    },
+    {
+      "id": "lib/crypto/uz/mst285Mac.ts#Hmac285.constructor",
+      "tur": "konstruktor",
+      "satr": 24,
+      "hajm": 10,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#wipe",
+        "lib/crypto/uz/mst285Mac.ts#hash285"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst285Mac.ts#<modul>",
+        "lib/crypto/uz/mst285Mac.ts#hkdfExpand",
+        "lib/crypto/uz/mst285Mac.ts#hmac285",
+        "lib/crypto/uz/mst285Mac.ts#pbkdf2_285"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 492
+    },
+    {
+      "id": "lib/crypto/uz/mst285Mac.ts#Hmac285.mac",
+      "tur": "metod",
+      "satr": 35,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#wipe",
+        "lib/crypto/uz/mst285Mac.ts#hash285"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.verify",
+        "lib/crypto/uz/mst285Mac.ts#hkdfExpand",
+        "lib/crypto/uz/mst285Mac.ts#hmac285",
+        "lib/crypto/uz/mst285Mac.ts#pbkdf2_285"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 520
+    },
+    {
+      "id": "lib/crypto/uz/mst285Mac.ts#Hmac285.verify",
+      "tur": "metod",
+      "satr": 42,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#equalBytes",
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.mac"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 2
+    },
+    {
+      "id": "lib/crypto/uz/mst285Mac.ts#Hmac285.wipe",
+      "tur": "metod",
+      "satr": 46,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#wipe"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst285Mac.ts#hkdfExpand",
+        "lib/crypto/uz/mst285Mac.ts#hmac285",
+        "lib/crypto/uz/mst285Mac.ts#pbkdf2_285"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 491
+    },
+    {
+      "id": "lib/crypto/uz/mst285Mac.ts#pbkdf2_285",
+      "tur": "funksiya",
+      "satr": 79,
+      "hajm": 18,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#concatBytes",
+        "lib/crypto/uz/bytes.ts#writeU32BE",
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.constructor",
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.mac",
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.wipe"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 2
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#basePoint",
+      "tur": "funksiya",
+      "satr": 201,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#generateKeyPair",
+        "lib/crypto/uz/mst286Sign.ts#publicFromPrivate",
+        "lib/crypto/uz/mst286Sign.ts#signWithK",
+        "lib/crypto/uz/mst286Sign.ts#validateCurve",
+        "lib/crypto/uz/mst286Sign.ts#verifyRS"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 116
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#decodePoint",
+      "tur": "funksiya",
+      "satr": 296,
+      "hajm": 8,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#bytesToBigBE",
+        "lib/crypto/uz/mst286Sign.ts#isOnCurve",
+        "lib/crypto/uz/mst286Sign.ts#scalarMul"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#<modul>",
+        "lib/crypto/mezon/cert.ts#parseCert",
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerHello"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 69
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#deriveK",
+      "tur": "funksiya",
+      "satr": 327,
+      "hajm": 9,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#bigToBytesBE",
+        "lib/crypto/uz/bytes.ts#bytesToBigBE",
+        "lib/crypto/uz/bytes.ts#concatBytes",
+        "lib/crypto/uz/bytes.ts#randomBytes",
+        "lib/crypto/uz/bytes.ts#wipe",
+        "lib/crypto/uz/mst285Mac.ts#hkdfExpand",
+        "lib/crypto/uz/mst285Mac.ts#hkdfExtract",
+        "lib/crypto/uz/mst286Sign.ts#mod"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#sign"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 24
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#doubleMul",
+      "tur": "funksiya",
+      "satr": 184,
+      "hajm": 16,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/mst286Sign.ts#jAdd",
+        "lib/crypto/uz/mst286Sign.ts#jDouble",
+        "lib/crypto/uz/mst286Sign.ts#toAffine",
+        "lib/crypto/uz/mst286Sign.ts#toJ"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#verifyRS"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 45
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#ecdh",
+      "tur": "funksiya",
+      "satr": 375,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#bigToBytesBE",
+        "lib/crypto/uz/mst286Sign.ts#isOnCurve",
+        "lib/crypto/uz/mst286Sign.ts#scalarMul"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeHandshakeSecrets"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 31
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#encodePoint",
+      "tur": "funksiya",
+      "satr": 289,
+      "hajm": 5,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#bigToBytesBE",
+        "lib/crypto/uz/bytes.ts#concatBytes"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#<modul>",
+        "lib/crypto/mezon/cert.ts#issueCert",
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.start"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 39
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#generateKeyPair",
+      "tur": "funksiya",
+      "satr": 276,
+      "hajm": 7,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#bytesToBigBE",
+        "lib/crypto/uz/bytes.ts#randomBytes",
+        "lib/crypto/uz/bytes.ts#wipe",
+        "lib/crypto/uz/mst286Sign.ts#basePoint",
+        "lib/crypto/uz/mst286Sign.ts#mod",
+        "lib/crypto/uz/mst286Sign.ts#scalarMul"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.start"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/mezon-test.ts",
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 36
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#hashToE",
+      "tur": "funksiya",
+      "satr": 306,
+      "hajm": 4,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#bytesToBigLE",
+        "lib/crypto/uz/mst286Sign.ts#mod"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#sign",
+        "lib/crypto/uz/mst286Sign.ts#verifyRS"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 69
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#invMod",
+      "tur": "funksiya",
+      "satr": 48,
+      "hajm": 14,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst286Sign.ts#mod"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#toAffine",
+        "lib/crypto/uz/mst286Sign.ts#validateCurve",
+        "lib/crypto/uz/mst286Sign.ts#verifyRS"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 196
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#isOnCurve",
+      "tur": "funksiya",
+      "satr": 155,
+      "hajm": 6,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst286Sign.ts#mod"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#decodePoint",
+        "lib/crypto/uz/mst286Sign.ts#ecdh",
+        "lib/crypto/uz/mst286Sign.ts#validateCurve",
+        "lib/crypto/uz/mst286Sign.ts#verifyRS"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 147
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#isProbablePrime",
+      "tur": "funksiya",
+      "satr": 75,
+      "hajm": 27,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#bytesToBigBE",
+        "lib/crypto/uz/bytes.ts#randomBytes",
+        "lib/crypto/uz/mst286Sign.ts#mod",
+        "lib/crypto/uz/mst286Sign.ts#powMod"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#validateCurve"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 4
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#jAdd",
+      "tur": "funksiya",
+      "satr": 122,
+      "hajm": 21,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/mst286Sign.ts#jDouble",
+        "lib/crypto/uz/mst286Sign.ts#mod"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#doubleMul",
+        "lib/crypto/uz/mst286Sign.ts#pointAdd",
+        "lib/crypto/uz/mst286Sign.ts#scalarMul"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 35969
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#jDouble",
+      "tur": "funksiya",
+      "satr": 108,
+      "hajm": 13,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/mst286Sign.ts#mod"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#doubleMul",
+        "lib/crypto/uz/mst286Sign.ts#jAdd",
+        "lib/crypto/uz/mst286Sign.ts#scalarMul"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 38612
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#mod",
+      "tur": "funksiya",
+      "satr": 42,
+      "hajm": 4,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#deriveK",
+        "lib/crypto/uz/mst286Sign.ts#generateKeyPair",
+        "lib/crypto/uz/mst286Sign.ts#hashToE",
+        "lib/crypto/uz/mst286Sign.ts#invMod",
+        "lib/crypto/uz/mst286Sign.ts#isOnCurve",
+        "lib/crypto/uz/mst286Sign.ts#isProbablePrime",
+        "lib/crypto/uz/mst286Sign.ts#jAdd",
+        "lib/crypto/uz/mst286Sign.ts#jDouble",
+        "lib/crypto/uz/mst286Sign.ts#powMod",
+        "lib/crypto/uz/mst286Sign.ts#signWithK",
+        "lib/crypto/uz/mst286Sign.ts#validateCurve",
+        "lib/crypto/uz/mst286Sign.ts#verifyRS"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 217885
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#pointAdd",
+      "tur": "funksiya",
+      "satr": 162,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst286Sign.ts#jAdd",
+        "lib/crypto/uz/mst286Sign.ts#toAffine",
+        "lib/crypto/uz/mst286Sign.ts#toJ"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 3
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#powMod",
+      "tur": "funksiya",
+      "satr": 63,
+      "hajm": 10,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst286Sign.ts#mod"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#isProbablePrime"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 336
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#publicFromPrivate",
+      "tur": "funksiya",
+      "satr": 284,
+      "hajm": 4,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst286Sign.ts#basePoint",
+        "lib/crypto/uz/mst286Sign.ts#scalarMul"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/selfTest.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 7
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#scalarMul",
+      "tur": "funksiya",
+      "satr": 167,
+      "hajm": 15,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst286Sign.ts#jAdd",
+        "lib/crypto/uz/mst286Sign.ts#jDouble",
+        "lib/crypto/uz/mst286Sign.ts#toAffine",
+        "lib/crypto/uz/mst286Sign.ts#toJ"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#decodePoint",
+        "lib/crypto/uz/mst286Sign.ts#ecdh",
+        "lib/crypto/uz/mst286Sign.ts#generateKeyPair",
+        "lib/crypto/uz/mst286Sign.ts#publicFromPrivate",
+        "lib/crypto/uz/mst286Sign.ts#signWithK",
+        "lib/crypto/uz/mst286Sign.ts#validateCurve"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 106
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#sign",
+      "tur": "funksiya",
+      "satr": 338,
+      "hajm": 13,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#bigToBytesBE",
+        "lib/crypto/uz/bytes.ts#concatBytes",
+        "lib/crypto/uz/mst286Sign.ts#deriveK",
+        "lib/crypto/uz/mst286Sign.ts#hashToE",
+        "lib/crypto/uz/mst286Sign.ts#signWithK"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#<modul>",
+        "lib/crypto/mezon/cert.ts#issueCert",
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendCertificateFlight"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 24
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#signWithK",
+      "tur": "funksiya",
+      "satr": 312,
+      "hajm": 10,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst286Sign.ts#basePoint",
+        "lib/crypto/uz/mst286Sign.ts#mod",
+        "lib/crypto/uz/mst286Sign.ts#scalarMul"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#sign",
+        "lib/crypto/uz/selfTest.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 26
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#toAffine",
+      "tur": "funksiya",
+      "satr": 148,
+      "hajm": 6,
+      "eksport": false,
+      "chaqiradi": [
+        "lib/crypto/uz/mst286Sign.ts#invMod"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#doubleMul",
+        "lib/crypto/uz/mst286Sign.ts#pointAdd",
+        "lib/crypto/uz/mst286Sign.ts#scalarMul"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 154
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#toJ",
+      "tur": "funksiya",
+      "satr": 144,
+      "hajm": 3,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#doubleMul",
+        "lib/crypto/uz/mst286Sign.ts#pointAdd",
+        "lib/crypto/uz/mst286Sign.ts#scalarMul"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 202
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#validateCurve",
+      "tur": "funksiya",
+      "satr": 237,
+      "hajm": 33,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst286Sign.ts#basePoint",
+        "lib/crypto/uz/mst286Sign.ts#invMod",
+        "lib/crypto/uz/mst286Sign.ts#isOnCurve",
+        "lib/crypto/uz/mst286Sign.ts#isProbablePrime",
+        "lib/crypto/uz/mst286Sign.ts#mod",
+        "lib/crypto/uz/mst286Sign.ts#scalarMul"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 2
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#verify",
+      "tur": "funksiya",
+      "satr": 368,
+      "hajm": 5,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#bytesToBigBE",
+        "lib/crypto/uz/mst286Sign.ts#verifyRS"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/mezon/cert.ts#<modul>",
+        "lib/crypto/mezon/cert.ts#verifyChain",
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.verifyPeerCv"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 42
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#verifyRS",
+      "tur": "funksiya",
+      "satr": 355,
+      "hajm": 12,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst286Sign.ts#basePoint",
+        "lib/crypto/uz/mst286Sign.ts#doubleMul",
+        "lib/crypto/uz/mst286Sign.ts#hashToE",
+        "lib/crypto/uz/mst286Sign.ts#invMod",
+        "lib/crypto/uz/mst286Sign.ts#isOnCurve",
+        "lib/crypto/uz/mst286Sign.ts#mod"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/mst286Sign.ts#verify",
+        "lib/crypto/uz/selfTest.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 47
+    },
+    {
+      "id": "lib/crypto/uz/params.ts#readSBoxHex",
+      "tur": "funksiya",
+      "satr": 17,
+      "hajm": 11,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/params.ts#systemHashParamsOrNull"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 1
+    },
+    {
+      "id": "lib/crypto/uz/params.ts#resetSystemParamsForTests",
+      "tur": "funksiya",
+      "satr": 55,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 1
+    },
+    {
+      "id": "lib/crypto/uz/params.ts#systemCrypto",
+      "tur": "funksiya",
+      "satr": 50,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/params.ts#systemHashParams"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 1
+    },
+    {
+      "id": "lib/crypto/uz/params.ts#systemHashParams",
+      "tur": "funksiya",
+      "satr": 44,
+      "hajm": 5,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/params.ts#systemHashParamsOrNull"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/params.ts#systemCrypto"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "lib/documentContentEncryption.ts",
+        "scripts/crypto/selftest.ts",
+        "scripts/crypto/wrap-key.ts"
+      ],
+      "testdaBajarildi": 2
+    },
+    {
+      "id": "lib/crypto/uz/params.ts#systemHashParamsOrNull",
+      "tur": "funksiya",
+      "satr": 30,
+      "hajm": 13,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/params.ts#readSBoxHex",
+        "lib/crypto/uz/sbox.ts#assertProductionSBox",
+        "lib/crypto/uz/sbox.ts#decodeSBox"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/params.ts#systemHashParams",
+        "lib/crypto/uz/selfTest.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "lib/documentContentEncryption.ts"
+      ],
+      "testdaBajarildi": 3
+    },
+    {
+      "id": "lib/crypto/uz/sbox.ts#analyzeNode",
+      "tur": "funksiya",
+      "satr": 69,
+      "hajm": 8,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/sbox.ts#differentialUniformity",
+        "lib/crypto/uz/sbox.ts#linearity",
+        "lib/crypto/uz/sbox.ts#minAlgebraicDegree"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/sbox.ts#nodeMeetsCriteria"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/gen-sbox.ts",
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 4367
+    },
+    {
+      "id": "lib/crypto/uz/sbox.ts#assertProductionSBox",
+      "tur": "funksiya",
+      "satr": 85,
+      "hajm": 8,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Block64.ts#validateSBox",
+        "lib/crypto/uz/sbox.ts#nodeMeetsCriteria"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/params.ts#<modul>",
+        "lib/crypto/uz/params.ts#systemHashParamsOrNull"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/gen-sbox.ts",
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 2
+    },
+    {
+      "id": "lib/crypto/uz/sbox.ts#decodeSBox",
+      "tur": "funksiya",
+      "satr": 98,
+      "hajm": 8,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/mst270Block64.ts#validateSBox"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/params.ts#<modul>",
+        "lib/crypto/uz/params.ts#systemHashParamsOrNull"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 2
+    },
+    {
+      "id": "lib/crypto/uz/sbox.ts#differentialUniformity",
+      "tur": "funksiya",
+      "satr": 19,
+      "hajm": 9,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/sbox.ts#analyzeNode"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 4367
+    },
+    {
+      "id": "lib/crypto/uz/sbox.ts#encodeSBox",
+      "tur": "funksiya",
+      "satr": 94,
+      "hajm": 3,
+      "eksport": true,
+      "chaqiradi": [],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/gen-sbox.ts",
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 5
+    },
+    {
+      "id": "lib/crypto/uz/sbox.ts#generateSBox",
+      "tur": "funksiya",
+      "satr": 117,
+      "hajm": 17,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/sbox.ts#nodeMeetsCriteria",
+        "lib/crypto/uz/sbox.ts#uniform"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/gen-sbox.ts",
+        "scripts/crypto/mezon-test.ts",
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 3
+    },
+    {
+      "id": "lib/crypto/uz/sbox.ts#linearity",
+      "tur": "funksiya",
+      "satr": 36,
+      "hajm": 11,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/sbox.ts#parity4"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/sbox.ts#analyzeNode"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 4367
+    },
+    {
+      "id": "lib/crypto/uz/sbox.ts#minAlgebraicDegree",
+      "tur": "funksiya",
+      "satr": 49,
+      "hajm": 12,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/sbox.ts#parity4",
+        "lib/crypto/uz/sbox.ts#popcnt"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/sbox.ts#analyzeNode"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 4367
+    },
+    {
+      "id": "lib/crypto/uz/sbox.ts#nodeMeetsCriteria",
+      "tur": "funksiya",
+      "satr": 78,
+      "hajm": 5,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/sbox.ts#analyzeNode"
+      ],
+      "chaqiriladi": [
+        "lib/crypto/uz/sbox.ts#assertProductionSBox",
+        "lib/crypto/uz/sbox.ts#generateSBox"
+      ],
+      "tashqiFoydalanuvchilar": [
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 4358
+    },
+    {
+      "id": "lib/crypto/uz/sbox.ts#parity4",
+      "tur": "funksiya",
+      "satr": 29,
+      "hajm": 5,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/sbox.ts#linearity",
+        "lib/crypto/uz/sbox.ts#minAlgebraicDegree"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 17817360
+    },
+    {
+      "id": "lib/crypto/uz/sbox.ts#popcnt",
+      "tur": "funksiya",
+      "satr": 61,
+      "hajm": 5,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/sbox.ts#minAlgebraicDegree"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 496096
+    },
+    {
+      "id": "lib/crypto/uz/sbox.ts#uniform",
+      "tur": "funksiya",
+      "satr": 108,
+      "hajm": 7,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/sbox.ts#generateSBox"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 65100
+    },
+    {
+      "id": "lib/crypto/uz/selfTest.ts#expect",
+      "tur": "funksiya",
+      "satr": 14,
+      "hajm": 5,
+      "eksport": false,
+      "chaqiradi": [],
+      "chaqiriladi": [
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest"
+      ],
+      "tashqiFoydalanuvchilar": [],
+      "testdaBajarildi": 6
+    },
+    {
+      "id": "lib/crypto/uz/selfTest.ts#runCryptoSelfTest",
+      "tur": "funksiya",
+      "satr": 22,
+      "hajm": 31,
+      "eksport": true,
+      "chaqiradi": [
+        "lib/crypto/uz/bytes.ts#bigFromHex",
+        "lib/crypto/uz/bytes.ts#bigToBytesLE",
+        "lib/crypto/uz/bytes.ts#bytesToHex",
+        "lib/crypto/uz/bytes.ts#leToWordHex",
+        "lib/crypto/uz/bytes.ts#utf8",
+        "lib/crypto/uz/bytes.ts#wordHexToLe",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.constructor",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptBlock",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptBlockSpec",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.constructor",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.constructor",
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.encryptBlock",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.constructor",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.digest",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.update",
+        "lib/crypto/uz/mst286Sign.ts#publicFromPrivate",
+        "lib/crypto/uz/mst286Sign.ts#signWithK",
+        "lib/crypto/uz/mst286Sign.ts#verifyRS",
+        "lib/crypto/uz/params.ts#systemHashParamsOrNull",
+        "lib/crypto/uz/selfTest.ts#expect"
+      ],
+      "chaqiriladi": [],
+      "tashqiFoydalanuvchilar": [
+        "instrumentation.node.ts",
+        "scripts/crypto/selftest.ts"
+      ],
+      "testdaBajarildi": 1
+    }
+  ],
+  "axborotObyektlari": [
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#SBOX",
+      "satr": 23,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst270Aes.ts#<modul>",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptBlockSpec",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptWords",
+        "lib/crypto/uz/mst270Aes.ts#expandKey"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#INV_SBOX",
+      "satr": 24,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst270Aes.ts#<modul>",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.decryptBlock"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#AES_SBOX",
+      "satr": 42,
+      "eksport": true,
+      "oqiydi": [
+        "scripts/crypto/selftest.ts"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#TE0",
+      "satr": 45,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst270Aes.ts#<modul>",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptWords"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#TE1",
+      "satr": 46,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst270Aes.ts#<modul>",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptWords"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#TE2",
+      "satr": 47,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst270Aes.ts#<modul>",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptWords"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#TE3",
+      "satr": 48,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst270Aes.ts#<modul>",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Aes.encryptWords"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#R8",
+      "satr": 231,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst270Aes.ts#Ghash.mulBlock"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#GCM_TAG_LEN",
+      "satr": 373,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.open",
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#GCM_IV_LEN",
+      "satr": 374,
+      "eksport": true,
+      "oqiydi": []
+    },
+    {
+      "id": "lib/crypto/uz/mst270Aes.ts#MAX_PT",
+      "satr": 377,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst270Aes.ts#Mst270Gcm.seal"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#C1",
+      "satr": 24,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.gamma",
+        "scripts/crypto/selftest.ts"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst270Block64.ts#C2",
+      "satr": 26,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/uz/mst270Block64.ts#Mst270Block64.gamma",
+        "scripts/crypto/selftest.ts"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#W",
+      "satr": 12,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst285Hash.ts#<modul>",
+        "lib/crypto/uz/mst285Hash.ts#A",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.constructor",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.digest",
+        "lib/crypto/uz/mst285Hash.ts#Mst285Hash.update",
+        "lib/crypto/uz/mst285Hash.ts#P",
+        "lib/crypto/uz/mst285Hash.ts#add256",
+        "lib/crypto/uz/mst285Hash.ts#lengthWord",
+        "lib/crypto/uz/mst285Hash.ts#stepFunction",
+        "lib/crypto/uz/mst285Hash.ts#xor32"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#C3_HEX",
+      "satr": 15,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst285Hash.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#C3",
+      "satr": 16,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst285Hash.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#ZERO",
+      "satr": 21,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst285Hash.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#CONSTS",
+      "satr": 23,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst285Hash.ts#generateKeys"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst285Hash.ts#PHI",
+      "satr": 34,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst285Hash.ts#P"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst285Mac.ts#B",
+      "satr": 11,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst285Mac.ts#Hmac285.constructor"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst285Mac.ts#HASH_LEN",
+      "satr": 12,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.computeAppSecrets",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.finishedMac",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate",
+        "lib/crypto/mezon/protocol.ts#deriveSecret",
+        "lib/crypto/uz/mst285Mac.ts#hkdfExpand",
+        "lib/crypto/uz/mst285Mac.ts#hkdfExtract",
+        "lib/crypto/uz/mst285Mac.ts#pbkdf2_285",
+        "lib/crypto/uz/mst286Sign.ts#<modul>",
+        "lib/crypto/uz/mst286Sign.ts#sign",
+        "lib/crypto/uz/mst286Sign.ts#verify"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#N0",
+      "satr": 19,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst286Sign.ts#<modul>",
+        "lib/crypto/uz/mst286Sign.ts#hashToE",
+        "lib/crypto/uz/mst286Sign.ts#invMod",
+        "lib/crypto/uz/mst286Sign.ts#isOnCurve",
+        "lib/crypto/uz/mst286Sign.ts#isProbablePrime",
+        "lib/crypto/uz/mst286Sign.ts#jAdd",
+        "lib/crypto/uz/mst286Sign.ts#jDouble",
+        "lib/crypto/uz/mst286Sign.ts#mod",
+        "lib/crypto/uz/mst286Sign.ts#powMod",
+        "lib/crypto/uz/mst286Sign.ts#publicFromPrivate",
+        "lib/crypto/uz/mst286Sign.ts#sign",
+        "lib/crypto/uz/mst286Sign.ts#signWithK",
+        "lib/crypto/uz/mst286Sign.ts#toAffine",
+        "lib/crypto/uz/mst286Sign.ts#validateCurve",
+        "lib/crypto/uz/mst286Sign.ts#verifyRS"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#N1",
+      "satr": 20,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst286Sign.ts#<modul>",
+        "lib/crypto/uz/mst286Sign.ts#deriveK",
+        "lib/crypto/uz/mst286Sign.ts#doubleMul",
+        "lib/crypto/uz/mst286Sign.ts#generateKeyPair",
+        "lib/crypto/uz/mst286Sign.ts#hashToE",
+        "lib/crypto/uz/mst286Sign.ts#invMod",
+        "lib/crypto/uz/mst286Sign.ts#isProbablePrime",
+        "lib/crypto/uz/mst286Sign.ts#powMod",
+        "lib/crypto/uz/mst286Sign.ts#scalarMul",
+        "lib/crypto/uz/mst286Sign.ts#toJ",
+        "lib/crypto/uz/mst286Sign.ts#validateCurve"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#N2",
+      "satr": 21,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst286Sign.ts#isProbablePrime",
+        "lib/crypto/uz/mst286Sign.ts#jAdd",
+        "lib/crypto/uz/mst286Sign.ts#jDouble"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#N3",
+      "satr": 22,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst286Sign.ts#jDouble"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#N4",
+      "satr": 23,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst286Sign.ts#isProbablePrime",
+        "lib/crypto/uz/mst286Sign.ts#jDouble",
+        "lib/crypto/uz/mst286Sign.ts#validateCurve"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#N8",
+      "satr": 24,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst286Sign.ts#jDouble"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#INF",
+      "satr": 106,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/mst286Sign.ts#doubleMul",
+        "lib/crypto/uz/mst286Sign.ts#jAdd",
+        "lib/crypto/uz/mst286Sign.ts#jDouble",
+        "lib/crypto/uz/mst286Sign.ts#scalarMul",
+        "lib/crypto/uz/mst286Sign.ts#toJ"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#CURVE_286_TEST",
+      "satr": 208,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/mezon/suite.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest",
+        "scripts/crypto/selftest.ts"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/mst286Sign.ts#CURVE_BRAINPOOL_P256R1",
+      "satr": 223,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/mezon/suite.ts#<modul>",
+        "lib/crypto/uz/params.ts#<modul>",
+        "lib/crypto/uz/params.ts#systemCrypto",
+        "scripts/crypto/mezon-test.ts",
+        "scripts/crypto/selftest.ts"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/suite.ts#MEZON_VERSION",
+      "satr": 11,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.receive",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.start"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/suite.ts#SUITE_BP256_MST285_AES256GCM",
+      "satr": 14,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.start"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/suite.ts#CURVE_IDS",
+      "satr": 17,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/mezon/cert.ts#<modul>",
+        "lib/crypto/mezon/cert.ts#parseCert",
+        "lib/crypto/mezon/suite.ts#curveId"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/params.ts#cached",
+      "satr": 15,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/params.ts#resetSystemParamsForTests",
+        "lib/crypto/uz/params.ts#systemHashParamsOrNull"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/testVectors.ts#ROWS",
+      "satr": 11,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/uz/testVectors.ts#<modul>"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/testVectors.ts#TEST_SBOX_285",
+      "satr": 15,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/uz/selfTest.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest",
+        "scripts/crypto/selftest.ts"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/testVectors.ts#MST285_C31",
+      "satr": 23,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/uz/selfTest.ts#<modul>",
+        "lib/crypto/uz/selfTest.ts#runCryptoSelfTest",
+        "scripts/crypto/selftest.ts"
+      ]
+    },
+    {
+      "id": "lib/crypto/uz/testVectors.ts#MST285_C32",
+      "satr": 41,
+      "eksport": true,
+      "oqiydi": [
+        "scripts/crypto/selftest.ts"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/cert.ts#CERT_FLAG_CA",
+      "satr": 15,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/mezon/cert.ts#selfSignedRoot",
+        "lib/crypto/mezon/cert.ts#verifyChain",
+        "scripts/crypto/mezon-test.ts"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/cert.ts#CERT_FLAG_SERVER",
+      "satr": 16,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight",
+        "scripts/crypto/mezon-test.ts"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/cert.ts#CERT_FLAG_CLIENT",
+      "satr": 17,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientFlight",
+        "scripts/crypto/mezon-test.ts"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/cert.ts#CERT_CTX",
+      "satr": 33,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/mezon/cert.ts#tbsDigest"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#CT_ALERT",
+      "satr": 17,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.close",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.receive"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#CT_HANDSHAKE",
+      "satr": 18,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#CT_PROTECTED",
+      "satr": 19,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.emitRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#CT_APPDATA",
+      "satr": 20,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.send"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#HS_CLIENT_HELLO",
+      "satr": 22,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.start"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#HS_SERVER_HELLO",
+      "satr": 23,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#HS_CERTIFICATE",
+      "satr": 24,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendCertificateFlight"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#HS_CERT_REQUEST",
+      "satr": 25,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#HS_CERT_VERIFY",
+      "satr": 26,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendCertificateFlight"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#HS_FINISHED",
+      "satr": 27,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#HS_KEY_UPDATE",
+      "satr": 28,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.sendKeyUpdate"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#ALERT",
+      "satr": 30,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.checkPeerChain",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.close",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.handleHandshake",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onClientHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerFlight",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.onServerHello",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.parseCertificate",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.processRecord",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.receive",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.verifyPeerCv",
+        "scripts/crypto/mezon-test.ts"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#HEADER_LEN",
+      "satr": 47,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.receive"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MAX_PLAINTEXT",
+      "satr": 48,
+      "eksport": true,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#<modul>",
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.send"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#MAX_CIPHERTEXT",
+      "satr": 49,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#MezonEndpoint.receive"
+      ]
+    },
+    {
+      "id": "lib/crypto/mezon/protocol.ts#LABEL_PREFIX",
+      "satr": 50,
+      "eksport": false,
+      "oqiydi": [
+        "lib/crypto/mezon/protocol.ts#expandLabel"
+      ]
+    }
+  ],
+  "nazoratYigindilari": [
+    {
+      "file": "lib/crypto/mezon/cert.ts",
+      "sha256": "d93f82a80aedc657989c4f107fdfcfbd16ab15991ce8c94e93157e0476ec4430",
+      "lines": 131
+    },
+    {
+      "file": "lib/crypto/mezon/codec.ts",
+      "sha256": "585e5201d4cbc359da094befde13dac43b81ea328eb1758200412fa05eafa398",
+      "lines": 118
+    },
+    {
+      "file": "lib/crypto/mezon/protocol.ts",
+      "sha256": "2df6a0723fc8492947ab47559af275d1b47ea8aa11ba7efb8999e7908c263b7c",
+      "lines": 616
+    },
+    {
+      "file": "lib/crypto/mezon/suite.ts",
+      "sha256": "d34a53700ba08eeebd7b611670f6302036d3064a067e410446c5da0648876686",
+      "lines": 35
+    },
+    {
+      "file": "lib/crypto/uz/bytes.ts",
+      "sha256": "c50e33868d1ae06b49da2fd06bf8a06e2946f32e6ea567046f0f71261fb37aee",
+      "lines": 141
+    },
+    {
+      "file": "lib/crypto/uz/mst270Aes.ts",
+      "sha256": "8ab16369670314bd369ea8ca09895fa8ed8a9a0b0df2c941edc200678dd16002",
+      "lines": 440
+    },
+    {
+      "file": "lib/crypto/uz/mst270Block64.ts",
+      "sha256": "65810eecd7c5241269ad4f6206152c08493ee00fd4204b8b09734de34e8e2bc2",
+      "lines": 278
+    },
+    {
+      "file": "lib/crypto/uz/mst285Hash.ts",
+      "sha256": "4a980b46e54a86dd823dbbde4e1b5ebbce18cb8c3981dfe571194ae5ab30559d",
+      "lines": 195
+    },
+    {
+      "file": "lib/crypto/uz/mst285Mac.ts",
+      "sha256": "a63c674ffbabec823abd07b47872b6f974f748054d046c99cad9c210a1747629",
+      "lines": 97
+    },
+    {
+      "file": "lib/crypto/uz/mst286Sign.ts",
+      "sha256": "998a083827bc749abc002741aa57d29d48b3c925fedd6cc11ea41de1c243d900",
+      "lines": 381
+    },
+    {
+      "file": "lib/crypto/uz/params.ts",
+      "sha256": "1336f6a24423ad2d203efa744cf697b70899ab54e00feaa857d8472a6a140a84",
+      "lines": 58
+    },
+    {
+      "file": "lib/crypto/uz/sbox.ts",
+      "sha256": "1f31568362c918fa693a12b39a4d7cbb2e41c6ce64dba6fdc12c667af92026d0",
+      "lines": 134
+    },
+    {
+      "file": "lib/crypto/uz/selfTest.ts",
+      "sha256": "24a15dfdfd1b088a09d987b4a2f071e08f2ccd3f1d7a7f08ee9158ba55fade40",
+      "lines": 53
+    },
+    {
+      "file": "lib/crypto/uz/testVectors.ts",
+      "sha256": "4efa16f3fe4af0e91c5d7f5597ccc6b15e3fe9921b975f19ab92ed4eba327696",
+      "lines": 45
+    }
+  ]
+}

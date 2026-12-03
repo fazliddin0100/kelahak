@@ -102,7 +102,7 @@ try {
       SELECT "documentId", content
       FROM document_contents
       WHERE content->>'__mexonEncryptedContent' IS NULL
-         OR content->>'__mexonEncryptedContent' NOT IN ('1', '2')
+         OR content->>'__mexonEncryptedContent' NOT IN ('1', '2', '3')
       ORDER BY "documentId"
       LIMIT 250
     `;

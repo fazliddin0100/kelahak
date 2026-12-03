@@ -99,6 +99,7 @@ console.log('Mezon/1: oddiy ulanish (server autentifikatsiyasi)');
   ok('Ikki tomon ham ulandi', c.established && s.established);
   ok('Mijoz server sertifikatini tekshirdi', c.peerCertificate?.subject === 'mezon.local');
   ok('Server mijoz sertifikatini so‘ramadi', s.peerCertificate === null);
+  ok('Mijozda server zanjiri saqlandi (2 ta sertifikat)', c.peerCertificateChain?.length === 2 && bytesToHex(c.peerCertificateChain[0]) === bytesToHex(srvCert));
 
   const r1 = s.receive(c.send(utf8('Salom, server!')));
   ok('Mijoz → server ma’lumot', new TextDecoder().decode(r1.app[0]) === 'Salom, server!');

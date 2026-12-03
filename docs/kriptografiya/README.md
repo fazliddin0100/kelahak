@@ -110,8 +110,24 @@ uchun va kriptografik jihatdan kuchsiz (δ = 6–8, L = 12). Tizim S-bloki:
 - `scripts/crypto/gen-sbox.ts` bilan CSPRNG dan generatsiya qilinadi;
 - har bir uzel: biyektiv, differensial bir xillik δ = 4, chiziqlilik L = 8 (4 bit uchun optimal), barcha komponentlari
   3-darajali, qo'zg'almas nuqtasiz; 8 ta uzel har xil;
-- `MEZON_SBOX` muhit o'zgaruvchisida saqlanadi (git'da emas) va har yuklashda shu mezonlar bo'yicha qayta tekshiriladi
-  (`lib/crypto/uz/params.ts`).
+- `MEZON_SBOX` muhit o'zgaruvchisida yoki `MEZON_SBOX_FILE` faylida (standart: `secrets/mezon-sbox`; production'da
+  Docker secret `/run/secrets/mezon_sbox`) saqlanadi — git'da emas — va har yuklashda shu mezonlar bo'yicha qayta
+  tekshiriladi (`lib/crypto/uz/params.ts`). `MEZON_SBOX_FILE` aniq berilgan-u fayl yo'q bo'lsa — ilova ishga tushmaydi.
+- **Oflayn zaxira shart**: S-blok yo'qolsa v3 yozuvlarni ochib bo'lmaydi.
+
+## 4a. Tizimga ulangan joylar
+
+- **Ishga tushishda o'z-o'zini tekshirish** (`lib/crypto/uz/selfTest.ts`, `instrumentation.node.ts`): 270/3, 285,
+  270/2 (AES va GCM), 286 nazorat misollari; birortasi o'tmasa ilova ishlamaydi.
+- **Hujjat matni va fayllar — v3** (`lib/documentContentEncryption.ts`): kalit = HKDF-285(master, 16 bayt tuz,
+  `mezon/document-content/v3` | `mezon/document-file/v3`), shifr = O'zMSt 270/2 GCM, AAD = `doc:<id>` | `file:<id>`.
+  Matn konverti: `{__mexonEncryptedContent: 3, algorithm: 'mst270-gcm', kdf: 'hkdf-mst285', kid, salt, iv, tag, data}`;
+  fayl: `MXF3 | kid(8) | salt(16) | iv(12) | tag(16) | shifrmatn`. S-blok sozlanmagan bo'lsa yangi yozuvlar v2
+  (AES-256-GCM + HKDF-SHA256) da yoziladi; v1/v2 doim o'qiladi.
+- **Master kalitni o'rash** (O'zMSt 270/3, `wrapKey`): `scripts/crypto/wrap-key.ts <kalit> <kek>` →
+  `mst270-wrap:<hex>` qatori `APP_ENCRYPTION_KEY_FILE` ga yoziladi, KEK — `APP_ENCRYPTION_KEK_FILE` (alohida tashuvchi).
+- Testlar: `scripts/crypto/doc-encryption-test.ts` (v1/v2/v3, S-bloksiz o'qish, o'ralgan kalit, OpenSSL bilan
+  mustaqil ochish).
 
 ## 5. Standartdan tashqaridagi qarorlar
 

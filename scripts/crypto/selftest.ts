@@ -3,7 +3,7 @@
  * Ishga tushirish:  node_modules/.bin/jiti scripts/crypto/selftest.ts
  */
 import * as nodeCrypto from 'node:crypto';
-import { AES_SBOX, Mst270Aes, Mst270Gcm } from '../../lib/crypto/uz/mst270Aes';
+import { AES_SBOX, Mst270Aes, Mst270Gcm, gfMulSpec } from '../../lib/crypto/uz/mst270Aes';
 import {
   CURVE_286_TEST,
   CURVE_BRAINPOOL_P256R1,
@@ -12,6 +12,8 @@ import {
   ecdh,
   encodePoint,
   generateKeyPair,
+  pointAdd,
+  scalarMul,
   publicFromPrivate,
   sign,
   signWithK,
@@ -21,9 +23,11 @@ import {
 } from '../../lib/crypto/uz/mst286Sign';
 import { bigFromHex, bigToBytesLE, bytesToBigBE, bytesToHex, hexToBytes, leToWordHex, randomBytes, readU32LE, utf8, wordHexToLe, writeU32LE, xorBytes } from '../../lib/crypto/uz/bytes';
 import { C1, C2, Mst270Block64, unwrapKey, wrapKey } from '../../lib/crypto/uz/mst270Block64';
-import { Mst285Hash } from '../../lib/crypto/uz/mst285Hash';
-import { hash285, hkdfExpand, hkdfExtract, hmac285, pbkdf2_285 } from '../../lib/crypto/uz/mst285Mac';
+import { Mst285Hash, mst285 } from '../../lib/crypto/uz/mst285Hash';
+import { Hmac285, hash285, hkdfExpand, hkdfExtract, hmac285, pbkdf2_285 } from '../../lib/crypto/uz/mst285Mac';
+import { resetSystemParamsForTests, systemCrypto, systemHashParams } from '../../lib/crypto/uz/params';
 import { analyzeNode, assertProductionSBox, decodeSBox, encodeSBox, generateSBox, nodeMeetsCriteria } from '../../lib/crypto/uz/sbox';
+import { runCryptoSelfTest } from '../../lib/crypto/uz/selfTest';
 import { MST285_C31, MST285_C32, TEST_SBOX_285 } from '../../lib/crypto/uz/testVectors';
 
 let pass = 0;
@@ -73,6 +77,21 @@ function test285(): void {
   const h2 = new Mst285Hash({ sbox: TEST_SBOX_285, iv: H0 });
   for (let i = 0; i < m2.length; i += 7) h2.update(m2.subarray(i, i + 7));
   check('C.3.2 h(M)', leToWordHex(h2.digest()), MST285_C32.hash);
+  check('mst285() bir chaqiruvda = C.3.2', leToWordHex(mst285({ sbox: TEST_SBOX_285, iv: H0 }, m2)), MST285_C32.hash);
+}
+
+function testParams(): void {
+  console.log('\nTizim parametrlari (MEZON_SBOX)');
+  const sb = encodeSBox(generateSBox(randomBytes));
+  const prev = process.env.MEZON_SBOX;
+  process.env.MEZON_SBOX = sb;
+  resetSystemParamsForTests();
+  const c = systemCrypto();
+  check('systemCrypto: S-blok muhitdan yuklandi', encodeSBox(c.hash.sbox), sb);
+  ok('systemCrypto: egri chiziq brainpoolP256r1', c.curve === CURVE_BRAINPOOL_P256R1);
+  ok('systemHashParams: kesh', systemHashParams() === c.hash);
+  if (prev === undefined) delete process.env.MEZON_SBOX;
+  else process.env.MEZON_SBOX = prev;
 }
 
 function test270Modes(): void {
@@ -161,7 +180,10 @@ function testMac(): void {
   check('HMAC = H(K⊕opad ‖ H(K⊕ipad ‖ m))', bytesToHex(hmac285(P, key, msg)), bytesToHex(manual));
   const longKey = randomBytes(100);
   check('HMAC: uzun kalit = H(kalit)', bytesToHex(hmac285(P, longKey, msg)), bytesToHex(hmac285(P, hash285(P, longKey), msg)));
-  check('HMAC: bo‘laklarda = yaxlit', bytesToHex(hmac285(P, key, utf8('Me'), utf8('zon'))), bytesToHex(hmac285(P, key, msg)));
+  const hm = new Hmac285(P, key);
+  ok('Hmac285.verify: to‘g‘ri teg', hm.verify(hmac285(P, key, msg), msg));
+  ok('Hmac285.verify: noto‘g‘ri teg rad', !hm.verify(hmac285(P, key, utf8('MezoN')), msg));
+  check('HMAC: bo‘laklarda = yaxlit',bytesToHex(hmac285(P, key, utf8('Me'), utf8('zon'))), bytesToHex(hmac285(P, key, msg)));
   const prk = hkdfExtract(P, utf8('tuz'), utf8('maxfiy'));
   const okm = hkdfExpand(P, prk, utf8('info'), 80);
   check('HKDF T(1)', bytesToHex(okm.subarray(0, 32)), bytesToHex(hmac285(P, prk, utf8('info'), Uint8Array.of(1))));
@@ -230,6 +252,24 @@ function testAes(): void {
     if (bytesToHex(mine) === ref.toString('hex')) agree++;
   }
   check(`GCM: OpenSSL bilan ${N} ta tasodifiy holat (kalit 128/192/256, IV 1..40 bayt, AAD)`, String(agree), String(N));
+  let same = 0;
+  for (let i = 0; i < 200; i++) {
+    const x = new Mst270Aes(randomBytes([16, 24, 32][i % 3]));
+    const b = randomBytes(16);
+    if (bytesToHex(x.encryptBlock(b)) === bytesToHex(x.encryptBlockSpec(b))) same++;
+  }
+  check('AES: T-jadvalli yo‘l = standart bosqichlari (200 blok)', String(same), '200');
+  const bigKey = randomBytes(32);
+  const bigIv = randomBytes(12);
+  const bigMsg = randomBytes(1 << 20);
+  const bc = nodeCrypto.createCipheriv('aes-256-gcm', bigKey, bigIv);
+  const bigRef = Buffer.concat([bc.update(bigMsg), bc.final(), bc.getAuthTag()]);
+  check('GCM: 1 MB OpenSSL bilan mos', bytesToHex(nodeCrypto.createHash('sha256').update(new Mst270Gcm(bigKey).seal(bigIv, bigMsg)).digest()), bytesToHex(nodeCrypto.createHash('sha256').update(bigRef).digest()));
+  const hA = randomBytes(16);
+  const hB = randomBytes(16);
+  check('GF(2^128): gfMulSpec(X, 1) = X', bytesToHex(gfMulSpec(hA, hexToBytes('80000000000000000000000000000000'))), bytesToHex(hA));
+  check('GF(2^128): kommutativlik', bytesToHex(gfMulSpec(hA, hB)), bytesToHex(gfMulSpec(hB, hA)));
+
   const key = randomBytes(32);
   const iv = randomBytes(12);
   const g = new Mst270Gcm(key);
@@ -265,7 +305,12 @@ function test286(): void {
   check('z2 = −r·v', hx(tr!.z2), '3221B4FBBF6D101074EC14AFAC2D4F7EFAC4CF9FEC1ED11BAE336D27D527665');
   check('R = xC mod t', hx(tr!.rr), hx(sig.r));
   ok('Imzo haqiqiy', okv);
-  ok('Boshqa xabar — imzo haqiqiy emas', !verifyRS(c, T, bigToBytesLE(e + BigInt(1), 32), sig.r, sig.s));
+  const G = { x: c.gx, y: c.gy };
+  const twoG = pointAdd(c, G, G);
+  check('pointAdd(N, N) = [2]N', hx(twoG!.x), hx(scalarMul(c, BigInt(2), G)!.x));
+  check('pointAdd([2]N, N) = [3]N', hx(pointAdd(c, twoG, G)!.x), hx(scalarMul(c, BigInt(3), G)!.x));
+  ok('pointAdd(N, −N) = O', pointAdd(c, G, { x: G.x, y: c.p - G.y }) === null);
+  ok('Boshqa xabar — imzo haqiqiy emas',!verifyRS(c, T, bigToBytesLE(e + BigInt(1), 32), sig.r, sig.s));
 
   for (const curve of [CURVE_286_TEST, CURVE_BRAINPOOL_P256R1]) {
     console.log(`  — 5.2.3-band talablari: ${curve.name}`);
@@ -316,8 +361,13 @@ function test286(): void {
 test285();
 testAes();
 test286();
+testParams();
 test270Modes();
 testSBox();
 testMac();
+{
+  const r = runCryptoSelfTest();
+  ok(`Ishga tushishdagi o‘z-o‘zini tekshirish (runCryptoSelfTest, ${r.ms} ms)`, r.ms >= 0);
+}
 console.log(`\nJami: ${pass} OK, ${fail} XATO`);
 if (fail) process.exit(1);

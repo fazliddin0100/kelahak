@@ -41,6 +41,21 @@ const INV_SBOX = new Uint8Array(256);
 })();
 export const AES_SBOX: Readonly<Uint8Array> = SBOX;
 
+/** T-jadvallar: TE0[x] = [2·S(x), S(x), S(x), 3·S(x)] (MixColumns ustuni), TE1..TE3 — 8 bitga siklik surilgani */
+const TE0 = new Uint32Array(256);
+const TE1 = new Uint32Array(256);
+const TE2 = new Uint32Array(256);
+const TE3 = new Uint32Array(256);
+for (let x = 0; x < 256; x++) {
+  const s = SBOX[x];
+  const s2 = xtime(s);
+  const v = ((s2 << 24) | (s << 16) | (s << 8) | (s2 ^ s)) >>> 0;
+  TE0[x] = v;
+  TE1[x] = ((v >>> 8) | (v << 24)) >>> 0;
+  TE2[x] = ((v >>> 16) | (v << 16)) >>> 0;
+  TE3[x] = ((v >>> 24) | (v << 8)) >>> 0;
+}
+
 /** Kalitni kengaytirish (6.4.6): w[0..4(Nr+1)−1], so'zlar big-endian (w = [a0,a1,a2,a3], a0 katta bayt) */
 export function expandKey(key: Bytes): Uint32Array {
   const nk = key.length / 4;
@@ -83,7 +98,40 @@ export class Mst270Aes {
     }
   }
 
+  /**
+   * Tezkor shifrlash (T-jadvallar): holat ustunlari — big-endian 32 bitli so'zlar (s_c = s[0,c]‖s[1,c]‖s[2,c]‖s[3,c]).
+   * SubBytes+ShiftRows+MixColumns bitta jadval qidiruviga birlashtirilgan; natija encryptBlockSpec bilan bir xil.
+   */
+  encryptWords(i0: number, i1: number, i2: number, i3: number, out: Uint32Array): void {
+    const w = this.w;
+    let s0 = (i0 ^ w[0]) >>> 0, s1 = (i1 ^ w[1]) >>> 0, s2 = (i2 ^ w[2]) >>> 0, s3 = (i3 ^ w[3]) >>> 0;
+    let k = 4;
+    for (let r = 1; r < this.rounds; r++, k += 4) {
+      const t0 = TE0[s0 >>> 24] ^ TE1[(s1 >>> 16) & 255] ^ TE2[(s2 >>> 8) & 255] ^ TE3[s3 & 255] ^ w[k];
+      const t1 = TE0[s1 >>> 24] ^ TE1[(s2 >>> 16) & 255] ^ TE2[(s3 >>> 8) & 255] ^ TE3[s0 & 255] ^ w[k + 1];
+      const t2 = TE0[s2 >>> 24] ^ TE1[(s3 >>> 16) & 255] ^ TE2[(s0 >>> 8) & 255] ^ TE3[s1 & 255] ^ w[k + 2];
+      const t3 = TE0[s3 >>> 24] ^ TE1[(s0 >>> 16) & 255] ^ TE2[(s1 >>> 8) & 255] ^ TE3[s2 & 255] ^ w[k + 3];
+      s0 = t0; s1 = t1; s2 = t2; s3 = t3;
+    }
+    const S = SBOX;
+    out[0] = ((S[s0 >>> 24] << 24) | (S[(s1 >>> 16) & 255] << 16) | (S[(s2 >>> 8) & 255] << 8) | S[s3 & 255]) ^ w[k];
+    out[1] = ((S[s1 >>> 24] << 24) | (S[(s2 >>> 16) & 255] << 16) | (S[(s3 >>> 8) & 255] << 8) | S[s0 & 255]) ^ w[k + 1];
+    out[2] = ((S[s2 >>> 24] << 24) | (S[(s3 >>> 16) & 255] << 16) | (S[(s0 >>> 8) & 255] << 8) | S[s1 & 255]) ^ w[k + 2];
+    out[3] = ((S[s3 >>> 24] << 24) | (S[(s0 >>> 16) & 255] << 16) | (S[(s1 >>> 8) & 255] << 8) | S[s2 & 255]) ^ w[k + 3];
+    out[0] >>>= 0; out[1] >>>= 0; out[2] >>>= 0; out[3] >>>= 0;
+  }
+
   encryptBlock(input: Bytes): Bytes {
+    if (input.length !== 16) throw new Error('AES bloki 128 bit (16 bayt) bo‘lishi kerak');
+    const o = new Uint32Array(4);
+    this.encryptWords(readU32BE(input, 0), readU32BE(input, 4), readU32BE(input, 8), readU32BE(input, 12), o);
+    const out = new Uint8Array(16);
+    for (let i = 0; i < 4; i++) writeU32BE(out, 4 * i, o[i]);
+    return out;
+  }
+
+  /** Standart 6.4-bandidagi bosqichlar bo'yicha to'g'ridan-to'g'ri realizatsiya (tezkor yo'lni tekshirish uchun) */
+  encryptBlockSpec(input: Bytes): Bytes {
     if (input.length !== 16) throw new Error('AES bloki 128 bit (16 bayt) bo‘lishi kerak');
     const s = Uint8Array.from(input); // s[r + 4c]
     this.addRoundKey(s, 0);
@@ -162,22 +210,113 @@ function gfMul(x: Uint32Array, y: Uint32Array, out: Uint32Array): void {
   out[0] = z0 >>> 0; out[1] = z1 >>> 0; out[2] = z2 >>> 0; out[3] = z3 >>> 0;
 }
 
+/** SP 800-38D 1-algoritmi — tezkor jadvalli ko'paytirishni tekshirish uchun etalon */
+export function gfMulSpec(x: Bytes, y: Bytes): Bytes {
+  const a = new Uint32Array(4);
+  const b = new Uint32Array(4);
+  for (let i = 0; i < 4; i++) {
+    a[i] = readU32BE(x, 4 * i);
+    b[i] = readU32BE(y, 4 * i);
+  }
+  gfMul(a, b, a);
+  const out = new Uint8Array(16);
+  for (let i = 0; i < 4; i++) writeU32BE(out, 4 * i, a[i]);
+  return out;
+}
+
+/**
+ * 8 bitga o'ngga surishda chiqib ketgan bayt b uchun qisqartma (yuqori so'zga XOR qilinadi):
+ * b ni 8 marta 1 bitdan surib, har safar R = 0xE1 ‖ 0^120 qo'shish bilan hisoblanadi.
+ */
+const R8 = (() => {
+  const r = new Uint32Array(256);
+  for (let b = 0; b < 256; b++) {
+    let lo = b; // faqat eng kichik bayt
+    let hi = 0;
+    for (let k = 0; k < 8; k++) {
+      const lsb = lo & 1;
+      lo >>>= 1;
+      hi = (hi >>> 1) ^ (lsb ? 0xe1000000 : 0);
+    }
+    r[b] = hi >>> 0;
+  }
+  return r;
+})();
+
+/**
+ * GHASH — Shoup usuli, 8 bitli jadval: T[i] = i·H (i — bayt, uning katta biti = x^0).
+ * Y·H bayt-bayt (oxirgi baytdan) hisoblanadi. Natija gfMul (SP 800-38D 1-algoritmi) bilan bir xil — testda tekshiriladi.
+ */
 class Ghash {
-  private readonly h = new Uint32Array(4);
-  private readonly y = new Uint32Array(4);
+  private readonly t0 = new Uint32Array(256);
+  private readonly t1 = new Uint32Array(256);
+  private readonly t2 = new Uint32Array(256);
+  private readonly t3 = new Uint32Array(256);
+  private y0 = 0;
+  private y1 = 0;
+  private y2 = 0;
+  private y3 = 0;
   private readonly blk = new Uint8Array(16);
 
   constructor(hBytes: Bytes) {
-    for (let i = 0; i < 4; i++) this.h[i] = readU32BE(hBytes, 4 * i);
+    const { t0, t1, t2, t3 } = this;
+    t0[128] = readU32BE(hBytes, 0);
+    t1[128] = readU32BE(hBytes, 4);
+    t2[128] = readU32BE(hBytes, 8);
+    t3[128] = readU32BE(hBytes, 12);
+    for (let i = 64; i > 0; i >>= 1) {
+      // T[i] = T[2i]·x (o'ngga 1 bit surish + qisqartirish)
+      const j = 2 * i;
+      const lsb = t3[j] & 1;
+      t3[i] = ((t3[j] >>> 1) | (t2[j] << 31)) >>> 0;
+      t2[i] = ((t2[j] >>> 1) | (t1[j] << 31)) >>> 0;
+      t1[i] = ((t1[j] >>> 1) | (t0[j] << 31)) >>> 0;
+      t0[i] = ((t0[j] >>> 1) ^ (lsb ? 0xe1000000 : 0)) >>> 0;
+    }
+    for (let i = 2; i < 256; i <<= 1) {
+      for (let j = 1; j < i; j++) {
+        t0[i + j] = t0[i] ^ t0[j];
+        t1[i + j] = t1[i] ^ t1[j];
+        t2[i + j] = t2[i] ^ t2[j];
+        t3[i + j] = t3[i] ^ t3[j];
+      }
+    }
+  }
+
+  /** Y := (Y ⊕ X)·H, X — 4 ta big-endian so'z */
+  private mulBlock(x0: number, x1: number, x2: number, x3: number): void {
+    const { t0, t1, t2, t3 } = this;
+    const a0 = (this.y0 ^ x0) >>> 0, a1 = (this.y1 ^ x1) >>> 0, a2 = (this.y2 ^ x2) >>> 0, a3 = (this.y3 ^ x3) >>> 0;
+    let b = a3 & 0xff; // oxirgi bayt
+    let z0 = t0[b], z1 = t1[b], z2 = t2[b], z3 = t3[b];
+    for (let n = 1; n < 16; n++) {
+      const word = n < 4 ? a3 : n < 8 ? a2 : n < 12 ? a1 : a0;
+      b = (word >>> (8 * (n & 3))) & 0xff;
+      const rem = z3 & 0xff;
+      z3 = ((z3 >>> 8) | (z2 << 24)) >>> 0;
+      z2 = ((z2 >>> 8) | (z1 << 24)) >>> 0;
+      z1 = ((z1 >>> 8) | (z0 << 24)) >>> 0;
+      z0 = (z0 >>> 8) ^ R8[rem] ^ t0[b];
+      z1 ^= t1[b];
+      z2 ^= t2[b];
+      z3 ^= t3[b];
+    }
+    this.y0 = z0 >>> 0;
+    this.y1 = z1 >>> 0;
+    this.y2 = z2 >>> 0;
+    this.y3 = z3 >>> 0;
   }
 
   /** Ma'lumotni 16 baytli bloklarga bo'lib (oxirgisi nollar bilan to'ldiriladi) qo'shish */
   update(data: Bytes): void {
-    for (let o = 0; o < data.length; o += 16) {
+    let o = 0;
+    for (; o + 16 <= data.length; o += 16) {
+      this.mulBlock(readU32BE(data, o), readU32BE(data, o + 4), readU32BE(data, o + 8), readU32BE(data, o + 12));
+    }
+    if (o < data.length) {
       this.blk.fill(0);
-      this.blk.set(data.subarray(o, Math.min(o + 16, data.length)));
-      for (let i = 0; i < 4; i++) this.y[i] ^= readU32BE(this.blk, 4 * i);
-      gfMul(this.y, this.h, this.y);
+      this.blk.set(data.subarray(o));
+      this.mulBlock(readU32BE(this.blk, 0), readU32BE(this.blk, 4), readU32BE(this.blk, 8), readU32BE(this.blk, 12));
     }
   }
 
@@ -191,9 +330,12 @@ class Ghash {
     writeU32BE(lens, 12, c >>> 0);
     this.update(lens);
     const out = new Uint8Array(16);
-    for (let i = 0; i < 4; i++) writeU32BE(out, 4 * i, this.y[i]);
-    this.h.fill(0);
-    this.y.fill(0);
+    writeU32BE(out, 0, this.y0);
+    writeU32BE(out, 4, this.y1);
+    writeU32BE(out, 8, this.y2);
+    writeU32BE(out, 12, this.y3);
+    for (const t of [this.t0, this.t1, this.t2, this.t3]) t.fill(0);
+    this.y0 = this.y1 = this.y2 = this.y3 = 0;
     return out;
   }
 }
@@ -202,15 +344,29 @@ function inc32(cb: Bytes): void {
   writeU32BE(cb, 12, (readU32BE(cb, 12) + 1) >>> 0);
 }
 
+/** GCTR (SP 800-38D 6.5): hisoblagich — 4 ta so'z, faqat oxirgisi (mod 2^32) oshiriladi */
 function gctr(aes: Mst270Aes, icb: Bytes, data: Bytes): Bytes {
   const out = new Uint8Array(data.length);
-  const cb = Uint8Array.from(icb);
-  for (let o = 0; o < data.length; o += 16) {
-    const ks = aes.encryptBlock(cb);
-    const n = Math.min(16, data.length - o);
-    for (let i = 0; i < n; i++) out[o + i] = data[o + i] ^ ks[i];
-    inc32(cb);
+  const c0 = readU32BE(icb, 0), c1 = readU32BE(icb, 4), c2 = readU32BE(icb, 8);
+  let c3 = readU32BE(icb, 12);
+  const ks = new Uint32Array(4);
+  let o = 0;
+  for (; o + 16 <= data.length; o += 16) {
+    aes.encryptWords(c0, c1, c2, c3, ks);
+    c3 = (c3 + 1) >>> 0;
+    writeU32BE(out, o, readU32BE(data, o) ^ ks[0]);
+    writeU32BE(out, o + 4, readU32BE(data, o + 4) ^ ks[1]);
+    writeU32BE(out, o + 8, readU32BE(data, o + 8) ^ ks[2]);
+    writeU32BE(out, o + 12, readU32BE(data, o + 12) ^ ks[3]);
   }
+  if (o < data.length) {
+    aes.encryptWords(c0, c1, c2, c3, ks);
+    const kb = new Uint8Array(16);
+    for (let i = 0; i < 4; i++) writeU32BE(kb, 4 * i, ks[i]);
+    for (let i = 0; o + i < data.length; i++) out[o + i] = data[o + i] ^ kb[i];
+    kb.fill(0);
+  }
+  ks.fill(0);
   return out;
 }
 
