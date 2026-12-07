@@ -16,7 +16,7 @@ export default function SuperAdminPanelPage() {
   return (
     <div className="min-h-screen bg-slate-50">
       <SuperAdminNavbar page={page} setPage={setPage} />
-      <main className="institutional-content min-h-screen w-full">
+      <main className="institutional-content min-h-[calc(100dvh-4rem)] w-full">
         {page === 'dashboard' && <SuperAdminDashboard />}
         {page === 'security' && <SuperAdminSecurity />}
         {page === 'shahobchalar' && <SuperAdminShahobchalar />}

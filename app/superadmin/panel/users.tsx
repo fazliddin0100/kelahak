@@ -177,10 +177,11 @@ export default function SuperAdminUsers() {
       title="Barcha foydalanuvchilar"
       description="Shahobchalar kesimida — ruxsat berish, bekor qilish va o‘chirish (SuperAdmin)"
       icon={Users}
-      iconClassName="bg-slate-100 text-primary">
-      <div className="space-y-4 p-5">
+      iconClassName="bg-slate-100 text-primary"
+      fill>
+      <div className="space-y-4 p-5 md:flex md:min-h-0 md:flex-1 md:flex-col md:space-y-0 md:gap-4">
         {/* Qisqa statistika */}
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid shrink-0 grid-cols-2 gap-3 lg:grid-cols-4">
           <StatCard icon={Users} label="Jami foydalanuvchi" value={users.length} tone="slate" />
           <StatCard icon={ShieldCheck} label="Ruxsat bor" value={totalActive} tone="emerald" />
           <StatCard icon={Clock3} label="Ruxsat kutmoqda" value={totalPending} tone="amber" />
@@ -188,7 +189,7 @@ export default function SuperAdminUsers() {
         </div>
 
         {/* Filtrlar — bitta qator */}
-        <div className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-2 lg:flex-row lg:items-center">
+        <div className="flex shrink-0 flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-2 lg:flex-row lg:items-center">
           <Select
             value={province}
             onValueChange={(v) => {
@@ -263,10 +264,10 @@ export default function SuperAdminUsers() {
 
         {loading ?
           <LoadingState message="Foydalanuvchilar yuklanmoqda..." />
-        : <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-            <div className="overflow-x-auto">
+        : <div className="overflow-hidden rounded-xl border border-slate-200 bg-white md:flex md:min-h-0 md:flex-col">
+            <div className="overflow-auto md:min-h-0">
               <table className="w-full min-w-[860px] text-left text-sm">
-                <thead className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <thead className="sticky top-0 z-10 bg-slate-50 text-[11px] shadow-[inset_0_-1px_0_rgb(226_232_240)] font-semibold uppercase tracking-wider text-slate-500">
                   <tr>
                     <th className="w-12 px-4 py-3">№</th>
                     <th className="px-4 py-3">Foydalanuvchi</th>
@@ -379,7 +380,7 @@ export default function SuperAdminUsers() {
             </div>
 
             {/* Sahifalash */}
-            <div className="flex flex-col gap-3 border-t border-slate-200 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex shrink-0 flex-col gap-3 border-t border-slate-200 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2 text-slate-500">
                 <span>
                   {filtered.length === 0 ?
