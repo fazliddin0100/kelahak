@@ -1,5 +1,5 @@
 import { verify as verifySignatureRaw, X509Certificate } from 'node:crypto';
-import { domainUri, getAppDomain } from '@/lib/appDomain';
+import { domainUri, getAppDomain, legacyCertsAllowed } from '@/lib/appDomain';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
@@ -136,17 +136,20 @@ function subjectField(subject: string, name: string): string | null {
  * MEZON_DOMAIN yozilgan bo'lsa: user E-IMZO sertifikati shu domen uchun berilgan bo'lishi shart
  * (sertifikatda SAN URI https://<domen>). Domen yozilishidan oldin berilgan yoki boshqa tizim
  * domeniga berilgan sertifikat qabul qilinmaydi — superadmin yangisini beradi.
+ * O'tish davrida (EIMZO_DOMAIN_LEGACY_CERTS=true) domensiz sertifikatlar vaqtincha qabul qilinadi.
  */
 export function assertCertificateDomain(cert: X509Certificate): void {
   const domain = getAppDomain();
   if (!domain) return;
   const names = (cert.subjectAltName ?? '').split(',').map((v) => v.trim().toLowerCase());
-  if (!names.includes(`uri:${domainUri(domain)}`)) {
-    throw new EimzoError(
-      `Bu E-IMZO sertifikati «${domain}» tizimi uchun berilmagan. Superadmindan yangi E-IMZO oling.`,
-      'WRONG_DOMAIN'
-    );
-  }
+  if (names.includes(`uri:${domainUri(domain)}`)) return;
+  // Domensiz (domen yoqilishidan oldin berilgan) sertifikat: faqat o'tish davrida
+  const hasSystemUri = names.some((n) => n.startsWith('uri:https://'));
+  if (!hasSystemUri && legacyCertsAllowed()) return;
+  throw new EimzoError(
+    `Bu E-IMZO sertifikati «${domain}» tizimi uchun berilmagan. Superadmindan yangi E-IMZO oling.`,
+    'WRONG_DOMAIN'
+  );
 }
 
 export function parseAndValidateCertificate(pemInput: unknown, now = new Date()): ParsedCertificate {

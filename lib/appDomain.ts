@@ -42,5 +42,14 @@ export function allowedOrigins(): string[] {
   return [...new Set(list)];
 }
 
+/**
+ * O'tish davri: domen yoqilishidan oldin berilgan (hech qanday tizim domeni yozilmagan) E-IMZO
+ * sertifikatlari vaqtincha qabul qilinadi. EIMZO_DOMAIN_LEGACY_CERTS=true. Boshqa domenga berilgan
+ * sertifikatlar baribir rad etiladi. Hamma userga yangi E-IMZO berilgach o'chiring.
+ */
+export function legacyCertsAllowed(): boolean {
+  return envValue('EIMZO_DOMAIN_LEGACY_CERTS').toLowerCase() === 'true';
+}
+
 /** User E-IMZO sertifikatiga yoziladigan tizim belgisi (SAN URI) */
 export const domainUri = (domain: string) => `https://${domain}`;

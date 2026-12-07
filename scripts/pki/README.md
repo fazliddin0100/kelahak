@@ -108,6 +108,8 @@ Shundan keyin:
 3. **User E-IMZO sertifikati** domenga bog'lanadi (SAN `URI:https://<domen>`). Domen yozilgach
    domensiz yoki boshqa domen uchun berilgan sertifikat bilan kirish va imzo rad etiladi —
    superadmin yangi E-IMZO beradi (superadminning o'zi bu tekshiruvdan ozod).
+   O'tish davri: `EIMZO_DOMAIN_LEGACY_CERTS=true` — domensiz (avval berilgan) sertifikatlar vaqtincha
+   qabul qilinadi; boshqa domenniki baribir rad etiladi. Batafsil: `docs/domen-mezon-internal.md`.
 4. **Mezon agenti**: `agent\build.ps1` domen va IP larni `dist\appsettings.json` ga yozadi;
    `install.ps1` yangilashda eski va yangi saytlarni birlashtiradi.
 5. **Tizimga kirish**da kompyuter (MAC, disk, qurilma kaliti) va kalit fleshkasi majburiy
