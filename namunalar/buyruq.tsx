@@ -69,7 +69,7 @@ export const Buyruq: React.FC<BuyruqProps> = ({ document, embedded }) => {
               width={80}
               height={80}
             />
-          : null}
+            : null}
           <p className="font-bold mt-1">
             BUXORO VILOYATI HOKIMIYATI <br />
             {headerPosition ? `${headerPosition}NING` : null} <br />
@@ -89,7 +89,7 @@ export const Buyruq: React.FC<BuyruqProps> = ({ document, embedded }) => {
                   &#34; {getMonthUz(createdDate.getMonth())}
                 </i>
               </span>
-            : <span />}
+              : <span />}
             <span>
               <u>
                 <i>
@@ -123,7 +123,7 @@ export const Buyruq: React.FC<BuyruqProps> = ({ document, embedded }) => {
                 <div key={index} className="mt-2">
                   {p.position ?
                     <p className="max-w-[400px] font-bold">{p.position}</p>
-                  : null}
+                    : null}
                 </div>
               );
             })}
