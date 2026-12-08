@@ -6,7 +6,14 @@ import KeyPasswordInput from '@/components/KeyPasswordInput';
 import { Label } from '@/components/ui/label';
 import { FileKey2, KeyRound, Loader2, RefreshCw, ShieldCheck, Usb } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { AgentUnavailableError, getDeviceAttestation, listUsbKeys, type DeviceAttestation, type UsbKey } from '@/lib/eimzo/agentClient';
+import {
+  AgentUnavailableError,
+  getDeviceAttestation,
+  KeyNotOnUsbError,
+  listUsbKeys,
+  type DeviceAttestation,
+  type UsbKey,
+} from '@/lib/eimzo/agentClient';
 import {
   EimzoClientError,
   isEimzoSupported,
@@ -24,6 +31,12 @@ import {
  */
 
 export type EimzoChallenge = { challengeId: string; nonce: string; expiresAt: string };
+
+/** Kalit faylining SHA-256 (agent fleshkadagi faylni xuddi shunday — xom baytlardan — hisoblaydi) */
+async function fileSha256(file: File): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+}
 
 /** Fleshkadagi kalitlar ichidan shu loginnikini topish (paketda fayl nomi `login.mzk`) */
 const keyForLogin = (keys: UsbKey[], login?: string) => {
@@ -110,6 +123,20 @@ export default function EimzoKeyStep({
       // Kompyuter va kalit fleshkasi tasdig'i (Mezon agenti) — server ro'yxatdagi kompyuter bilan solishtiradi
       let device: DeviceAttestation | undefined;
       if (fromUsb) device = await getDeviceAttestation(challenge.nonce, selected!.keySha256);
+      else {
+        // Kalit qo'lda tanlangan (masalan, fleshka keyin ulangan): fayl fleshkada bo'lsa agent baribir
+        // tasdiqlaydi. Agent yo'q bo'lsa tasdiqsiz yuboriladi — kerak bo'lsa server rad etadi.
+        try {
+          device = await getDeviceAttestation(challenge.nonce, await fileSha256(keyFile as File));
+        } catch (err) {
+          if (err instanceof KeyNotOnUsbError) {
+            throw new AgentUnavailableError(
+              'Tanlangan kalit fayli ulangan fleshkada emas. E-IMZO kaliti fleshkadan tanlanishi kerak.'
+            );
+          }
+          if (!(err instanceof AgentUnavailableError)) throw err;
+        }
+      }
       setPassword('');
       const res = await fetch('/api/auth/eimzo/verify', {
         method: 'POST',
@@ -207,6 +234,24 @@ export default function EimzoKeyStep({
           </button>
         </div>
       : <>
+          {usbKeys === null && !manual && (
+            <div className="space-y-1 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800 ring-1 ring-amber-200">
+              <p className="flex items-center gap-2 font-medium">
+                <Usb className="size-4" />
+                «Mezon agenti» bilan bog‘lanib bo‘lmadi
+              </p>
+              <p className="text-xs">
+                Agent o‘rnatilganini va sayt <b>{typeof window !== 'undefined' ? window.location.origin : ''}</b> manzili
+                bilan ochilganini tekshiring. Brauzer lokal tarmoqqa ruxsat so‘rasa — «Ruxsat berish».
+              </p>
+              <button
+                type="button"
+                onClick={rescan}
+                className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
+                <RefreshCw className="size-3" /> Qayta qidirish
+              </button>
+            </div>
+          )}
           {usbKeys && !manual && (
             <div className="space-y-1 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800 ring-1 ring-amber-200">
               <p className="flex items-center gap-2 font-medium">
