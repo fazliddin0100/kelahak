@@ -606,6 +606,10 @@ model UserEimzoDevice {
   usbSerialReliable  Boolean   @default(true)
   usbModel           String    @default("")
   keySha256          String    @default("")
+  /// Oxirgi imzo qo'yilgan IP (faqat ma'lumot uchun, tekshirilmaydi; superadmin tuzatishi mumkin)
+  lastIp             String    @default("")
+  /// MAC mos kelmay rad etilgan oxirgi urinishda agent bergan MAC lar — superadmin yangi MAC ni shundan tanlaydi
+  rejectedMacs       String    @default("")
   /// Birinchi aloqada ishlatilgan sertifikat
   certificateId      String?
   status             String    @default("active")

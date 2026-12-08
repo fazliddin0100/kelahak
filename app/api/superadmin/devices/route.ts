@@ -24,6 +24,8 @@ export async function GET(request: NextRequest) {
         usbSerial: true,
         usbSerialReliable: true,
         usbModel: true,
+        lastIp: true,
+        rejectedMacs: true,
         publicKeySha256: true,
         status: true,
         createdAt: true,

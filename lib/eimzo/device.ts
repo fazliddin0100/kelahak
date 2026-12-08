@@ -12,7 +12,8 @@ import { logSecurityEvent } from '@/lib/securityLog';
  * Birinchi imzoda: E-IMZO sertifikati haqiqiy va shu userniki (documentSign.ts tekshiradi),
  * sertifikatdagi MAC agent bergan MAC lar ichida — shunda kompyuter (qurilma kaliti, MAC lar,
  * disk seriyasi) userga yozib qo'yiladi. Keyingi imzolarda xuddi shu qurilma kaliti, disk
- * seriyasi va birinchi imzodagi MAC talab qilinadi (yozilgan qiymatlar keyin o'zgartirilmaydi).
+ * seriyasi va birinchi imzodagi MAC talab qilinadi. Tarmoq kartasi almashsa MAC ni faqat superadmin
+ * qo'lda o'zgartiradi (/api/superadmin/devices/[id]). IP faqat yozib boriladi, tekshirilmaydi.
  *
  * E-IMZO kaliti (.mzk) fleshkada turadi: agent imzo paytida kalit fayli (SHA-256) ulangan USB
  * qurilmada borligini va fleshka seriyasini tasdiqlaydi. Fleshka olib qo'yilsa agent tasdiq
@@ -242,6 +243,7 @@ export async function verifyDeviceAttestation(
     where: { userId: p.userId, status: 'active' },
     orderBy: { createdAt: 'desc' },
   });
+  const clientIp = getClientIp(request.headers);
 
   // ── Birinchi aloqa: kompyuter userga yozib qo'yiladi ──
   if (!existing) {
@@ -264,6 +266,7 @@ export async function verifyDeviceAttestation(
         usbModel: att.usbModel,
         keySha256: att.keySha256,
         certificateId: p.certificateId,
+        lastIp: clientIp,
       },
     });
     await logSecurityEvent({
@@ -302,6 +305,8 @@ export async function verifyDeviceAttestation(
   }
   // Birinchi imzoda (E-IMZO birinchi ishlatilganda) yozilgan MAC shu kompyuterda bo'lishi shart
   if (!att.macs.includes(existing.primaryMac)) {
+    // Superadmin yangi MAC ni qo'lda kiritganda shu ro'yxatdan tanlaydi (kompyuter kaliti va disk mos kelgan)
+    await prisma.userEimzoDevice.update({ where: { id: existing.id }, data: { rejectedMacs: att.macsJoined } });
     return reject(
       request,
       p.userId,
@@ -341,6 +346,8 @@ export async function verifyDeviceAttestation(
     data: {
       lastSeenAt: new Date(),
       hostname: att.hostname,
+      lastIp: clientIp,
+      ...(existing.rejectedMacs ? { rejectedMacs: '' } : {}),
       ...(usbFirst ?
         {
           usbSerial: att.usbSerial,
